@@ -32,6 +32,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - VoiceOver in Safari starts reading the page at the main heading instead of
   the beginning of the page.  The heading is announced as a heading and the
   page title is not repeated by the name of the main content landmark.
+- The summary of validation errors above forms is announced by screen
+  readers (Pytis) ([#475](https://itsng.oui.technology/its/issues/475)).
 
 ### Development
 - New dependencies `standard-cgi` and `standard-cgitb` on Python 3.13 and
