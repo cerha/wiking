@@ -317,11 +317,10 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
 
     def _heading(self, context):
         g = self._generator
-        # The heading text is wrapped in an anchor to make the heading focusable
-        # (see wiking.js), which is not possible for the H1 element itself
-        # without breaking its semantics.  The anchor has no 'href', so it is not
-        # presented as a link -- assistive technologies announce the heading.
-        return g.h1(g.a(context.node().heading().export(context), tabindex=0, id='main-heading'))
+        # The heading is focusable by script (see wiking.js), but not by the Tab
+        # key.  Screen readers announce the focused element as a heading (an
+        # anchor focusable by Tab inside the heading was announced as a group).
+        return g.h1(context.node().heading().export(context), tabindex=-1, id='main-heading')
 
     def _panels(self, context):
         if not context.panels():

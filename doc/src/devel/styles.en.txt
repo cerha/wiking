@@ -100,9 +100,9 @@ following goals:
        * div#*content* -- This div more or less just allows the clearing div
          below.
 
-         * h1 -- Main heading (related to the current content).  The heading
-           text is further wrapped in an anchor with the id *main-heading*,
-           which makes the heading focusable.
+         * h1#*main-heading* -- Main heading (related to the current content).
+           The heading is focusable by script (it receives the focus on page
+           load), but not by the Tab key.
 
          * The actual content specific for the current page follows.
 
