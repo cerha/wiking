@@ -34,12 +34,21 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   in the form for editing their own account, but not in the forms for
   managing other users' accounts.  Encryption key passwords are not confused
   with login passwords by password managers.
+- Right click invoking a popup menu (such as the menu of actions of a table
+  row) no longer displays also the browser's own context menu (LCG).
+- A popup menu invoked by mouse doesn't indicate the keyboard focus of its
+  first item until the user starts using the keyboard (LCG).
 - Fixed an internal error on login to an account whose stored password has an
   unknown format.  The login is refused as with a wrong password and the
   format is logged ([`UniversalPasswordStorage`](wiking/util.py)).
+- Fixed the style of text fields narrower than 80 characters in edit forms,
+  which was not consistent with wider text fields (Pytis).
 
 #### Accessibility
 - Non-editable form fields can be focused and read by screen readers (Pytis).
+- The menu of actions of a list layout item is placed beside the item heading
+  rather than inside it, so that screen readers don't read it as a part of the
+  heading (Pytis).
 - The main menu button on narrow screens has an accessible name and can be
   operated by the keyboard.
 
