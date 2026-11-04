@@ -4,6 +4,18 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### User interface
+
+#### Accessibility
+- The found record receives the keyboard focus also after returning to the
+  list by "Back to list" or after inserting or updating the record, so that
+  the user continues from there (Pytis).
+- The focus indication of the found record in tables is no longer clipped on
+  the left and right side and it appears only after the user starts
+  navigating by keyboard, as the record is highlighted anyway (Pytis).
+
 ## 2.4.4 (2026-11-04)
 
 ### User interface
