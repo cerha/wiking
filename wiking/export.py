@@ -149,8 +149,10 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
                         # Part('breadcrumbs'),
                         Part('submenu', role='navigation', aria_hidden='true'),
                         Part('page',
+                             # Not labeled by the main heading, as screen
+                             # readers would announce the page title twice when
+                             # the focus is moved to the heading on page load.
                              aria_label=_("Main content"),
-                             aria_labelledby='main-heading',
                              role='main',
                              content=(
                                  Part('heading'),

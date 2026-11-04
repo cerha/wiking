@@ -30,7 +30,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the row focused after an index search
   ([#521](https://itsng.oui.technology/its/issues/521)).
 - VoiceOver in Safari starts reading the page at the main heading instead of
-  the beginning of the page.  The heading is announced as a heading.
+  the beginning of the page.  The heading is announced as a heading and the
+  page title is not repeated by the name of the main content landmark.
 
 ### Development
 - New dependencies `standard-cgi` and `standard-cgitb` on Python 3.13 and
