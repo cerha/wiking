@@ -654,7 +654,7 @@ class Theme:
                  'table-cell2': '#f8fbfb',
                  'top-bg': '#e4e5e4;',
                  'top-border': '#ccdcec',
-                 'highlight-bg': '#ff7c90',
+                 'highlight-bg': '#7cc07c',
                  'inactive-folder': '#e0e0e0',
                  }
 
