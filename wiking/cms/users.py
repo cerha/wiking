@@ -573,6 +573,17 @@ class Users(UserManagementModule, CachingPytisModule):
         def _generate_registration_code():
             return wiking.generate_random_string(16)
 
+        def _autofill(self, hint):
+            # Return the autofill hint only for the user's own data (in registration or in
+            # their own account), not for the data of other users edited by an admin.
+            def autofill(record):
+                user = record.req().user()
+                if user is None or not record.new() and record['uid'].value() == user.uid():
+                    return hint
+                else:
+                    return 'off'
+            return autofill
+
         def fields(self):
             pwdtype = pd.Password(strength=wiking.cms.cfg.password_strength,
                                   minlen=wiking.cms.cfg.password_min_length,
@@ -581,14 +592,18 @@ class Users(UserManagementModule, CachingPytisModule):
                 Field('uid', width=8, editable=NEVER),
                 # Translators: Login name for a website. Registration form field.
                 Field('login', _("Login name"), width=36, editable=ONCE,
+                      autofill=self._autofill('username'),
                       type=(pd.Email(not_null=True) if wiking.cms.cfg.login_is_email else
                             pd.RegexString(maxlen=64, not_null=True,
                                            regex=r'^[a-zA-Z][0-9a-zA-Z_\.-]*$')),
                       computer=computer(self._login),
-                      descr=_("A valid login name can only contain letters, digits, underscores, "
-                              "dashes, at signs and dots and must start with a letter.")),
+                      descr=(None if wiking.cms.cfg.login_is_email else
+                             _("A valid login name can only contain letters, digits, "
+                               "underscores, dashes, at signs and dots and must start "
+                               "with a letter."))),
                 # UI Fields for new user insertion (by admin or by registration).
                 Field('initial_password', _("Password"), virtual=True, width=16, type=pwdtype,
+                      autofill=self._autofill('new-password'),
                       visible=computer(lambda r: r.req().param('action') != 'reinsert'),
                       descr=_("Write the same password into both fields.")),
                 # UI Fields for password change.
@@ -598,6 +613,7 @@ class Users(UserManagementModule, CachingPytisModule):
                               "password.")),
                 # The only difference between initial_password and new_password is in label.
                 Field('new_password', _("New password"), virtual=True, width=16, type=pwdtype,
+                      autofill=self._autofill('new-password'),
                       descr=_("Write the same password into both fields.")),
                 # The actual DB password field (never present in the UI)
                 Field('password', type=pd.Password(not_null=True),
@@ -614,25 +630,30 @@ class Users(UserManagementModule, CachingPytisModule):
                 # TODO: What does this mean (missing translators note): Translators:
                 Field('user', _("User"), dbcolumn='user_',
                       computer=computer(lambda r, nickname, fullname: nickname or fullname)),
-                Field('firstname', _("First name")),
-                Field('surname', _("Surname")),
+                Field('firstname', _("First name"), autofill=self._autofill('given-name')),
+                Field('surname', _("Surname"), autofill=self._autofill('family-name')),
                 # Translators: Name of a user to display on a website if he doesn't want the
                 # default "Name Surname". Registration form field.
-                Field('nickname', _("Displayed name"),
+                Field('nickname', _("Displayed name"), autofill=self._autofill('nickname'),
                       descr=_("Leave blank if you want to be referred by your full name "
                               "or enter an alternate name, such as nickname or monogram."),
                       visible=self._field_visible('nickname')),
                 Field('gender', _("Gender"), not_null=False, enumerator=Users.Gender,
                       visible=self._field_visible('gender')),
                 # Translators: E-mail address. Registration form field.
-                Field('email', _("E-mail"), width=36, type=pd.Email(not_null=True)),
+                Field('email', _("E-mail"), width=36, type=pd.Email(not_null=True),
+                      # The e-mail is the login name if login_is_email.
+                      autofill=self._autofill('username' if wiking.cms.cfg.login_is_email
+                                              else 'email')),
                 # Translators: Telephone number. Registration form field.
-                Field('phone', _("Phone"), visible=self._field_visible('phone')),
+                Field('phone', _("Phone"), autofill=self._autofill('tel'),
+                      visible=self._field_visible('phone')),
                 # Translators: Post address. Registration form field.
                 Field('address', _("Address"), width=20, height=3,
                       visible=self._field_visible('address')),
                 # Translators: Do not translate (means Uniform Resource Identifier).
-                Field('uri', _("URI"), width=36, visible=self._field_visible('uri')),
+                Field('uri', _("URI"), width=36, autofill=self._autofill('url'),
+                      visible=self._field_visible('uri')),
                 # Translators: Generic note for further information. Registration form field.
                 Field('note', _("Note"), width=60, height=6, compact=True,
                       descr=wiking.module.Texts.text(wiking.cms.texts.registration_note_descr),
@@ -959,11 +980,11 @@ class Users(UserManagementModule, CachingPytisModule):
             if action == 'passwd' and req.user().uid() == record['uid'].value():
                 # Don't require old password for admin, unless he is changing his own password.
                 layout.insert(0, 'old_password')
-            if not wiking.cms.cfg.login_is_email:
-                # Add read-only login to make sure the user knows which password is edited.  It
-                # also helps the browser password helper to recognize which password is changed
-                # (if the user has multiple accounts).
-                layout.insert(0, 'login')  # Don't include email, since it is editable.
+            # Add read-only login to make sure the user knows which password is edited.  It
+            # also helps the browser password manager to recognize which password is changed
+            # (if the user has multiple accounts).  Use login even if login_is_email, since
+            # the field 'email' is editable.
+            layout.insert(0, 'login')
             return layout
         return super(Users, self)._layout(req, action, record=record)
 
@@ -1388,7 +1409,7 @@ class Users(UserManagementModule, CachingPytisModule):
                                      ids.query)),
                     g.div((
                         g.input(name='query', value=req.param('query') or req.param('login'),
-                                id=ids.query, tabindex=0, size=60),
+                                id=ids.query, tabindex=0, size=60, autocomplete='username'),
                         g.noescape('&nbsp;'),
                         # Translators: Button name. Computer terminology. Use an appropriate
                         # term common for submitting forms in a computer application.

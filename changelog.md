@@ -11,8 +11,17 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   login form before following the link "Restore forgotten password".
 - The title of the forgotten password form "Restore Forgotten Password"
   matches the link which leads to it.
+- Password managers recognize the account in the password change and
+  forgotten password forms, so they save the new password correctly.  They
+  also recognize the new and the current password fields (Pytis).  The login
+  name field of the password reset request form may be filled by the browser.
+- Browsers may fill the personal data of the user in the registration form and
+  in the form for editing their own account, but not in the forms for
+  managing other users' accounts.  Encryption key passwords are not confused
+  with login passwords by password managers.
 
 #### Accessibility
+- Non-editable form fields can be focused and read by screen readers (Pytis).
 - The main menu button on narrow screens has an accessible name and can be
   operated by the keyboard.
 

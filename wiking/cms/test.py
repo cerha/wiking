@@ -235,6 +235,12 @@ class TestPages(_SiteTest):
         assert self.CONTENT in response
 
 
+def _inputs(test, response, name):
+    """Return the input elements of given name found in the response."""
+    return [e for e in test._find_elements(response, 'input')
+            if test._attribute(e, 'name') == name]
+
+
 class TestRegistration(_SiteTest):
     """Test the registration of a new user account and its approval."""
 
@@ -254,8 +260,18 @@ class TestRegistration(_SiteTest):
 
     def _register(self):
         """Submit the registration form and return the activation URI from the e-mail."""
-        form = self._find_form(self._get_follow('/_registration?action=insert'),
-                               fields=('firstname', 'surname', 'email', 'login'))
+        response = self._get_follow('/_registration?action=insert')
+        # The browsers may fill the user's own data in the registration form.
+        for field, autofill in (('firstname', 'given-name'),
+                                ('surname', 'family-name'),
+                                ('email', 'email'),
+                                ('login', 'username'),
+                                ('initial_password', 'new-password')):
+            elements = _inputs(self, response, field)
+            assert elements, field
+            for element in elements:
+                assert self._attribute(element, 'autocomplete') == autofill, field
+        form = self._find_form(response, fields=('firstname', 'surname', 'email', 'login'))
         for field, value in (('firstname', 'New'),
                              ('surname', 'User'),
                              ('email', self.NEW_EMAIL),
@@ -343,6 +359,16 @@ class TestPasswordReset(_SiteTest):
         # The valid code leads to the form for setting a new password.
         response = self._get_follow(uri)
         assert 'Security code verified' in response
+        # The read-only login name lets password managers recognize the account.
+        login, = _inputs(self, response, 'login')
+        assert self._attribute(login, 'readonly') is not None
+        assert self._attribute(login, 'autocomplete') == 'username'
+        assert self._attribute(login, 'value') == self.LOGIN
+        new_password = _inputs(self, response, 'new_password')
+        assert len(new_password) == 2  # The password and its confirmation.
+        for element in new_password:
+            assert self._attribute(element, 'autocomplete') == 'new-password'
+        # The read-only login name is submitted with the form, but ignored.
         form = self._find_form(response, fields=('new_password', 'passcode'))
         self._set_field(form, 'new_password', self.NEW_PASSWORD)
         # The redirect leads to the login page, which is returned with 401.

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2011, 2012, 2013, 2015 OUI Technology Ltd.
-# Copyright (C) 2019, 2020 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -95,9 +95,10 @@ class CryptoKeys(CMSExtensionModule):
                 Field('key', _("Key")),
                 Field('remove', _("Action"), virtual=True,
                       computer=computer(lambda r: _("Remove"))),
-                Field('old_password', _("Current password"),
+                # Encryption passwords are not the login passwords of the user.
+                Field('old_password', _("Current password"), autofill='off',
                       type=pd.Password, verify=False, virtual=True),
-                Field('new_password', _("New password"),
+                Field('new_password', _("New password"), autofill='off',
                       type=pd.Password, virtual=True),
                 Field('delete', virtual=True, computer=computer(lambda row: _("Remove"))),
             )
