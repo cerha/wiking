@@ -4,7 +4,7 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
-## Unreleased
+## 2.4.4 (2026-11-04)
 
 ### User interface
 - Reloading the page after entering a decryption password doesn't send the
