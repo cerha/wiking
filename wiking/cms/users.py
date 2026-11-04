@@ -1127,7 +1127,7 @@ class Users(UserManagementModule, CachingPytisModule):
 
     def _action_subtitle(self, req, action, record=None):
         if action == 'reset_password':
-            return _("Forgotten Password Reset")
+            return _("Restore Forgotten Password")
         return super(Users, self)._action_subtitle(req, action, record=record)
 
     def _state_info(self, req, record):
@@ -1285,7 +1285,7 @@ class Users(UserManagementModule, CachingPytisModule):
         return self.action_update(req, record, action='passwd')
 
     def action_reset_password(self, req):
-        title = _("Forgotten Password Reset")
+        title = _("Restore Forgotten Password")
         expiry_minutes = wiking.cms.cfg.reset_password_expiry_minutes
         uid, query = req.param('uid'), req.param('query')
         if uid or query:

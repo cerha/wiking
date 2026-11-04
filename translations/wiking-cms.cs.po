@@ -3348,8 +3348,8 @@ msgid "You can log in now with the new password."
 msgstr "Nyní se můžete přihlásit s novým heslem."
 
 #: ../wiking/cms/users.py:1130 ../wiking/cms/users.py:1288
-msgid "Forgotten Password Reset"
-msgstr "Přenastavení zapomenutého hesla"
+msgid "Restore Forgotten Password"
+msgstr "Obnovení zapomenutého hesla"
 
 #: ../wiking/cms/users.py:1137
 msgid ""
@@ -3515,7 +3515,7 @@ msgstr ""
 
 #: ../wiking/cms/users.py:1296 ../wiking/cms/users.py:1324
 msgid "Invalid password reset request."
-msgstr "Neplatný požadavek na přenastavení hesla."
+msgstr "Neplatný požadavek na obnovení hesla."
 
 #: ../wiking/cms/users.py:1308
 msgid "Multiple user accounts found for given email address."
@@ -3523,11 +3523,11 @@ msgstr "Pro zadanou e-mailovou adresu bylo nalezeno více uživatelských účt�
 
 #: ../wiking/cms/users.py:1309
 msgid "Please, select the account for which you want to reset the password:"
-msgstr "Zvolte prosím účet, pro který chcete přenastavit heslo:"
+msgstr "Zvolte prosím účet, pro který chcete obnovit heslo:"
 
 #: ../wiking/cms/users.py:1320
 msgid "This password reset request has already been processed."
-msgstr "Tento požadavek na přenastavení zapomenutého hesla byl již zpracován."
+msgstr "Tento požadavek na obnovení zapomenutého hesla byl již zpracován."
 
 #: ../wiking/cms/users.py:1322
 msgid "Can not repeat the action."
@@ -3539,7 +3539,7 @@ msgid ""
 "The request has expired. Please, repeat the request and finish the procedure "
 "in %d minutes."
 msgstr ""
-"Požadavek vypršel. Zopakujte, prosím, požadavek na přenastavení hesla a "
+"Požadavek vypršel. Zopakujte, prosím, požadavek na obnovení hesla a "
 "dokončete potřebné kroky do %d minut."
 
 #: ../wiking/cms/users.py:1335
@@ -3550,12 +3550,12 @@ msgstr "Bezpečnostní kód byl ověřen.  Nyní můžete změnit své heslo."
 #: ../wiking/cms/users.py:1348
 #, python-format
 msgid "A password reset request has been made at %(server_uri)s."
-msgstr "Na serveru %(server_uri)s byl zadán požadavek na přenastavení hesla."
+msgstr "Na serveru %(server_uri)s byl zadán požadavek na obnovení hesla."
 
 #: ../wiking/cms/users.py:1351
 #, python-format
 msgid "Please, follow this link to reset the password for user %s:"
-msgstr "Následujte, prosím, tento odkaz k přenastavení hesla pro uživatele %s."
+msgstr "Následujte, prosím, tento odkaz k obnovení hesla pro uživatele %s:"
 
 #: ../wiking/cms/users.py:1357
 #, python-format
@@ -3569,7 +3569,7 @@ msgid ""
 "possible that someone is trying to break into your account. Contact the "
 "administrator if in doubt."
 msgstr ""
-"Pokud požadavek na přenastavení hesla na %(server_uri)s nebyl zadán z Vaší "
+"Pokud požadavek na obnovení hesla na %(server_uri)s nebyl zadán z Vaší "
 "strany, je možné, že se někdo snaží vloupat do Vašeho účtu. Kontaktujte "
 "správce, pokud máte pochybnosti."
 
@@ -3582,7 +3582,7 @@ msgid ""
 msgstr ""
 "E-mail s bezpečnostním kódem byl odeslán na Vaši e-mailovou adresu pro "
 "ověření požadavku. Zkontrolujte, prosím, příchozí poštu a následujte odkaz v "
-"došlé zprávě do %d minut aby bylo možné provést přenastavení hesla."
+"došlé zprávě do %d minut aby bylo možné provést obnovení hesla."
 
 #: ../wiking/cms/users.py:1378
 msgid "No user account for your query."

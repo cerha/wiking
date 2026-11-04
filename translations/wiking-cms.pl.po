@@ -3324,7 +3324,7 @@ msgid "You can log in now with the new password."
 msgstr "Wprowadź nowe hasło."
 
 #: ../wiking/cms/users.py:1130 ../wiking/cms/users.py:1288
-msgid "Forgotten Password Reset"
+msgid "Restore Forgotten Password"
 msgstr ""
 
 #: ../wiking/cms/users.py:1137
