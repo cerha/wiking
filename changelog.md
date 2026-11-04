@@ -15,6 +15,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - Reloading the page after logging in doesn't send the login form again.  A
   form submitted when the session expired is still processed after logging in.
 
+### Development
+- **Incompatible:** Removed the unused module `wiking.Search`.  Applications
+  using it must implement their own search.
+
 ## 2.4.3 (2026-11-04)
 
 ### User interface

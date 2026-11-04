@@ -40,7 +40,7 @@ from .request import (  # noqa: F401
 )
 from .modules import (  # noqa: F401
     ActionHandler, Documentation, Module, Reload, RequestHandler, Resources,
-    Robots, Search, Session, SiteIcon, SubmenuRedirect,
+    Robots, Session, SiteIcon, SubmenuRedirect,
 )
 from .db import (  # noqa: F401
     APIProvider, CachedTables, CachingPytisModule, CbCachingPytisModule, DBException,

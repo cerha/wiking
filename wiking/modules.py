@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2005-2017 OUI Technology Ltd.
-# Copyright (C) 2019-2020 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -527,99 +527,6 @@ class Session(Module):
     def close(self, req, session_key):
         """Remove persistent session information and clean-up after user logged out."""
         pass
-
-
-class Search(Module, ActionHandler):
-
-    _SEARCH_TITLE = _("Searching")
-    _RESULT_TITLE = _("Search results")
-    _EMPTY_SEARCH_MESSAGE = _("Given search term doesn't contain any searchable term.")
-
-    class SearchForm(lcg.Content):
-
-        _SEARCH_FIELD_LABEL = _("Search words:")
-        _SEARCH_BUTTON_LABEL = _("Search")
-
-        def __init__(self, req):
-            lcg.Content.__init__(self)
-            self._uri = req.uri()
-
-        def export(self, exporter):
-            g = exporter.generator()
-            return g.form(method='POST', action=self._uri, contents=(
-                g.label(self._SEARCH_FIELD_LABEL, 'input'), ' ',
-                g.input(name='input', id='input', tabindex=0, size=20),
-                g.br(),
-                g.submit(self._SEARCH_BUTTON_LABEL, cls='submit'),
-                g.hidden(name='action', value='search'),
-            ))
-
-    class Result:
-
-        def __init__(self, uri, title, sample=None):
-            self._title = title
-            self._sample = sample
-            self._uri = uri
-
-        def uri(self):
-            return self._uri
-
-        def title(self):
-            return self._title
-
-        def sample(self):
-            return self._sample
-
-    def _search_form(self, req, message=None):
-        content = []
-        if message is not None:
-            content.append(lcg.p(message))
-        content = [self.SearchForm(req)]
-        return wiking.Document(self._SEARCH_TITLE, lcg.Container(content))
-
-    def _transform_input(self, input):
-        input = re.sub('[&|!()"\'\\\\]', ' ', input)
-        input = input.strip()
-        input = re.sub(' +', '&', input)
-        return input
-
-    def _perform_search(self, expression, req):
-        return ()
-
-    def _result_item(self, item):
-        sample = item.sample()
-        link = lcg.link(item.uri(), label=item.title(), descr=sample,)
-        if sample is None:
-            result_item = lcg.p((link,))
-        else:
-            result_item = lcg.dl(((link, sample),))
-        return result_item
-
-    def _empty_result_page(self):
-        return lcg.p(_("Nothing found."))
-
-    def _result_page(self, req, result):
-        if result:
-            content = lcg.Container([self._result_item(item) for item in result])
-        else:
-            content = self._empty_result_page()
-        return wiking.Document(self._RESULT_TITLE, content)
-
-    # Actions
-
-    def _default_action(self, req, **kwargs):
-        return 'view'
-
-    def action_view(self, req, **kwargs):
-        return self._search_form(req)
-
-    def action_search(self, req, **kwargs):
-        input = req.param('input', '')
-        expression = self._transform_input(input)
-        if not expression:
-            return self._search_form(req, message=self._EMPTY_SEARCH_MESSAGE)
-        result = self._perform_search(expression, req)
-        return self._result_page(req, result)
 
 
 class Reload(Module):
