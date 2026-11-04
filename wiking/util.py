@@ -1591,8 +1591,16 @@ class CookieAuthenticationProvider(AuthenticationProvider):
     must be passed together with users login name and password in parameters
     'login' and 'password'.
 
+    After a successful login through 'LoginDialog' displayed for a GET
+    request, the client is redirected to the requested URI, so that reloading
+    the page doesn't send the login form again (POST/Redirect/GET).  When the
+    login dialog was displayed for a POST request (typically a form submission
+    after the session expired), the request continues to be processed with the
+    original parameters, which were passed through the login form.
+
     """
     _SESSION_COOKIE = 'session'
+    _LOGIN_PARAMS = ('command', 'login', 'password', '__log_in', '__log_in_redirect')
     _AUTH_TYPE = 'Cookie'
     _IOS10_UA_MATCHER = re.compile(r' OS 10_\d+_\d+ like Mac OS X')
 
@@ -1615,6 +1623,12 @@ class CookieAuthenticationProvider(AuthenticationProvider):
             session_key = session.init(req, user, self._AUTH_TYPE)
             application.login_hook(req, user)
             self._set_session_cookie(req, session_key)
+            if req.param('__log_in_redirect'):
+                raise wiking.Redirect(req.uri(), *[
+                    (name, value)
+                    for name in req.params() if name not in self._LOGIN_PARAMS
+                    for value in pytis.util.xtuple(req.param(name)) if isinstance(value, str)
+                ])
         else:
             # Is there an existing session?
             session_key = req.cookie(self._SESSION_COOKIE)
@@ -2001,7 +2015,8 @@ class LoginDialog(lcg.Content):
             login_type = 'text'
         content = [
             hidden_field(param, req.param(param))
-            for param in req.params() if param not in ('command', 'login', 'password', '__log_in')
+            for param in req.params() if param not in ('command', 'login', 'password', '__log_in',
+                                                       '__log_in_redirect')
         ] + [
             g.label(login_label + ':', for_=ids.login) + g.br(),
             g.input(type=login_type, name='login', value=req.param('login'),
@@ -2013,6 +2028,11 @@ class LoginDialog(lcg.Content):
                     autocomplete='current-password'),
             g.br(),
             g.hidden(name='__log_in', value='1'),
+            # Redirect after login (POST/Redirect/GET) unless the login form was displayed
+            # for a POST request, such as a form submission after session expiration.  The
+            # submitted data passed through the hidden fields would be lost.
+            (g.hidden(name='__log_in_redirect', value='1')
+             if req.method() == 'GET' or req.param('__log_in_redirect') else ''),
             # Translators: Login button label - verb in imperative.
             g.button(g.span(_("Log in")), type='submit', cls='submit'),
         ]

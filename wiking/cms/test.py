@@ -201,6 +201,32 @@ class TestLogin(_SiteTest):
         assert self._logged_in(response)
         assert 'Wiking Test' in response
 
+    def test_login_redirect(self):
+        # The login redirects to the requested URI with its parameters, so that
+        # reloading the page doesn't send the login form again.
+        response = self._get('/?command=login&foo=bar', status='*')
+        form = self._find_form(response, fields=('login', 'password', '__log_in_redirect'))
+        self._set_field(form, 'login', self.LOGIN)
+        self._set_field(form, 'password', self.PASSWORD)
+        response = self._submit_form(form, follow=False, status=302)
+        location = urllib.parse.urlparse(response.headers['Location'])
+        assert location.path == '/'
+        assert urllib.parse.parse_qsl(location.query) == [('foo', 'bar')]
+        assert self._logged_in(self._follow(response))
+
+    def test_login_after_post(self):
+        # The login form displayed for a POST request (such as a form submission
+        # after the session expired) passes the submitted data and doesn't
+        # redirect, as the data would be lost.
+        response = self._post('/_registration', dict(action='passwd'), status='*')
+        form = self._find_form(response, fields=('login', 'password', ('action', 'passwd')))
+        assert '__log_in_redirect' not in form.fields
+        self._set_field(form, 'login', self.LOGIN)
+        self._set_field(form, 'password', self.PASSWORD)
+        response = self._submit_form(form, follow=False)
+        assert self._logged_in(response)
+        assert self._find_form(response, fields=('new_password',))
+
     def test_invalid_password(self):
         response = self._login(self.LOGIN, 'invalid password')
         assert not self._logged_in(response)
