@@ -42,6 +42,7 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the number of found records, are announced by screen readers (Pytis).
 
 ### Development
+- Requires LCG 0.9.1 and Pytis 1.3.1.
 - New dependencies `standard-cgi` and `standard-cgitb` on Python 3.13 and
   newer, where the modules `cgi` and `cgitb` are no longer a part of the
   standard library.
