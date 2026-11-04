@@ -32,6 +32,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - Fixed users of a group contained in several other groups missing in the
   members of the group (such as the recipients of notifications).
 
+### Development
+- Requires LCG 0.9.2 and Pytis 1.3.2.
+
 ## 2.4.2 (2026-11-04)
 
 ### User interface
