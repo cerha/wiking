@@ -281,11 +281,13 @@ body .dropdown-widget.expanded > .dropdown-panel {
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
-#main-heading.initial-focus:focus-visible {
-    /* The main heading is focused on page load to get the screen reader users
-     * directly to the content (see wiking.js).  The class is removed as soon as
-     * the user interacts with the page, so the indication appears normally when
-     * the user returns to the heading by keyboard. */
+.initial-focus:focus-visible {
+    /* The element was focused on page load by lcg.initial_focus(), such as the
+     * main heading to get the screen reader users directly to the content (see
+     * wiking.js).  The class is removed as soon as the user interacts with the
+     * page, so the indication appears normally when the user navigates by
+     * keyboard.  LCG defines the same rule in lcg-widgets.css, but that
+     * stylesheet is only present on pages with LCG widgets. */
     outline: none;
 }
 

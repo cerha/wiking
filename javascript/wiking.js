@@ -1,7 +1,7 @@
 /* -*- coding: utf-8 -*-
  *
  * Copyright (C) 2008-2018 OUI Technology Ltd.
- * Copyright (C) 2019-2025 Tomáš Cerha <cerha@truecode.cz>
+ * Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -59,29 +59,20 @@ wiking.Handler = class extends lcg.KeyHandler {
         // page (see the Navigation chapter of the user documentation).  Messages
         // follow right after the heading, so they are not skipped by this.  Don't
         // do it when the URL points to an anchor within the page or when the page
-        // wants to focus another element itself.
+        // wants to focus another element itself (such as a form control which
+        // reloaded the page, see lcg.initial_focus()).
         //
         // Neither is it done when the browser restored a scroll position (on
         // reload or when returning back to the page), because the user continues
         // where they left off rather than starting to read the page.
         //
-        // The heading should not appear focused until the user actually starts
-        // navigating by keyboard, as an outlined heading on a freshly opened page
-        // looks odd to everyone else.  ':focus-visible' alone doesn't ensure that
-        // -- browsers also take the last user interaction into account, so opening
-        // the page from the keyboard (such as by Ctrl-R) makes even this scripted
-        // focus count as keyboard induced.  Hence the class suppressing the
-        // indication explicitly, until the first interaction of the user.
+        // The heading doesn't appear focused until the user starts navigating by
+        // keyboard (see lcg.initial_focus()).
         let heading = document.getElementById('main-heading')
         if (heading && window.scrollY === 0 && !self.location.hash
-            && !document.querySelector('[autofocus]')) {
-            let reveal = () => heading.classList.remove('initial-focus')
-            heading.classList.add('initial-focus')
-            heading.addEventListener('blur', reveal, {once: true})
-            document.addEventListener('keydown', reveal, {once: true})
-            // Note: The native focus() is used here rather than the jQuery method,
-            // which doesn't accept the options.
-            heading.focus({preventScroll: true})
+            && !document.querySelector('[autofocus]')
+            && (!document.activeElement || document.activeElement === document.body)) {
+            lcg.initial_focus(heading)
         }
 
         // Use smooth scrolling for in-page links.
