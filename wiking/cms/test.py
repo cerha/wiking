@@ -208,8 +208,11 @@ class TestLogin(_SiteTest):
 
     def test_logout(self):
         self._login(self.LOGIN, self.PASSWORD)
-        response = self._get_follow('/?command=logout')
-        assert not self._logged_in(response)
+        # The logout redirects to remove the command from the URI (reload must not
+        # repeat it).
+        response = self._get('/?command=logout', status=302)
+        assert 'command' not in response.headers['Location']
+        assert not self._logged_in(self._follow(response))
 
 
 class TestPages(_SiteTest):

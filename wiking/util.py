@@ -1623,11 +1623,13 @@ class CookieAuthenticationProvider(AuthenticationProvider):
                 self._set_session_cookie(req, session_key)
             else:
                 user = None
-        if req.param('command') == 'logout' and user:
-            session.close(req, session_key)
-            self._set_session_cookie(req, None)
-            application.logout_hook(req, user)
-            user = None
+        if req.param('command') == 'logout':
+            if user:
+                session.close(req, session_key)
+                self._set_session_cookie(req, None)
+                application.logout_hook(req, user)
+            # Remove the command from the URI to avoid its repetition on reload.
+            raise wiking.Redirect(req.uri())
         elif req.param('command') == 'login' and not user:
             raise wiking.AuthenticationRedirect()
         return user
