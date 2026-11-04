@@ -29,6 +29,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - The highlight of the found record no longer hides the focus indication of
   the row focused after an index search
   ([#521](https://itsng.oui.technology/its/issues/521)).
+- VoiceOver in Safari starts reading the page at the main heading instead of
+  the beginning of the page.
 
 ### Development
 - New dependencies `standard-cgi` and `standard-cgitb` on Python 3.13 and

@@ -68,12 +68,19 @@ wiking.Handler = class extends lcg.KeyHandler {
         //
         // The heading doesn't appear focused until the user starts navigating by
         // keyboard (see lcg.initial_focus()).
-        let heading = document.getElementById('main-heading')
-        if (heading && window.scrollY === 0 && !self.location.hash
-            && !document.querySelector('[autofocus]')
-            && (!document.activeElement || document.activeElement === document.body)) {
-            lcg.initial_focus(heading)
-        }
+        //
+        // The focus is moved with a delay, because VoiceOver in Safari ignores
+        // the focus moved before it finishes processing the loaded page and
+        // starts at the beginning of the page.  The conditions are evaluated
+        // after the delay, as the focus may have been moved meanwhile.
+        setTimeout(() => {
+            let heading = document.getElementById('main-heading')
+            if (heading && window.scrollY === 0 && !self.location.hash
+                && !document.querySelector('[autofocus]')
+                && (!document.activeElement || document.activeElement === document.body)) {
+                lcg.initial_focus(heading)
+            }
+        }, 500)
 
         // Use smooth scrolling for in-page links.
         $('a[href*="#"]').each((i, element) => {
