@@ -66,6 +66,12 @@ Wiking is Free Software, distributed under the terms of the **GNU General Public
 License v2 (GPLv2)**.  See the `COPYING` file for details.
 
 
+## Changelog
+
+For a history of changes in each version, see the
+[changelog](https://github.com/cerha/wiking/blob/master/changelog.md).
+
+
 ## Installation
 
 Wiking is a pure Python library running on Python 3.5 or later and may be
