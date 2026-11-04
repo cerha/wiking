@@ -19,6 +19,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   in the form for editing their own account, but not in the forms for
   managing other users' accounts.  Encryption key passwords are not confused
   with login passwords by password managers.
+- Fixed an internal error on login to an account whose stored password has an
+  unknown format.  The login is refused as with a wrong password and the
+  format is logged ([`UniversalPasswordStorage`](wiking/util.py)).
 
 #### Accessibility
 - Non-editable form fields can be focused and read by screen readers (Pytis).

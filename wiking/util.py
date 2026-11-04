@@ -1384,8 +1384,8 @@ class Pbkdf2PasswordStorage(PasswordStorage):
         return ':'.join((str(iterations), salt, hashed_password))
 
     def check_password(self, password, stored_password):
-        iterations, salt, stored_hash = stored_password.split(':')
         try:
+            iterations, salt, stored_hash = stored_password.split(':')
             iterations = int(iterations)
         except ValueError:
             return False
@@ -1445,8 +1445,13 @@ class UniversalPasswordStorage(PasswordStorage):
         self._default_storage = self._storage[self._default_prefix]
 
     def check_password(self, password, stored_password):
-        prefix, stored_password = stored_password.split(':', 1)
-        storage = self._storage[prefix]
+        # A malformed stored password (such as a placeholder written by a data
+        # migration) is refused as a wrong password rather than an error.
+        prefix, sep, stored_password = (stored_password or '').partition(':')
+        storage = self._storage.get(prefix) if sep else None
+        if storage is None:
+            log(OPR, "Unknown stored password format of prefix:", prefix)
+            return False
         return storage.check_password(password, stored_password)
 
     def stored_password(self, password):
@@ -1479,6 +1484,8 @@ def test_password_storage():
             if prefix:
                 assert ustorage.check_password(passwd, prefix + ':' + stored)
                 assert not ustorage.check_password('xx', prefix + ':' + stored)
+    for stored in ('*', '', None, 'xxx:abc', 'pbkdf2:abc', 'pbkdf2:1:2:3:4'):
+        assert not ustorage.check_password('bla', stored)
 
 
 class AuthenticationProvider:
