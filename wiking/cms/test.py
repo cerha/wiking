@@ -351,8 +351,11 @@ class TestPasswordReset(_SiteTest):
         form = self._find_form(self._get_follow('/_registration?action=reset_password'),
                                fields=('query',))
         self._set_field(form, 'query', self.LOGIN)
-        self._submit_form(form, status='*')
+        # The redirection prevents sending the e-mail again on reload.
+        response = self._submit_form(form, follow=False, status=302)
+        assert 'E-mail with a security code has been sent' in self._follow(response)
         # The security code is sent by e-mail.
+        assert len(self.mail) == 1
         assert self.mail[0].addr == self.LOGIN
         uri = self._mail_uri(self.mail[0])
         self._get(uri.replace('passcode=', 'passcode=x'), status=400)

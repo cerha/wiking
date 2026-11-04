@@ -9,6 +9,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ### User interface
 - Reloading the page after entering a decryption password doesn't send the
   password again.
+- Reloading the page after requesting a forgotten password reset doesn't send
+  another e-mail, which invalidated the security code sent before.
 
 ## 2.4.3 (2026-11-04)
 

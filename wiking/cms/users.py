@@ -1308,6 +1308,13 @@ class Users(UserManagementModule, CachingPytisModule):
     def action_reset_password(self, req):
         title = _("Restore Forgotten Password")
         expiry_minutes = wiking.cms.cfg.reset_password_expiry_minutes
+        if req.param('sent'):
+            # Displayed after redirection to prevent sending the e-mail again on reload.
+            return Document(title, lcg.p(_("E-mail with a security code has been sent to your "
+                                           "e-mail address for verification of the request. "
+                                           "Please, check your inbox and follow the link "
+                                           "within %d minutes to be able reset your password.",
+                                           expiry_minutes)))
         uid, query = req.param('uid'), req.param('query')
         if uid or query:
             if uid:
@@ -1386,15 +1393,12 @@ class Users(UserManagementModule, CachingPytisModule):
                         err = send_mail(user.email(), title, text, lang=req.preferred_language())
                         if err:
                             req.message(_("Failed sending e-mail:") + ' ' + err, req.ERROR)
-                            msg = _("Please, try repeating your request later "
-                                    "or contact the administrator if the problem persists.")
-                        else:
-                            msg = _("E-mail with a security code has been sent to your "
-                                    "e-mail address for verification of the request. "
-                                    "Please, check your inbox and follow the link "
-                                    "within %d minutes to be able reset your password.",
-                                    expiry_minutes)
-                        return Document(title, lcg.p(msg))
+                            return Document(title, lcg.p(
+                                _("Please, try repeating your request later "
+                                  "or contact the administrator if the problem persists.")))
+                        # Redirect to prevent sending the e-mail again on reload (the
+                        # new security code would also invalidate the previous one).
+                        raise wiking.Redirect(req.uri(), action='reset_password', sent='1')
             else:
                 req.message(_("No user account for your query."), req.ERROR)
 
