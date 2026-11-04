@@ -333,23 +333,25 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
             return None
         result = []
         for panel in panels:
-            title = g.a(panel.title(), id='panel-' + panel.id() + '-anchor', tabindex=0,
-                        cls='panel-anchor')
+            # Only the title itself goes inside the heading.  The controls follow
+            # it, so that they don't become a part of the heading's accessible name.
+            titlebar = [g.h3(g.a(panel.title(), id='panel-' + panel.id() + '-anchor',
+                                 tabindex=0, cls='panel-anchor'))]
             titlebar_content = panel.titlebar_content()
             if titlebar_content:
-                title += titlebar_content.export(context)
+                titlebar.append(titlebar_content.export(context))
             channel = panel.channel()
             if channel:
                 # Translators: ``RSS channel'' is terminology idiom, see Wikipedia.
                 # The placeholder %s is replaced by channel title.
                 channel_title = _("RSS channel %s", panel.title())
-                title += g.a(g.span('', cls='feed-icon'),
-                             href=channel, aria_label=channel_title, title=channel_title,
-                             type='application/rss+xml', cls='feed-link')
+                titlebar.append(g.a(g.span('', cls='feed-icon'),
+                                    href=channel, aria_label=channel_title, title=channel_title,
+                                    type='application/rss+xml', cls='feed-link'))
             content = panel.content()
             # Add a fake container to force the heading level start at 4.
             lcg.Container(lcg.Section('', lcg.Section('', content)))
-            result.append(g.div((g.h3(title),
+            result.append(g.div((g.div(titlebar, cls='panel-titlebar'),
                                  g.div(content.export(context), cls='panel-content')),
                                 id='panel-' + self._safe_css_id(panel.id()), cls='panel',
                                 role='complementary',

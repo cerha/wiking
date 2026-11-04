@@ -347,9 +347,6 @@ form.activation-form {
 div.item span.panel-field-date {
     font-weight: bold;
 }
-.panel .feed-link {
-    float: right;
-}
 .pytis-form.itemized-view.user-roles div.summary,
 .pytis-form.itemized-view.role-members div.summary,
 .pytis-form.itemized-view.contained-roles div.summary,
@@ -849,14 +846,20 @@ body.non-maximized #root-wrap {
     border-radius: 5px;
     background-color: $color.background;
 }
-#panels .panel h3 {
+#panels .panel-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     padding: 4px 6px;
-    margin: 0;
-    font-size: 1.2em;
     position: relative;
     background-color: $color.heading-bg;
     border-bottom: 1px solid $color.top-border;
     border-radius: 5px 5px 0 0;
+}
+#panels .panel-titlebar h3 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.2em;
 }
 #panels .panel-content {
     padding: 4px 6px;
