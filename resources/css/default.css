@@ -1138,8 +1138,8 @@ body .pytis-form.browse-form table.data-table tfoot td {
     background-color: $color.frame-bg;
     border-color: $color.frame-border;
 }
-body .pytis-form.browse-form #found-record {
-    outline: $color.highlight-bg solid 1px;
+body .pytis-form #found-record {
+    background-color: color-mix(in srgb, $color.highlight-bg 30%, transparent);
 }
 body .pytis-form.list-view .tree-indent {
     border-left-color: $color.frame-border

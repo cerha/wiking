@@ -1169,8 +1169,8 @@ class Themes(StyleManagementModule, wiking.CachingPytisModule):
               # Translators: Website background (e.g. color)
               _Field('background', _("Background")),
               _Field('highlight-bg', _("Highlight background"),
-                     descr=_("Background highlighting may be used for emphasizing the current "
-                             "language, etc.")),
+                     descr=_("Background color used for highlighting, such as the record "
+                             "found by search or index navigation.")),
               _Field('link', _("Link")),
               _Field('link-visited', _("Visited link")),
               # Translators: Computer terminology. Term for how a website hyperlink changes when

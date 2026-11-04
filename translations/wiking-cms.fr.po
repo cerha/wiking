@@ -507,9 +507,10 @@ msgid "Highlight background"
 msgstr "Mettre l'arrière-plan en surbrillance"
 
 #: ../wiking/cms/cms.py:1172
+#, fuzzy
 msgid ""
-"Background highlighting may be used for emphasizing the current language, "
-"etc."
+"Background color used for highlighting, such as the record found by search "
+"or index navigation."
 msgstr ""
 "La surbrillance peut être utilisé pour souigner la langue actuelle, etc."
 

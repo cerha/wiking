@@ -505,9 +505,10 @@ msgid "Highlight background"
 msgstr "Sfondo illuminato"
 
 #: ../wiking/cms/cms.py:1172
+#, fuzzy
 msgid ""
-"Background highlighting may be used for emphasizing the current language, "
-"etc."
+"Background color used for highlighting, such as the record found by search "
+"or index navigation."
 msgstr ""
 "L'illuminazione attraverso il colore dello sfondo, può essere usata ad "
 "esempio per visualizzare la lingua attuale ecc."
