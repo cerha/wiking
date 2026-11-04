@@ -440,10 +440,14 @@ class Request(ServerInterface):
         return reversed(sorted(items, key=lambda item: item.params.get('q', 1.0)))
 
     def cookie(self, name, default=None):
-        """Get the value of given cookie as a string or return DEFAULT if the cookie was not set."""
+        """Get the value of given cookie as a string or return DEFAULT if the cookie was not set.
+
+        The value is URL decoded (see 'set_cookie()').
+
+        """
         if name in self._cookies:
             try:
-                return self._cookies[name].value
+                return urllib.parse.unquote(self._cookies[name].value)
             except UnicodeDecodeError:
                 return default
         else:
@@ -454,7 +458,11 @@ class Request(ServerInterface):
 
         Arguments:
           name -- cookie name as a string.
-          value -- string value to store or None to remove the cookie.
+          value -- string value to store or None to remove the cookie.  The
+            value is URL encoded, so that the cookie only contains ASCII
+            characters (browsers don't handle other characters consistently)
+            and it is compatible with the cookies set by 'lcg.Cookies' in
+            JavaScript.
           expires -- cookie expiration time in seconds or None for unlimited
             cookie.
           domain -- cookie domain restriction (browser will not send the cookie
@@ -479,10 +487,12 @@ class Request(ServerInterface):
         if value is None:
             if name in self._cookies:
                 del self._cookies[name]
+            value = ''
         else:
+            value = urllib.parse.quote(str(value), safe='')
             self._cookies[name] = value
         cookie = http.cookies.SimpleCookie()
-        cookie[name] = value or ''
+        cookie[name] = value
         cookie[name]['path'] = '/'
         if expires is not None:
             cookie[name]['Expires'] = expires
@@ -908,8 +918,7 @@ class Request(ServerInterface):
         if timezone is self._UNDEFINED:
             offsets = self.cookie(self._TZ_OFFSETS_COOKIE)
             try:
-                summer_offset, winter_offset = [int(x) for x in
-                                                urllib.parse.unquote(offsets).split(';')]
+                summer_offset, winter_offset = [int(x) for x in offsets.split(';')]
             except (ValueError, TypeError, AttributeError):
                 timezone = wiking.cfg.default_timezone
             else:

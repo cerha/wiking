@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2012-2017 OUI Technology Ltd.
-# Copyright (C) 2019-2020 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -790,6 +790,23 @@ class TestRequest(Test):
         assert self._probe(lambda req: req.header('X-Wiking-Test')) == 'value'
         assert self._probe(lambda req: req.header('X-Nonexistent')) is None
         assert self._probe(lambda req: req.header('X-Nonexistent', 'dflt')) == 'dflt'
+        # WSGI passes the header bytes decoded as latin-1, but the clients
+        # send non-ASCII characters as UTF-8.
+        self._headers['X-Wiking-Test'] = 'kačer'.encode('utf-8').decode('latin-1')
+        assert self._probe(lambda req: req.header('X-Wiking-Test')) == 'kačer'
+
+    def test_cookie(self):
+        value = 'kačer á; "x" %41'
+        self._probe(lambda req: req.set_cookie('wiking_test', value))
+        # The value is URL encoded, so that the cookie only contains ASCII
+        # characters (browsers, such as Safari, garble the other ones).
+        assert [c.value for c in self._cookies if c.name == 'wiking_test'] == [
+            'ka%C4%8Der%20%C3%A1%3B%20%22x%22%20%2541']
+        assert self._probe(lambda req: req.cookie('wiking_test')) == value
+        assert self._probe(lambda req: req.cookie('wiking_nonexistent', 'dflt')) == 'dflt'
+        # The cookies set by JavaScript (lcg.Cookies) are URL encoded too.
+        self._headers['Cookie'] = 'wiking_test=ka%C4%8Der%3B60'
+        assert self._probe(lambda req: req.cookie('wiking_test')) == 'kačer;60'
 
     def test_uri(self):
         assert self._probe(lambda req: req.uri(), '/x/y?a=1') == '/x/y'

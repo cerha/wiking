@@ -156,7 +156,10 @@ class WsgiRequest(wiking.Request):
             environ_name = 'CONTENT_LENGTH'
         else:
             environ_name = 'HTTP_' + name.replace('-', '_').upper()
-        return self._environ.get(environ_name, default)
+        # The response headers are sent as UTF-8 (see 'set_header()'), so
+        # the values echoed back by the client (such as cookies) must be
+        # decoded the same way.
+        return self._wsgi_str(self._environ.get(environ_name, default))
 
     def set_header(self, name, value, **params):
         def encode(string):

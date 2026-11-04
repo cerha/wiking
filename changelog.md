@@ -11,6 +11,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   translucent tint of the theme's highlight color in both the table and list
   layout instead of a thin outline of the table row
   ([#521](https://itsng.oui.technology/its/issues/521)).
+- Fixed non-ASCII characters in values stored in cookies, such as the
+  remembered search string of a browse form, which were garbled when read
+  back in the next request (particularly in Safari).  The cookie values are
+  now URL encoded by [`Request.set_cookie()`](wiking/request.py).
 
 #### Accessibility
 - The focus stays on the browse form control which reloaded the page (such as
