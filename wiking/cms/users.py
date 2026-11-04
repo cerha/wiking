@@ -1387,8 +1387,8 @@ class Users(UserManagementModule, CachingPytisModule):
                     g.strong(g.label(_("Enter your login name or e-mail address") + ':',
                                      ids.query)),
                     g.div((
-                        g.input(name='query', value=req.param('query'), id=ids.query,
-                                tabindex=0, size=60),
+                        g.input(name='query', value=req.param('query') or req.param('login'),
+                                id=ids.query, tabindex=0, size=60),
                         g.noescape('&nbsp;'),
                         # Translators: Button name. Computer terminology. Use an appropriate
                         # term common for submitting forms in a computer application.

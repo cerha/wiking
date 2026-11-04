@@ -2007,9 +2007,14 @@ class LoginDialog(lcg.Content):
             # Translators: Login button label - verb in imperative.
             g.button(g.span(_("Log in")), type='submit', cls='submit'),
         ]
+        forgotten_password_uri = self._forgotten_password_uri
+        if forgotten_password_uri and req.param('login'):
+            # Prefill the login name previously entered in the login form.
+            forgotten_password_uri += (('&' if '?' in forgotten_password_uri else '?') +
+                                       urllib.parse.urlencode({'login': req.param('login')}))
         links = [g.li(g.a(label, href=uri)) for label, uri in
                  ((_("Register a new user account"), self._registration_uri),
-                  (_("Restore forgotten password"), self._forgotten_password_uri)) if uri]
+                  (_("Restore forgotten password"), forgotten_password_uri)) if uri]
         if links:
             content.append(g.ul(*links))
         if not req.https() and wiking.cfg.force_https_login:

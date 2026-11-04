@@ -7,6 +7,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### User interface
+- The forgotten password form is prefilled with the login name entered in the
+  login form before following the link "Restore forgotten password".
 
 #### Accessibility
 - The main menu button on narrow screens has an accessible name and can be
