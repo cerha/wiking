@@ -6,6 +6,12 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ## Unreleased
 
+### User interface
+
+#### Accessibility
+- The main menu button on narrow screens has an accessible name and can be
+  operated by the keyboard.
+
 ### Wiking CMS
 - Fixed users of a group contained in several other groups missing in the
   members of the group (such as the recipients of notifications).

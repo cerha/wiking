@@ -283,8 +283,8 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
 
     def _menu(self, context):
         g = self._generator
-        return (g.div(g.span('', cls='menu-icon', tabindex=0),
-                      aria_label=_("Menu"), aria_role='button', cls='menu-button'),
+        return (g.div(g.span('', cls='menu-icon'),
+                      aria_label=_("Menu"), role='button', tabindex=0, cls='menu-button'),
                 self.MainMenu(context.node().root()).export(context))
 
     def _submenu(self, context):

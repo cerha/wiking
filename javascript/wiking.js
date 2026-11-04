@@ -200,6 +200,15 @@ wiking.MainMenu = class extends lcg.FoldableTree {
             .attr('role', 'button')
             .attr('aria-expanded', 'false')
             .on('click', this._on_toggle_main_menu.bind(this))
+            .on('keydown', event => {
+                // A div with the role 'button' doesn't fire 'click' on its own.
+                let key = this._event_key(event)
+                if (key === 'Enter' || key === 'Space') {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    this._on_toggle_main_menu(event)
+                }
+            })
         this.element.addClass('collapsed')
             .attr('role', 'presentation')
     }
