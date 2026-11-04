@@ -34,6 +34,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   page title is not repeated by the name of the main content landmark.
 - The summary of validation errors above forms is announced by screen
   readers (Pytis) ([#475](https://itsng.oui.technology/its/issues/475)).
+- The results of searching, filtering and paging in browse forms, such as
+  the number of found records, are announced by screen readers (Pytis).
 
 ### Development
 - New dependencies `standard-cgi` and `standard-cgitb` on Python 3.13 and
