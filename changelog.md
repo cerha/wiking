@@ -14,10 +14,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 #### Accessibility
 - The focus stays on the browse form control which reloaded the page (such as
-  the sorting, the number of records per page, the page selection or the
-  Previous/Next buttons) instead of returning to the start of the page.  The
-  page is not scrolled and the focus is indicated only after the user starts
-  navigating by keyboard (Pytis)
+  the search field, the sorting, the number of records per page, the page
+  selection or the Previous/Next buttons) instead of returning to the start
+  of the page.  The page is not scrolled and the focus is indicated only after
+  the user starts navigating by keyboard (Pytis)
   ([#520](https://itsng.oui.technology/its/issues/520)).
 - The Tab key leaves the alphabetical index of a browse form instead of
   passing through all its letters, which are traversed by the arrow keys
