@@ -145,7 +145,7 @@ class RoleSets(UserManagementModule, CachingPytisModule):
             c = {}
             for r, role_list in containment.items():
                 for rr in role_list:
-                    c[rr] = [r]
+                    c.setdefault(rr, []).append(r)
             containment = c
         else:
             assert what_to_add == 'included', what_to_add

@@ -4,6 +4,12 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### Wiking CMS
+- Fixed users of a group contained in several other groups missing in the
+  members of the group (such as the recipients of notifications).
+
 ## 2.4.2 (2026-11-04)
 
 ### User interface
