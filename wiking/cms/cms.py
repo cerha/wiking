@@ -351,6 +351,10 @@ class CMSModule(wiking.PytisModule, wiking.RssModule):
         ])
         unavailable_names = (set(crypto_names) - available_names -
                              set(wiking.cfg.ignored_crypto_names))
+        if password is not None and not unavailable_names:
+            # Redirect after the decryption dialog submission to prevent sending the
+            # password again on reload.
+            raise wiking.Redirect(req.uri())
         if unavailable_names:
             raise wiking.Abort(wiking.Document(
                 title=_("Attempting to Access Encrypted Area"),
