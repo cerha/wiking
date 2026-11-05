@@ -16,6 +16,7 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - The dropdown of the main menu is never narrower than its item and the
   expanded item casts a shadow together with the dropdown, so that they
   appear as one continuous shape.
+- The arrow of the main menu item doesn't move up when its dropdown expands.
 
 #### Accessibility
 - The found record receives the keyboard focus also after returning to the
