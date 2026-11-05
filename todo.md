@@ -27,6 +27,22 @@ tracker yet.  Please use the tracker if you have your own suggestions.
   friends, but keep the collecting for publication exports, where the messages
   belong to the user, not to the log.
 
+- Determine the user's time zone by its name.  'wiking.js' reports just the
+  summer and winter UTC offsets and 'TZInfo' guesses the DST change dates by
+  the European rules.  The browser gives the exact zone name
+  ('Intl.DateTimeFormat().resolvedOptions().timeZone', such as
+  'Europe/Prague'), so the server could convert the times by 'zoneinfo'
+  exactly and name any time zone in the user's language by Babel (CLDR),
+  which would also allow configuring 'default_timezone' by name.  Keep
+  accepting the offsets cookie as a fallback.
+
+- Convert the displayed times to the user's time zone in the browser.  The
+  time zone is not known on the first request of a visit, so the times are
+  displayed in the default time zone with its name there.  LCG could export
+  the UTC time (such as '<time datetime="...">') together with the format
+  string of the current language and JavaScript could display it in the local
+  time zone already on the first page.
+
 - Keep the module caches in instances rather than in classes.
   'WikingResolver._wiking_module_class_cache',
   'WikingResolver._wiking_module_instance_cache' and

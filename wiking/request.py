@@ -914,13 +914,21 @@ class Request(ServerInterface):
     """Misspelled method name kept for backwards compatibility. Use 'preferred_language()'."""
 
     def timezone(self):
+        """Return the user's time zone as a 'datetime.tzinfo' instance or None.
+
+        The time zone is reported by the browser through a cookie set by
+        JavaScript on page load, so it is not known on the first request of a
+        visit (None is returned).  The time zone given by the configuration
+        option 'default_timezone' is used in such case.
+
+        """
         timezone = self._timezone
         if timezone is self._UNDEFINED:
             offsets = self.cookie(self._TZ_OFFSETS_COOKIE)
             try:
                 summer_offset, winter_offset = [int(x) for x in offsets.split(';')]
             except (ValueError, TypeError, AttributeError):
-                timezone = wiking.cfg.default_timezone
+                timezone = None
             else:
                 timezone = wiking.TZInfo(summer_offset, winter_offset)
             self._timezone = timezone
@@ -963,7 +971,8 @@ class Request(ServerInterface):
             localizer = self._localizer[lang]
         except KeyError:
             localizer = lcg.Localizer(lang, translation_path=wiking.cfg.translation_path,
-                                      timezone=self.timezone())
+                                      timezone=self.timezone(),
+                                      default_timezone=wiking.cfg.default_timezone)
             self._localizer[lang] = localizer
         return localizer
 

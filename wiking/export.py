@@ -64,7 +64,9 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
     class Context(lcg.HtmlExporter.Context):
 
         def _init_kwargs(self, req=None, layout='default', **kwargs):
-            super(Exporter.Context, self)._init_kwargs(timezone=req.timezone(), **kwargs)
+            super(Exporter.Context, self)._init_kwargs(
+                timezone=req.timezone(), default_timezone=wiking.cfg.default_timezone, **kwargs
+            )
             assert layout in pytis.util.public_attr_values(self._exporter.Layout), layout
             self._req = req
             self._layout = layout

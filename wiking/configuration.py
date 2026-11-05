@@ -581,8 +581,10 @@ class Configuration(pytis.util.Configuration):
 
     class _Option_default_timezone(pc.Option):
         _DESCR = "Default time zone"
-        _DOC = ("The time zone to use when obtaining client's time zone info fails. "
-                "The value must be a 'datetime.tzinfo' instance.  In most situations "
+        _DOC = ("The time zone to use when obtaining client's time zone info fails, "
+                "such as on the first request of a visit.  The times are displayed "
+                "together with the name of the time zone in such case.  The value "
+                "must be a 'datetime.tzinfo' instance.  In most situations "
                 "'wiking.TZInfo' can be used.  See its docstring for usage and "
                 "limitations.  When None, times will be displayed in UTC when "
                 "client's time zone can not be determined.")

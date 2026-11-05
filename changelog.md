@@ -22,6 +22,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   expanded item casts a shadow together with the dropdown, so that they
   appear as one continuous shape.
 - The arrow of the main menu item doesn't move up when its dropdown expands.
+- Times displayed on the first page of a visit, when the user's time zone is
+  not known yet, are followed by the name of the default time zone used
+  instead (LCG) ([#525](https://itsng.oui.technology/its/issues/525)).
 - Fixed the decryption password dialog, which failed to display.
 
 #### Accessibility
@@ -40,12 +43,16 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the beginning of the page.
 
 ### Development
+- [`Request.timezone()`](wiking/request.py) returns None when the user's
+  time zone is not known instead of the configured default time zone.
 - **Incompatible:** Removed the unused class `wiking.ConfirmationDialog`.
   Use [`pytis.web.ConfirmationDialog`](https://github.com/cerha/pytis)
   instead.
 - The tracebacks displayed in the debug mode (on the error page or in place of
   CMS content which failed to process) scroll horizontally instead of
   overflowing the page layout.
+- Fixed [`TZInfo.tzname()`](wiking/util.py), which failed.  It now returns
+  names such as "UTC+2" or "UTC-4".
 
 ## 2.4.4 (2026-11-04)
 

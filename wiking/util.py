@@ -2515,12 +2515,13 @@ class TZInfo(datetime.tzinfo):
 
     def tzname(self, dt):
         offset = self._offset(dt)
-        sign = offset / abs(offset)
-        div, mod = divmod(abs(offset), 60)
-        if mod:
-            return "GMT %+d:%d" % (div * sign, mod)
-        else:
-            return "GMT %+d" % div * sign
+        if offset == 0:
+            return 'UTC'
+        hours, minutes = divmod(abs(offset), 60)
+        result = 'UTC%s%d' % ('-' if offset < 0 else '+', hours)
+        if minutes:
+            result += ':%02d' % minutes
+        return result
 
     def dst(self, dt):
         return self.utcoffset(dt) - datetime.timedelta(minutes=self._winter_offset)
