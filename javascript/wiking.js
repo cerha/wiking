@@ -312,12 +312,21 @@ wiking.MainMenu = class extends lcg.FoldableTree {
             })
             let dropdown = li.children('ul')
             // Setting min-width solves two problems.  A. the dropdown looks visually
-            // odd when not wider than the item.  B. the dropdown width flickers when
-            // hovering over its widest item.
+            // odd when narrower than the item.  B. the dropdown width flickers when
+            // hovering over its widest item.  The dropdown is either exactly as wide
+            // as the item (with a square top right corner aligned with the item's
+            // edge) or noticeably wider (its rounded corner would otherwise make a
+            // small notch under the item).
             // Also resetting the style here prevents messy final state when
             // clicking too fast so that the slideDown effects overlap.
+            dropdown.css({minWidth: ''})
+            let itemWidth = item.outerWidth()
+            let dropdownWidth = dropdown.width() + 10
+            let flush = dropdownWidth <= itemWidth
+            li.toggleClass('flush-dropdown', flush)
             dropdown.css({
-                minWidth: Math.max(item.width(), dropdown.width() + 10) + 'px',
+                minWidth: (flush ? itemWidth : Math.max(itemWidth + 10, dropdownWidth)) + 'px',
+                borderTopRightRadius: flush ? 0 : '',
                 boxSizing: 'border-box',
                 display: 'none'
             })

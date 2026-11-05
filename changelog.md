@@ -13,6 +13,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   ([`Theme`](wiking/util.py)).
 - Preformatted text inserted into the page content as plain HTML (not
   through LCG formatting) also scrolls horizontally.
+- The dropdown of the main menu is never narrower than its item and the
+  expanded item casts a shadow together with the dropdown, so that they
+  appear as one continuous shape.
 
 #### Accessibility
 - The found record receives the keyboard focus also after returning to the

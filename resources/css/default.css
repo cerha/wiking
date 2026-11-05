@@ -732,6 +732,21 @@ body.non-maximized #root-wrap {
     background-image: linear-gradient(#eee, $color.background);
     border-bottom-color: $color.background;
     border-radius: 5px 5px 0 0;
+    /* The dropdown is never narrower than the item.  The item shadow is
+       clipped where it would overlap the dropdown, so that they appear as one
+       continuous shape.  It continues along the dropdown's left edge (and
+       right edge when the dropdown is exactly as wide as the item) to avoid
+       a gap where the shadows meet. */
+    box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.6);
+    clip-path: polygon(-20px -20px, calc(100% + 20px) -20px,
+                       calc(100% + 20px) 34px, 0 34px,
+                       0 calc(100% + 20px), -20px calc(100% + 20px));
+}
+#menu ul.level-1 > li.script-expanded.flush-dropdown > .item {
+    clip-path: polygon(-20px -20px, calc(100% + 20px) -20px,
+                       calc(100% + 20px) calc(100% + 20px), 100% calc(100% + 20px),
+                       100% 34px, 0 34px,
+                       0 calc(100% + 20px), -20px calc(100% + 20px));
 }
 #menu ul.level-1 > li.foldable > .item:after {
     /* Down pointing arrow (the same as of the LCG dropdown widgets). */
@@ -763,9 +778,7 @@ body.non-maximized #root-wrap {
     padding: 6px;
     background-color: $color.background;
     box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.6);
-    -moz-box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.6);
-    -webkit-box-shadow: 1px 1px 12px rgba(0, 0, 0, 0.6);
-    border-radius: 0 3px 3px 3px;
+    border-radius: 0 5px 5px 5px;
 }
 #menu li.script-expanded ul.level-2 {
     display: block;
