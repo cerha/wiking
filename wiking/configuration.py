@@ -585,7 +585,8 @@ class Configuration(pytis.util.Configuration):
                 "such as on the first request of a visit.  The times are displayed "
                 "together with the name of the time zone in such case.  The value "
                 "must be a 'datetime.tzinfo' instance.  In most situations "
-                "'wiking.TZInfo' can be used.  See its docstring for usage and "
+                "'wiking.TZInfo' or its predefined constants, such as "
+                "'wiking.TZInfo.CET', can be used.  See its docstring for usage and "
                 "limitations.  When None, times will be displayed in UTC when "
                 "client's time zone can not be determined.")
         _DEFAULT = None

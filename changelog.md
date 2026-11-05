@@ -43,6 +43,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the beginning of the page.
 
 ### Development
+- New predefined time zone [`TZInfo.CET`](wiking/util.py) (Central European
+  Time) for the configuration option `default_timezone`, named by translated
+  abbreviations, such as "SEČ" and "SELČ" in Czech.  Other time zones may be
+  named by the new arguments of `TZInfo`.
 - [`Request.timezone()`](wiking/request.py) returns None when the user's
   time zone is not known instead of the configured default time zone.
 - **Incompatible:** Removed the unused class `wiking.ConfirmationDialog`.

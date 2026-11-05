@@ -2481,31 +2481,44 @@ class TZInfo(datetime.tzinfo):
     fault.
 
     This class mainly exists to allow specification of the configuration option
-    'default_timezone'.
+    'default_timezone'.  The commonly used time zones are predefined as
+    constants of this class, such as 'TZInfo.CET'.
 
     # Example: Central Europe has 120 minutes UTC offset in summer and 60 in winter.
     default_timezone = wiking.TZInfo(120, 60)
 
     """
 
-    def __init__(self, summer_offset, winter_offset):
+    CET = None
+    """Central European Time (UTC+1, UTC+2 in summer) named "CET" and "CEST"."""
+
+    def __init__(self, summer_offset, winter_offset, summer_name=None, winter_name=None):
         """Arguments:
 
-        summer_offset -- summer UTC offset in minutes
-        winter_offset -- winter UTC offset in minutes
+          summer_offset: summer UTC offset in minutes.
+          winter_offset: winter UTC offset in minutes.
+          summer_name: name (abbreviation) of the summer time as a string
+            (possibly translatable) or None to name it by its UTC offset (such
+            as "UTC+2").
+          winter_name: name of the winter time as 'summer_name'.
 
         Offsets are positive to the East of GMT and negative to the West.
 
         """
         self._summer_offset = summer_offset
         self._winter_offset = winter_offset
+        self._summer_name = summer_name
+        self._winter_name = winter_name
 
-    def _offset(self, dt):
+    def _summer(self, dt):
         d1 = datetime.datetime(dt.year, 4, 1)
         dst_start = d1 - datetime.timedelta(days=d1.weekday() + 1)
         d2 = datetime.datetime(dt.year, 11, 1)
         dst_end = d2 - datetime.timedelta(days=d2.weekday() + 1)
-        if dst_start <= dt.replace(tzinfo=None) < dst_end:
+        return dst_start <= dt.replace(tzinfo=None) < dst_end
+
+    def _offset(self, dt):
+        if self._summer(dt):
             return self._summer_offset
         else:
             return self._winter_offset
@@ -2514,6 +2527,9 @@ class TZInfo(datetime.tzinfo):
         return datetime.timedelta(minutes=self._offset(dt))
 
     def tzname(self, dt):
+        name = self._summer_name if self._summer(dt) else self._winter_name
+        if name:
+            return name
         offset = self._offset(dt)
         if offset == 0:
             return 'UTC'
@@ -2525,6 +2541,14 @@ class TZInfo(datetime.tzinfo):
 
     def dst(self, dt):
         return self.utcoffset(dt) - datetime.timedelta(minutes=self._winter_offset)
+
+
+# Translators: Abbreviation of Central European Summer Time (time zone name
+# displayed after the time, such as "12:38 CEST").
+TZInfo.CET = TZInfo(120, 60, _("CEST"),
+                    # Translators: Abbreviation of Central European Time (time
+                    # zone name displayed after the time, such as "12:38 CET").
+                    _("CET"))
 
 
 class InputForm(pytis.web.EditForm):
