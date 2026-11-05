@@ -21,7 +21,7 @@ __version__ = '2.4.4'
 from .util import (  # noqa: F401
     DBG, EVT, OPR,
     Abort, AuthenticationError, AuthenticationProvider, AuthenticationRedirect,
-    AuthorizationError, BadRequest, Binding, Channel, ChannelContent, ConfirmationDialog,
+    AuthorizationError, BadRequest, Binding, Channel, ChannelContent,
     CookieAuthenticationProvider, Date, DateTime, DecryptionDialog, Document,
     Forbidden, HTTPBasicAuthenticationProvider, HtmlContent, IFrame, InputForm,
     InternalServerError, LanguageSelection, LoginControl, LoginDialog, MailAttachment,

@@ -40,6 +40,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the beginning of the page.
 
 ### Development
+- **Incompatible:** Removed the unused class `wiking.ConfirmationDialog`.
+  Use [`pytis.web.ConfirmationDialog`](https://github.com/cerha/pytis)
+  instead.
 - The tracebacks displayed in the debug mode (on the error page or in place of
   CMS content which failed to process) scroll horizontally instead of
   overflowing the page layout.

@@ -2091,18 +2091,6 @@ class DecryptionDialog(lcg.Content):
                       cls='login-form')
 
 
-class ConfirmationDialog(lcg.Container):
-    """Dialog displaying arbitrary content followed by a `Continue' button."""
-
-    def export(self, context):
-        g = context.generator()
-        return g.div((super(ConfirmationDialog, self).export(context),
-                      # Translators: Confirmation button
-                      g.form(g.button(g.span(_("Continue")), type='submit'),
-                             method='GET', action=context.req().uri(), cls='confirmation-form')),
-                     cls='confirmation-dialog')
-
-
 class HtmlContent(lcg.TextContent):
     """LCG content class for wrapping already exported HTML text.
 
