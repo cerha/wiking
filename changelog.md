@@ -7,6 +7,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### User interface
+- Horizontally scrollable content which doesn't fit into the available width
+  (tables, preformatted text) fades out at the edges behind which it
+  continues, so that the hidden part is noticeable also when the scrollbar is
+  not displayed until scrolling (macOS)
+  ([#523](https://itsng.oui.technology/its/issues/523)).
 - The default theme color for highlighting (used for the found record) is a
   pastel green instead of pink, which is better distinguishable from the
   table headings and fits the usual warm and cool color themes
