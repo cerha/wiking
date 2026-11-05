@@ -521,7 +521,8 @@ class InternalServerError(RequestError):
                     lcg.p("Plain text traceback follows:"),
                     lcg.pre(self.traceback()))
         else:
-            return lcg.HtmlContent(self._html_traceback)
+            # The cgitb tables are often wider than the page (see the CSS).
+            return lcg.Container(lcg.HtmlContent(self._html_traceback), name='html-traceback')
 
 
 class ServiceUnavailable(RequestError):

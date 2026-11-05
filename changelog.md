@@ -20,6 +20,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the left and right side and it appears only after the user starts
   navigating by keyboard, as the record is highlighted anyway (Pytis).
 
+### Development
+- The tracebacks displayed in the debug mode (on the error page or in place of
+  CMS content which failed to process) scroll horizontally instead of
+  overflowing the page layout.
+
 ## 2.4.4 (2026-11-04)
 
 ### User interface

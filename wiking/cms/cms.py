@@ -117,7 +117,10 @@ def text2content(req, text):
             content = [wiking.Message(_("Error processing document content."), kind='error')]
             error = wiking.InternalServerError()
             if wiking.cfg.debug:
-                content.append(lcg.HtmlContent(error.traceback(detailed=True, format='html')))
+                content.append(lcg.Container(
+                    lcg.HtmlContent(error.traceback(detailed=True, format='html')),
+                    name='html-traceback',
+                ))
             content = lcg.Container(content)
             wiking.module.Application.report_error(req, error)
     else:

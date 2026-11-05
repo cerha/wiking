@@ -124,6 +124,9 @@ table.lcg-table caption {
     font-size: 1.1em;
     text-align: left;
 }
+.html-traceback {
+    overflow-x: auto;
+}
 .lcg-preformatted-text {
     background-color: $color.frame-bg;
     border: solid $color.frame-border 1px;
