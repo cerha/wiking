@@ -11,6 +11,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   pastel green instead of pink, which is better distinguishable from the
   table headings and fits the usual warm and cool color themes
   ([`Theme`](wiking/util.py)).
+- Preformatted text inserted into the page content as plain HTML (not
+  through LCG formatting) also scrolls horizontally.
 
 #### Accessibility
 - The found record receives the keyboard focus also after returning to the

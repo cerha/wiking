@@ -139,6 +139,10 @@ table.lcg-table caption {
     white-space: pre;
     margin: 0;
 }
+:where(#content) pre {
+    /* Also the preformatted text not formatted by LCG (inserted as HTML). */
+    overflow-x: auto;
+}
 
 /* Don't let the media overflow the page content.  The zero specificity of
    ':where()' lets any other rule override it. */
