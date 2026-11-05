@@ -2077,8 +2077,8 @@ class DecryptionDialog(lcg.Content):
         message = _("Decryption password for '%s'", self._decryption_name)
         content = (
             g.label(message + ':', '__decryption_password') + g.br(),
-            g.input(name='__decryption_password', id='__decryption_password', password=True,
-                    size=18, maxlength=32),
+            g.input(type='password', name='__decryption_password', id='__decryption_password',
+                    size=18, maxlength=32, autofocus=True),
             g.br(),
             # Translators: Web form button.
             g.button(g.span(_("Send password")), type='submit', cls='submit'),
@@ -2087,13 +2087,8 @@ class DecryptionDialog(lcg.Content):
             uri = req.uri()
         else:
             uri = req.server_uri(force_https=True) + req.uri()
-        result = (g.form(content, method='POST', action=uri, name='decryption_form',
-                         cls='login-form') +
-                  g.script("onload_ = window.onload; window.onload = function() { "
-                           "if (onload_) onload_(); "
-                           "setTimeout(function () { "
-                           "document.decryption_form.__decryption_password.focus() }, 0); };"))
-        return result
+        return g.form(content, method='POST', action=uri, name='decryption_form',
+                      cls='login-form')
 
 
 class ConfirmationDialog(lcg.Container):
