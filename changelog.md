@@ -30,6 +30,13 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - The focus indication of the found record in tables is no longer clipped on
   the left and right side and it appears only after the user starts
   navigating by keyboard, as the record is highlighted anyway (Pytis).
+- The confirmation button of the record deletion confirmation receives the
+  focus and screen readers read the prompt together with the button (Pytis)
+  ([#524](https://itsng.oui.technology/its/issues/524)).
+- The element focused on page load by the `autofocus` attribute, such as the
+  login name field of the login dialog, is focused once more after the page
+  is loaded, so that VoiceOver in Safari announces it instead of starting at
+  the beginning of the page.
 
 ### Development
 - The tracebacks displayed in the debug mode (on the error page or in place of

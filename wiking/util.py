@@ -2051,13 +2051,8 @@ class LoginDialog(lcg.Content):
             uri = req.server_uri(force_https=True) + (req.root() or '') + req.uri()
         else:
             uri = (req.root() or '') + req.uri()
-        result = (g.form(content, method='POST', action=uri, name='login_form', cls='login-form',
-                         novalidate=True) +
-                  # The script below is redundant in browsers supporting <input>
-                  # autofocus attribute but we need it for legacy browsers.
-                  g.script("onload_ = window.onload; window.onload = function() { "
-                           "if (onload_) onload_(); "
-                           "setTimeout(function () { document.login_form.login.focus() }, 0); };"))
+        result = g.form(content, method='POST', action=uri, name='login_form', cls='login-form',
+                        novalidate=True)
         if self._top_content:
             result = g.div(lcg.coerce(self._top_content).export(context),
                            cls='login-dialog-content login-dialog-top-content') + result
