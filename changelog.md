@@ -43,6 +43,7 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   the beginning of the page.
 
 ### Development
+- Requires LCG 0.9.3 and Pytis 1.3.3.
 - New predefined time zone [`TZInfo.CET`](wiking/util.py) (Central European
   Time) for the configuration option `default_timezone`, named by translated
   abbreviations, such as "SEČ" and "SELČ" in Czech.  Other time zones may be
