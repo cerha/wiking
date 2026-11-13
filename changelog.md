@@ -6,6 +6,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ## Unreleased
 
+### User interface
+- Fixed validation of dates and numbers in forms when none of the languages
+  preferred by the user is supported by the application.  The values were
+  validated in a different format than they were displayed in.
+
 ### Development
 - Fields with nested rows (`nested_rows` in Pytis) are saved together with the
   record within the same transaction on insert and update

@@ -959,14 +959,16 @@ class Request(ServerInterface):
     def localizer(self, lang=None, timezone=None):
         """Return an 'lcg.Localizer()' instance for given language.
 
-        If 'lang' is None, the current preferred language is used instead.
+        If 'lang' is None, the current preferred language is used instead
+        (English when none of the user's preferred languages is supported by
+        the application, as in the served documents).
 
         Using this method is encouraged as the created instance is cached for
         the duration of the request.
 
         """
         if lang is None:
-            lang = self.preferred_language(raise_error=False)
+            lang = self.preferred_language(raise_error=False) or 'en'
         try:
             localizer = self._localizer[lang]
         except KeyError:
