@@ -4,6 +4,13 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### Development
+- Fields with nested rows (`nested_rows` in Pytis) are saved together with the
+  record within the same transaction on insert and update
+  ([`PytisModule`](wiking/db.py)).
+
 ## 2.4.5 (2026-11-05)
 
 ### User interface

@@ -378,6 +378,9 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
             data = data_spec.create(connection_data=self._dbconnection)
             self._array_fields.append((fid, data, linking_column, value_column))
         fields = self._view.fields()
+        # Fields with nested rows saved together with the record.
+        self._nested_rows_fields = [f.id() for f in fields
+                                    if f.nested_rows() and f.nested_rows().name()]
         # We sometimes need to know the data type of certain field without having access to the
         # record at the same time, so we create a record here just to save the data types of all
         # fields for future use.
@@ -1638,7 +1641,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         'action_insert()' handler.
 
         """
-        if self._array_fields:
+        if self._array_fields or self._nested_rows_fields:
             return self._transaction()
         else:
             return None
@@ -1653,7 +1656,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         'action_update()' handler.
 
         """
-        if self._array_fields:
+        if self._array_fields or self._nested_rows_fields:
             return self._transaction()
         else:
             return None
@@ -1693,6 +1696,15 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
                     row = pd.Row([(linking_column, key), (value_column, value)])
                     data.insert(row, transaction=transaction)
 
+    def _update_nested_rows(self, req, record, transaction):
+        # Save the changes of the nested rows (see 'pytis.presentation.NestedRows')
+        # after the record was inserted or updated.
+        for fid in self._nested_rows_fields:
+            for method, args in record.nested(fid).operations():
+                result = method(*args, transaction=transaction)
+                if isinstance(result, tuple) and not result[1]:
+                    raise pd.DBException(result[0])
+
     def _insert(self, req, record, transaction):
         """Insert new row into the database and return a Record instance.
 
@@ -1723,6 +1735,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
                 if key in record:
                     record[key] = result[key]
             self._update_linking_tables(req, record, transaction)
+        self._update_nested_rows(req, record, transaction)
         return result
 
     def _do_update(self, req, record):
@@ -1748,6 +1761,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         """
         self._data.update(record.key(), record.rowdata(), transaction=transaction)
         self._update_linking_tables(req, record, transaction)
+        self._update_nested_rows(req, record, transaction)
 
     def _delete(self, req, record, transaction):
         """Delete the record from the database.
