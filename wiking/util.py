@@ -2232,14 +2232,7 @@ class WikingDefaultDataClass(DBAPIData):
         return pd.Row(self._row_data(**kwargs))
 
     def _update_cached_tables(self):
-        try:
-            cached_tables = wiking.module.CachedTables
-        except AttributeError:
-            # The module may not be available in applications which don't
-            # use Wiking CMS or caching explicitly.
-            pass
-        else:
-            cached_tables.reload_info(None)
+        wiking.CachedTables.reload_info_if_used()
 
     def insert(self, *args, **kwargs):
         result = super(WikingDefaultDataClass, self).insert(*args, **kwargs)

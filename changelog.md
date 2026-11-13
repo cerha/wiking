@@ -10,6 +10,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - Fields with nested rows (`nested_rows` in Pytis) are saved together with the
   record within the same transaction on insert and update
   ([`PytisModule`](wiking/db.py)).
+- Fixed saving records in applications which use neither Wiking CMS nor
+  caching modules and thus don't have the table `cached_tables` in their
+  database ([`CachedTables`](wiking/db.py)).
 
 ## 2.4.5 (2026-11-05)
 

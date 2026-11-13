@@ -2779,6 +2779,8 @@ class CachedTables(PytisModule):
             Field('stamp'),
         )
 
+    _instance = None
+
     def __init__(self, *args, **kwargs):
         super(CachedTables, self).__init__(*args, **kwargs)
 
@@ -2787,6 +2789,20 @@ class CachedTables(PytisModule):
         self._no_transaction_key = Key()
         self._table_info = weakref.WeakKeyDictionary()
         self.reload_info(None)
+        CachedTables._instance = self
+
+    @classmethod
+    def reload_info_if_used(cls, transaction=None):
+        """Reload version information if the module is in use (see 'reload_info()').
+
+        The module is used by the caching modules (see 'CachingPytisModule')
+        and by Wiking CMS.  The applications which use none of them don't
+        need the information and may not even have the table 'cached_tables'
+        in their database.
+
+        """
+        if cls._instance is not None:
+            cls._instance.reload_info(None, transaction=transaction)
 
     def reload_info(self, req, transaction=None):
         """Reload version information from the database.
