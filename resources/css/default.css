@@ -681,6 +681,10 @@ a:link:hover, a:visited:hover { color: $color.link-hover; }
     background-color: $color.background;
     min-height: 100vh;
 }
+body.frame-layout {
+    /* The frame layout (iframe content) has no #root-wrap. */
+    background-color: $color.background;
+}
 body.non-maximized #root-wrap {
     max-width: 1024px;
     margin-left: auto;

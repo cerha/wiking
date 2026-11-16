@@ -7,6 +7,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 ## Unreleased
 
 ### User interface
+- Fixed the background of documents displayed in an iframe (the frame
+  layout), which had the color of the area around the page.
 - Fixed validation of dates and numbers in forms when none of the languages
   preferred by the user is supported by the application.  The values were
   validated in a different format than they were displayed in.
