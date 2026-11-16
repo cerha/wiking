@@ -2287,6 +2287,17 @@ class Specification(pp.Specification):
         self.actions = tuple(actions)
         super(Specification, self).__init__()
 
+    @classmethod
+    def _spec_name(cls):
+        # Return the name of the Wiking module defining this specification, so
+        # that the codebooks assigned automatically from the references of
+        # the database specification (see 'table') can be resolved.
+        names = cls.__qualname__.split('.')
+        if len(names) > 1:
+            return names[-2]
+        else:
+            return super()._spec_name()
+
     def _action_spec_name(self):
         # Mainly to indicate the module name in specification error messages...
         return self._module.__module__ + '.' + self._module.name()

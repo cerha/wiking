@@ -35,7 +35,7 @@ class cached_tables(CommonAccesRights, sql.SQLTable):
               sql.Column('version', pytis.data.Integer(), default=1),
               sql.Column('stamp', pytis.data.DateTime(utc=True)),
               sql.Column('_processed', pytis.data.Boolean(not_null=True), default=False,
-                         doc="Flag for processing in FUpdateCachedTables"),
+                         doc="Flag for processing in f_update_cached_tables"),
               )
 
 

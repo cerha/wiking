@@ -36,6 +36,7 @@ import pytis.web as pw
 from pytis.web import UriType
 import lcg
 import wiking
+import wiking.dbdefs
 from wiking import AuthorizationError, BadRequest, Forbidden, NotFound, Redirect
 
 _ = lcg.TranslatableTextFactory('wiking')
@@ -2771,7 +2772,7 @@ class CachedTables(PytisModule):
 
     """
     class Spec(wiking.Specification):
-        table = 'cached_tables'
+        table = wiking.dbdefs.cached_tables
         fields = (
             Field('object_schema'),
             Field('object_name'),

@@ -646,46 +646,32 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
     """
     class Spec(Specification):
 
-        class _Field(Field):
+        def _field(self, name, label=None, descr=None, transform_default=None, **kwargs):
+            # Create a field for configuration option 'name' (if there is such option).
+            option = Config._cfg_option(name)
+            if option:
+                default = option.value()
+                if label is None:
+                    label = option.description()
+                if descr is None:
+                    descr = option.documentation()
+                if transform_default is None:
+                    if isinstance(option, wiking.cfg.BooleanOption):
+                        def transform_default(x):
+                            return x and _("checked") or _("unchecked")
+                    else:
+                        def transform_default(x):
+                            return x is None and _("empty value") or repr(x)
+                descr += ' ' + _("The default setting is %s.", transform_default(default))
+            return Field(name, label, descr=descr, compact=True, **kwargs)
 
-            def __init__(self, name, label=None, descr=None, transform_default=None, **kwargs):
-                if hasattr(wiking.cfg, name):
-                    option = wiking.cfg.option(name)
-                elif hasattr(wiking.cms.cfg, name):
-                    option = wiking.cms.cfg.option(name)
-                else:
-                    option = None
-                    default = None
-                if option:
-                    default = option.value()
-                    if label is None:
-                        label = option.description()
-                    if descr is None:
-                        descr = option.documentation()
-                    if transform_default is None:
-                        if isinstance(option, wiking.cfg.BooleanOption):
-                            def transform_default(x):
-                                return x and _("checked") or _("unchecked")
-                        else:
-                            def transform_default(x):
-                                return x is None and _("empty value") or repr(x)
-                    descr += ' ' + _("The default setting is %s.", transform_default(default))
-                self._cfg_option = option
-                self._default_value = default
-                Field.__init__(self, name, label, descr=descr, compact=True, **kwargs)
-
-            def cfg_option(self):
-                return self._cfg_option
-
-            def default_value(self):
-                return self._default_value
         # Translators: Website heading and menu item
         title = _("Basic Configuration")
         help = _("Edit site configuration.")
-        table = 'cms_config'
+        table = wiking.dbdefs.cms_config
 
         def fields(self):
-            F = self._Field
+            F = self._field
             return (
                 F('site'),
                 F('theme_id', not_null=True, codebook='Themes', selection_type=CHOICE),
@@ -709,6 +695,24 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
         layout = ('site_title', 'site_subtitle', 'webmaster_address', 'default_sender_address',
                   'allow_registration', 'force_https_login', 'upload_limit')
     _TITLE_TEMPLATE = _("Basic Configuration")
+
+    @staticmethod
+    def _cfg_option(name):
+        # Return the option of 'wiking.cfg' or 'wiking.cms.cfg' named 'name' or None.
+        for cfg in (wiking.cfg, wiking.cms.cfg):
+            if hasattr(cfg, name):
+                return cfg.option(name)
+        return None
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Remember the values of the options before they are overridden from the database.
+        # They are used for the options which have no value in the database.
+        self._default_values = {}
+        for field_id in self._view.layout().order():
+            option = self._cfg_option(field_id)
+            if option:
+                self._default_values[field_id] = option.value()
 
     def _resolve(self, req):
         # We always work with just one record.
@@ -751,12 +755,14 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
             if row:
                 self._data.update((row['site'],), self._data.make_row(site=site))
         assert row is not None, site
-        for field in self._view.fields():
-            option = field.cfg_option()
+        # Only the options present in the form are managed.  The database table
+        # may contain columns of other options, which must not be overridden.
+        for field_id in self._view.layout().order():
+            option = self._cfg_option(field_id)
             if option:
-                value = row[field.id()].value()
+                value = row[field_id].value()
                 if value is None:
-                    value = field.default_value()
+                    value = self._default_values[field_id]
                 option.set_value(value)
         self._theme_id = row['theme_id'].value()
 
@@ -816,8 +822,12 @@ class PageTitles(SiteSpecificContentModule):
 
     """
     class Spec(Specification):
-        table = 'cms_v_pages'
-        fields = [Field(_f) for _f in ('page_key', 'page_id', 'site', 'lang', 'title')]
+        table = wiking.dbdefs.cms_v_pages
+
+        def _customize_fields(self, fields):
+            # Avoid loading other columns, such as the page content, for the enumerator.
+            fields.exclude([f.id() for f in fields
+                            if f.id() not in ('page_key', 'page_id', 'site', 'lang', 'title')])
 
 
 class PageStructure(SiteSpecificContentModule):
@@ -831,7 +841,7 @@ class PageStructure(SiteSpecificContentModule):
 
     """
     class Spec(Specification):
-        table = 'cms_pages'
+        table = wiking.dbdefs.cms_pages
         fields = (Field('page_id', not_null=True, enumerator='PageTitles'),
                   Field('site'),
                   Field('kind'),
@@ -928,7 +938,7 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
         # webpage.  To avoid confusion, we should avoid terms such as "windows", "frames"
         # etc. which all have their specific meaning in computer terminology.
         title = _("Panels")
-        table = 'cms_v_panels'
+        table = wiking.dbdefs.cms_v_panels
 
         def fields(self):
             return (
@@ -958,7 +968,7 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
                 Field('modname'),
                 Field('read_role_id'),
                 # Translators: Computer term for a part of application.
-                Field('modtitle', _("Module"), virtual=True,
+                Field('modtitle', _("Module"), type=pd.String(), virtual=True,
                       computer=computer(lambda r, modname: _modtitle(modname))),
                 # Translators: As number of items in a table.
                 Field('size', _("Items count"), width=5,
@@ -1100,7 +1110,7 @@ class Languages(SettingsManagementModule, wiking.CachingPytisModule):
         # Translators: Heading and menu item for language configuration section.
         title = _("Languages")
         help = _("Manage available languages.")
-        table = 'cms_languages'
+        table = wiking.dbdefs.cms_languages
         fields = (
             Field('lang_id'),
             # Translators: Language code, e.g. 'cs', 'sk' etc.
@@ -1108,7 +1118,7 @@ class Languages(SettingsManagementModule, wiking.CachingPytisModule):
                   descr=_("Lower case alphanumeric ISO 639-1 two letter language code."),
                   filter=ALPHANUMERIC, post_process=LOWER, fixed=True),
             # Translators: Language name: e.g. Czech, Slovak etc.
-            Field('name', _("Name"), virtual=True,
+            Field('name', _("Name"), type=pd.String(), virtual=True,
                   computer=computer(lambda r, lang: lcg.language_name(lang))),
         )
         sorting = (('lang', ASC),)
@@ -1141,7 +1151,7 @@ class Countries(SettingsManagementModule):
     class Spec(Specification):
         # Translators: Heading and menu item for language configuration section.
         title = _("Countries")
-        table = 'cms_countries'
+        table = wiking.dbdefs.cms_countries
         fields = (
             Field('country_id'),
             # Translators: Language code, e.g. 'cs', 'sk' etc.
@@ -1149,7 +1159,7 @@ class Countries(SettingsManagementModule):
                   descr=_("Upper case alphanumeric ISO 3166-1 two letter country code."),
                   filter=ALPHANUMERIC, post_process=LOWER, fixed=True),
             # Translators: Language name: e.g. Czech, Slovak etc.
-            Field('name', _("Name"), virtual=True,
+            Field('name', _("Name"), type=pd.String(), virtual=True,
                   computer=computer(lambda r, country: lcg.country_name(country))),
         )
         sorting = (('country', ASC),)
@@ -1235,14 +1245,15 @@ class Themes(StyleManagementModule, wiking.CachingPytisModule):
         title = _("Color Themes")
         # Translators: Describes more precisely the meaing of "Color Themes" section.
         help = _("Manage available color themes.")
-        table = 'cms_themes'
+        table = wiking.dbdefs.cms_themes
 
         def fields(self):
             fields = [Field('theme_id'),
                       Field('name', _("Name"), nocopy=True),
                       Field('active', virtual=True, type=pd.Boolean,
                             computer=computer(self._is_active)),
-                      Field('title', virtual=True, computer=computer(self._title)),
+                      Field('title', type=pd.String(), virtual=True,
+                            computer=computer(self._title)),
                       ]
             for label, group in self._FIELDS:
                 fields.extend(group)
@@ -1361,7 +1372,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
         title = _("Pages")
         help = _("Note: Please, reload the page if the list has just one item "
                  "(temporary workaround for a known issue).")
-        table = 'cms_v_pages'
+        table = wiking.dbdefs.cms_v_pages
 
         def fields(self):
             return (
@@ -2346,7 +2357,7 @@ class CmsPageExcerpts(EmbeddableCMSModule, BrailleExporter):
 
     class Spec(wiking.Specification):
         title = _("Excerpts")
-        table = 'cms_page_excerpts'
+        table = wiking.dbdefs.cms_page_excerpts
 
         def fields(self):
             return (Field('id', _("Id")),
@@ -2419,90 +2430,89 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
 
     class Spec(Pages.Spec):
         title = _("Publications")
-        table = 'cms_v_publications'
+        table = wiking.dbdefs.cms_v_publications
 
-        def fields(self):
-            override = (
-                Field('kind', default='publication'),
-                Field('description', _("Subtitle")),
-                Field('parent',
-                      computer=computer(lambda r: r.req().vars.page_record['page_id'].value())),
-                # Avoid default ord=1 to work around slow insertion!
-                Field('ord', enumerator=None, default=None, computer=None),
-                Field('menu_visibility', default='never'),
-                Field('read_role_id',
-                      descr=_("Select the role allowed to view the publication.")),
-                Field('write_role_id',
-                      descr=_("Select the role allowed to edit the publication.")),
-            )
-            extra = (
-                Field('author', _("Author"), width=40, height=3, not_null=True,
-                      descr=_("Full name(s) of the creator(s) of the publication or "
-                              "the original work, if the publication is a derived work. "
-                              "One name per line.")),
-                Field('illustrator', _("Illustrations"), width=40, height=3,
-                      descr=_("Full name(s) of the author(s) of illustrations used in the "
-                              "publication. One name per line.")),
-                Field('contributor', _("Contributors"), width=40, height=3,
-                      descr=_("Creators of the publication with a less significant role "
-                              "than the author(s). One name per line.")),
-                Field('original_isbn', _("Original ISBN"), width=40,
-                      descr=_("ISBN identifier of the original work if the publication is "
-                              "a digitized book or another kind of derived work.")),
-                Field('isbn', _("ISBN"), width=40,
-                      descr=_("ISBN identifier of this publication if it has one assigned.")),
-                Field('uuid', _("UUID"), width=40,
-                      descr=_("Universally unique identifier of this publication. "
-                              "Used when ISBN is not defined."),
-                      computer=computer(self._uuid)),
-                Field('adapted_by', _("Adapted by"), width=40, height=3,
-                      descr=_("Name(s) of person(s) or organization(s), who created this "
-                              "digital publication.  These are typically not the authors "
-                              "of the content itself, but authors of its digital version. "
-                              "One name per line.")),
-                Field('adapted_for', _("Adapted for"), width=40,
-                      descr=_("Name of the organization or project, for which this adaptation "
-                              "has been done.  This field is for a digitized adaptation "
-                              "an analogy of the Publisher field for the original work.")),
-                Field('cover_image', _("Cover Image"), not_null=False,
-                      codebook='Attachments', selection_type=CHOICE, value_column='attachment_id',
-                      inline_referer='cover_image_filename',
-                      runtime_filter=computer(self._attachment_filter), display='filename',
-                      # There are no atttachments to select on insert. TODO: allow uploading one?
-                      visible=computer(lambda r: not r.new()),
-                      descr=_("Insert the image as an attachment and select it "
-                              "from the list here.")),
-                Field('cover_image_filename'),
-                Field('publisher', _("Publisher"), width=30,
-                      descr=_("Name of the organization which published the "
-                              "original work.")),
-                Field('published_year', _("Year Published"), width=4,
-                      descr=_("Year when the original work was published.")),
-                Field('edition', _("Edition"), width=3,
-                      descr=_("Numeric order of the original work's edition.")),
-                Field('copyright_notice', _("Copyright Notice"), width=78, height=4,
-                      compact=True, computer=computer(self._copyright_notice),
-                      editable=ALWAYS),
-                Field('notes', _("Notes"), width=78, height=4, compact=True,
-                      descr=_("Any other additional information about the "
-                              "publication, such as names of translators, "
-                              "reviewers etc.")),
-                Field('pubinfo', _("Publisher"), virtual=True, type=pd.String(),
-                      computer=computer(self._pubinfo)),
-                Field('download_role_id', _("Download access"),
-                      codebook='ApplicationRoles', selection_type=CHOICE,
-                      not_null=False,  # Doesn't work: type=pd.String(not_null=False),
-                      descr=_("Select the role allowed to download the publication for offline "
-                              "use in one of the available download formats. Users with "
-                              "read/write access are always allowed to download the publication "
-                              "(because they create the downloadable versions). When empty, "
-                              "download is only allowed to users with read/write access and "
-                              "no one else. Users can not download without at least a read only "
-                              "access to the publication, so they actually need to be members "
-                              "of both roles, the download access role as well as the role set "
-                              'for "Read only access".')),
-            )
-            return self._inherited_fields(Publications.Spec, override=override) + extra
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('kind', default='publication')
+            fields.modify('description', label=_("Subtitle"))
+            fields.modify('parent', computer=computer(
+                lambda r: r.req().vars.page_record['page_id'].value()
+            ))
+            # Avoid default ord=1 to work around slow insertion!
+            fields.modify('ord', enumerator=None, default=None, computer=None)
+            fields.modify('menu_visibility', default='never')
+            fields.modify('read_role_id',
+                          descr=_("Select the role allowed to view the publication."))
+            fields.modify('write_role_id',
+                          descr=_("Select the role allowed to edit the publication."))
+            fields.modify('author', label=_("Author"), width=40, height=3, not_null=True,
+                          descr=_("Full name(s) of the creator(s) of the publication or "
+                                  "the original work, if the publication is a derived work. "
+                                  "One name per line."))
+            fields.modify('illustrator', label=_("Illustrations"), width=40, height=3,
+                          descr=_("Full name(s) of the author(s) of illustrations used in the "
+                                  "publication. One name per line."))
+            fields.modify('contributor', label=_("Contributors"), width=40, height=3,
+                          descr=_("Creators of the publication with a less significant role "
+                                  "than the author(s). One name per line."))
+            fields.modify('original_isbn', label=_("Original ISBN"), width=40,
+                          descr=_("ISBN identifier of the original work if the publication is "
+                                  "a digitized book or another kind of derived work."))
+            fields.modify('isbn', label=_("ISBN"), width=40,
+                          descr=_("ISBN identifier of this publication if it has one assigned."))
+            fields.modify('uuid', label=_("UUID"), width=40,
+                          descr=_("Universally unique identifier of this publication. "
+                                  "Used when ISBN is not defined."),
+                          computer=computer(self._uuid))
+            fields.modify('adapted_by', label=_("Adapted by"), width=40, height=3,
+                          descr=_("Name(s) of person(s) or organization(s), who created this "
+                                  "digital publication.  These are typically not the authors "
+                                  "of the content itself, but authors of its digital version. "
+                                  "One name per line."))
+            fields.modify('adapted_for', label=_("Adapted for"), width=40,
+                          descr=_("Name of the organization or project, for which this "
+                                  "adaptation has been done.  This field is for a digitized "
+                                  "adaptation an analogy of the Publisher field for the "
+                                  "original work."))
+            fields.modify('cover_image', label=_("Cover Image"), not_null=False,
+                          codebook='Attachments', selection_type=CHOICE,
+                          value_column='attachment_id', inline_referer='cover_image_filename',
+                          runtime_filter=computer(self._attachment_filter), display='filename',
+                          # There are no atttachments to select on insert.
+                          # TODO: allow uploading one?
+                          visible=computer(lambda r: not r.new()),
+                          descr=_("Insert the image as an attachment and select it "
+                                  "from the list here."))
+            fields.modify('publisher', label=_("Publisher"), width=30,
+                          descr=_("Name of the organization which published the "
+                                  "original work."))
+            fields.modify('published_year', label=_("Year Published"), width=4,
+                          descr=_("Year when the original work was published."))
+            fields.modify('edition', label=_("Edition"), width=3,
+                          descr=_("Numeric order of the original work's edition."))
+            fields.modify('copyright_notice', label=_("Copyright Notice"), width=78, height=4,
+                          compact=True, computer=computer(self._copyright_notice),
+                          editable=ALWAYS)
+            fields.modify('notes', label=_("Notes"), width=78, height=4, compact=True,
+                          descr=_("Any other additional information about the "
+                                  "publication, such as names of translators, "
+                                  "reviewers etc."))
+            fields.modify('download_role_id', label=_("Download access"),
+                          codebook='ApplicationRoles', selection_type=CHOICE,
+                          not_null=False,  # Doesn't work: type=pd.String(not_null=False),
+                          descr=_("Select the role allowed to download the publication for "
+                                  "offline use in one of the available download formats. Users "
+                                  "with read/write access are always allowed to download the "
+                                  "publication (because they create the downloadable versions). "
+                                  "When empty, download is only allowed to users with "
+                                  "read/write access and no one else. Users can not download "
+                                  "without at least a read only access to the publication, so "
+                                  "they actually need to be members of both roles, the "
+                                  "download access role as well as the role set for "
+                                  '"Read only access".'))
+            fields.append(Field('pubinfo', _("Publisher"), virtual=True, type=pd.String(),
+                                computer=computer(self._pubinfo)))
 
         def _preview_mode(self, record):
             return wiking.module.Application.preview_mode(record.req())
@@ -2935,24 +2945,23 @@ class PublicationChapters(NavigablePages):
     """Publication chapters are regular CMS pages """
     class Spec(Pages.Spec):
 
-        def fields(self):
-            override = (
-                Field('kind', default='chapter'),
-                Field('parent', not_null=True, editable=ALWAYS,
-                      runtime_filter=computer(self._parent_filter),
-                      computer=computer(lambda r: r.req().vars.publication_record['page_id']
-                                        .value()),
-                      descr=_("Select the superordinate chapter in hierarchy.")),
-                Field('published', default=True),
-            )
-            extra = (
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('kind', default='chapter')
+            fields.modify('parent', not_null=True, editable=ALWAYS,
+                          runtime_filter=computer(self._parent_filter),
+                          computer=computer(
+                              lambda r: r.req().vars.publication_record['page_id'].value()
+                          ),
+                          descr=_("Select the superordinate chapter in hierarchy."))
+            fields.modify('published', default=True)
+            fields.extend((
                 Field('excerpt_title', _("Excerpt title"), virtual=True,
                       type=pd.String(not_null=True)),
                 ContentField('excerpt_content', _("Excerpt"), compact=True,
                              height=20, width=80, type=pd.String(), virtual=True,
                              attachment_storage=self._attachment_storage),
-            )
-            return self._inherited_fields(PublicationChapters.Spec, override=override) + extra
+            ))
 
         def _default_identifier(self, record, title):
             identifier = super(PublicationChapters.Spec, self)._default_identifier(record, title)
@@ -3076,7 +3085,7 @@ class PublicationExports(ContentManagementModule):
         table = wiking.dbdefs.cms_v_publication_exports
 
         def fields(self):
-            override = (
+            return (
                 Field('page_key', codebook='Publications', selection_type=CHOICE),
                 Field('format', _("Format"), enumerator=PublicationExports.Formats),
                 Field('version', _("Version"),
@@ -3105,11 +3114,9 @@ class PublicationExports(ContentManagementModule):
                 Field('notes', _("Notes"), width=80,
                       descr=_("Short text describing this exported version and/or variant. "
                               "Leave empty if there is nothing important to note.")),
-            )
-            return (self._inherited_fields(PublicationExports.Spec, override=override) +
-                    BrailleExporter.braille_option_fields(virtual=True) +
-                    Publications.epub_option_fields(virtual=True) +
-                    Publications.pdf_option_fields(virtual=True))
+            ) + (BrailleExporter.braille_option_fields(virtual=True) +
+                 Publications.epub_option_fields(virtual=True) +
+                 Publications.pdf_option_fields(virtual=True))
         layout = ('format', 'version', 'timestamp', 'bytesize', 'public', 'notes')
         columns = ('format', 'version', 'timestamp', 'bytesize', 'public')
         actions = (
@@ -3302,7 +3309,7 @@ class PublicationExports(ContentManagementModule):
 class PageHistory(ContentManagementModule):
     """History of page content changes."""
     class Spec(Specification):
-        table = 'cms_v_page_history'
+        table = wiking.dbdefs.cms_v_page_history
 
         def fields(self):
             return (
@@ -3321,11 +3328,11 @@ class PageHistory(ContentManagementModule):
                 Field('changed_lines', _("Changed lines")),
                 Field('deleted_lines', _("Deleted lines")),
                 Field('changes', _("Inserted / Changed / Deleted Lines")),
-                Field('diff_add', _("Inserted"), virtual=True,
+                Field('diff_add', _("Inserted"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Green"))),
-                Field('diff_chg', _("Changed"), virtual=True,
+                Field('diff_chg', _("Changed"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Yellow"))),
-                Field('diff_sub', _("Deleted"), virtual=True,
+                Field('diff_sub', _("Deleted"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Red"))),
             )
         sorting = (('timestamp', pd.DESCENDANT),)
@@ -3453,7 +3460,7 @@ class Attachments(ContentManagementModule):
 
         # Translators: Section title. Attachments as in email attachments.
         title = _("Attachments")
-        table = 'cms_v_page_attachments'
+        table = wiking.dbdefs.cms_v_page_attachments
 
         def fields(self):
             return (
@@ -3479,7 +3486,7 @@ class Attachments(ContentManagementModule):
                               "should not contain any special characters.  Letters, digits, "
                               "underscores, dashes and dots are safe.  "
                               "You risk problems with most other characters.")),
-                Field('fake_file', _("File"), virtual=True,
+                Field('fake_file', _("File"), type=pd.String(), virtual=True,
                       # Hack: To avoid reading the file into memory in ShowForm,
                       # this field is represented as pytis.web.FileField thanks to
                       # the 'filename' specification.  The field is represented as
@@ -3501,7 +3508,7 @@ class Attachments(ContentManagementModule):
                 Field('created', _("Created"), editable=pp.Editable.NEVER, default=now),
                 Field('last_modified', _("Last Modified"), editable=pp.Editable.NEVER, default=now,
                       computer=computer(self._last_modified)),
-                Field('ext', virtual=True, computer=computer(self._ext)),
+                Field('ext', type=pd.String(), virtual=True, computer=computer(self._ext)),
                 # Translators: Size of a file, in number of bytes, kilobytes etc.
                 Field('bytesize', _("Size"),
                       computer=computer(self._bytesize),
@@ -3539,7 +3546,8 @@ class Attachments(ContentManagementModule):
                 # Field('author', _("Author"), width=30),
                 # Field('location', _("Location"), width=50),
                 # Field('exif_date', _("EXIF date")),
-                Field('file_path', virtual=True, computer=computer(self._file_path)),
+                Field('file_path', type=pd.String(), virtual=True,
+                      computer=computer(self._file_path)),
                 Field('archive', _("Archive"), virtual=True,
                       type=pd.Binary(not_null=True, maxlen=1000 * wiking.cms.cfg.upload_limit),
                       descr=_("Upload multiple attachments at once "
@@ -3607,7 +3615,7 @@ class Attachments(ContentManagementModule):
                 return None
             if upload:
                 image = upload
-            elif record['attachment_id'].value() is not None:
+            elif not record.new():
                 image = self._file_data(record)
             else:
                 image = None
@@ -4144,9 +4152,10 @@ class _News(ContentManagementModule, EmbeddableCMSModule, wiking.CachingPytisMod
                       inline_referer='author_login', inline_display='author_name'),
                 Field('author_name'),
                 Field('author_login'),
-                Field('date', _("Date"), virtual=True, computer=computer(self._date),
+                Field('date', _("Date"), type=pd.String(), virtual=True, computer=computer(self._date),
                       descr=_("Date of the news item creation.")),
-                Field('date_title', virtual=True, computer=computer(self._date_title)),
+                Field('date_title', type=pd.String(), virtual=True,
+                      computer=computer(self._date_title)),
             )
 
         def _date(self, record, timestamp):
@@ -4215,15 +4224,13 @@ class News(_News):
         title = _("News")
         # Translators: Help string describing more precisely the meaning of the "News" section.
         help = _("Publish site news.")
-        table = 'cms_v_news'
+        table = wiking.dbdefs.cms_v_news
 
-        def fields(self):
-            extra = (
-                Field('news_id', editable=NEVER),
-                Field('days_displayed', _("Displayed days"), default=30,
-                      descr=_("Number of days the item stays displayed in news.")),
-            )
-            return extra + self._inherited_fields(News.Spec)
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('news_id', editable=NEVER)
+            fields.modify('days_displayed', label=_("Displayed days"), default=30,
+                          descr=_("Number of days the item stays displayed in news."))
         sorting = (('timestamp', DESC),)
         columns = ('title', 'timestamp', 'author')
         # TODO: timestamp can not be editable because editation confuses time zone!
@@ -4263,24 +4270,20 @@ class Planner(_News):
         # Translators: Section heading and menu item
         title = _("Planner")
         help = _("Announce future events by date in a calendar-like listing.")
-        table = 'cms_v_planner'
+        table = wiking.dbdefs.cms_v_planner
 
-        def fields(self):
-            override = (
-                Field('title', column_label=_("Event"), descr=_("The event brief summary.")),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('title', column_label=_("Event"), descr=_("The event brief summary."))
+            fields.modify('planner_id', editable=NEVER)
             sample_date = datetime.datetime.today() + datetime.timedelta(weeks=1)
-            extra = (
-                Field('planner_id', editable=NEVER),
-                Field('start_date', _("Date"), width=10,
-                      descr=_("The date when the planned event begins. Enter the date "
-                              "including year.  Example: %(date)s",
-                              date=lcg.LocalizableDateTime(sample_date.date().isoformat()))),
-                Field('end_date', _("End date"), width=10,
-                      descr=_("The date when the event ends if it is not the same as the "
-                              "start date (for events which last several days).")),
-            )
-            return extra + self._inherited_fields(Planner.Spec, override=override)
+            fields.modify('start_date', label=_("Date"), width=10,
+                          descr=_("The date when the planned event begins. Enter the date "
+                                  "including year.  Example: %(date)s",
+                                  date=lcg.LocalizableDateTime(sample_date.date().isoformat())))
+            fields.modify('end_date', label=_("End date"), width=10,
+                          descr=_("The date when the event ends if it is not the same as the "
+                                  "start date (for events which last several days)."))
         sorting = (('start_date', ASC),)
         columns = ('title', 'date', 'author')
         layout = ('start_date', 'end_date', 'title', 'content')
@@ -4326,7 +4329,7 @@ class Newsletters(EmbeddableCMSModule):
         table = wiking.dbdefs.cms_newsletters
 
         def fields(self):
-            override = (
+            return (
                 Field('page_id', codebook='PageStructure', selection_type=CHOICE),
                 Field('title', _("Title")),
                 Field('lang', _("Language"), editable=ONCE,
@@ -4359,7 +4362,6 @@ class Newsletters(EmbeddableCMSModule):
                 Field('footer_link_color', _("Links"), type=pd.Color(), default='#000000'),
                 Field('footer_bg_color', _("Background"), type=pd.Color(), default='#D8E0F0'),
             )
-            return self._inherited_fields(Newsletters.Spec, override=override)
 
         def _image_width(self, record, image):
             return image.image().size[0] if image else None
@@ -4455,14 +4457,13 @@ class NewsletterSubscription(CMSModule):
         table = wiking.dbdefs.cms_v_newsletter_subscription
 
         def fields(self):
-            override = (
+            return (
                 Field('newsletter_id', codebook='Newsletters', selection_type=CHOICE),
                 Field('uid', _("User"), codebook='Users', selection_type=CHOICE,
                       inline_referer='user_login', inline_display='user_name'),
                 Field('email', _("E-mail"), type=pd.Email()),
                 Field('timestamp', _("Since"), editable=pp.Editable.NEVER, default=now),
             )
-            return self._inherited_fields(NewsletterSubscription.Spec, override=override)
         layout = ('email',)
         columns = ('email', 'uid', 'timestamp')
 
@@ -4577,18 +4578,15 @@ class NewsletterEditions(CMSModule):
         table = wiking.dbdefs.cms_newsletter_editions
 
         def fields(self):
-            override = (
+            return (
                 Field('newsletter_id', codebook='Newsletters', selection_type=CHOICE),
                 Field('creator', _("Creator"), codebook='Users', selection_type=CHOICE),
                 Field('created', _("Created"), editable=pp.Editable.NEVER, default=now,
                       visible=computer(lambda r: r.req().vars.newsletter_write_access)),
                 Field('sent', _("Sent"), editable=pp.Editable.NEVER),
                 Field('access_code',),
-            )
-            extra = (
                 Field('title', type=pd.String(), virtual=True, computer=computer(self._title)),
             )
-            return self._inherited_fields(NewsletterEditions.Spec, override=override) + extra
 
         def _title(self, record, created, sent):
             if sent:
@@ -4834,7 +4832,7 @@ class NewsletterPosts(CMSModule):
         table = wiking.dbdefs.cms_newsletter_posts
 
         def fields(self):
-            override = (
+            return (
                 Field('edition_id', codebook='NewsletterEditions', selection_type=CHOICE),
                 Field('title', _("Title"), width=70),
                 Field('ord', _("Order"), width=5, computer=computer(self._last_order),
@@ -4847,7 +4845,6 @@ class NewsletterPosts(CMSModule):
                 Field('image_width', computer=computer(self._image_width)),
                 Field('image_height', computer=computer(self._image_height)),
             )
-            return self._inherited_fields(NewsletterPosts.Spec, override=override)
 
         def _last_order(self, record, edition_id):
             return wiking.module.NewsletterPosts.last(edition_id)
@@ -4925,7 +4922,7 @@ class Discussions(ContentManagementModule, EmbeddableCMSModule):
         title = _("Discussions")
         # Translators: Help string describing more precisely the meaning of the "News" section.
         help = _("Allow logged in users to post messages as in a simple forum.")
-        table = 'cms_discussions'
+        table = wiking.dbdefs.cms_discussions
 
         def fields(self):
             return (
@@ -5292,20 +5289,29 @@ class CommonTexts(SettingsManagementModule):
                 Field('label'),
                 Field('lang'),
                 Field('description'),
-                Field('descr', _("Purpose"), width=64, virtual=True,
+                Field('descr', _("Purpose"), width=64, type=pd.String(), virtual=True,
                       computer=computer(self._description)),
-                # The first field is used implicitly for texts with no text_format
+                # This field is used implicitly for texts with no text_format
                 # defined and its type is controlled by the current value of
-                # 'wiking.cms.cfg.content_editor'.  The other fields below
-                # are used for texts with a specific text_format value.
+                # 'wiking.cms.cfg.content_editor'.  The fields added in
+                # _customize_fields() are used for texts with a specific
+                # text_format value.
                 ContentField('content', _("Text"), width=80, height=10),
-                ContentField('plain_content', _("Text"), dbcolumn='content',
-                             text_format=pp.TextFormat.PLAIN, width=80, height=10),
-                ContentField('lcg_content', _("Text"), dbcolumn='content',
-                             text_format=pp.TextFormat.LCG, width=80, height=10),
-                ContentField('html_content', _("Text"), dbcolumn='content',
-                             text_format=pp.TextFormat.HTML, width=80, height=10),
             )
+
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            # These fields share the database column 'content' with the field
+            # 'content', so they can't be defined in fields(), where each field
+            # is bound to its own column of the database specification.
+            fields.extend((
+                ContentField('plain_content', _("Text"), dbcolumn='content', type=pd.String(),
+                             text_format=pp.TextFormat.PLAIN, width=80, height=10),
+                ContentField('lcg_content', _("Text"), dbcolumn='content', type=pd.String(),
+                             text_format=pp.TextFormat.LCG, width=80, height=10),
+                ContentField('html_content', _("Text"), dbcolumn='content', type=pd.String(),
+                             text_format=pp.TextFormat.HTML, width=80, height=10),
+            ))
 
         sorting = (('label', ASC,),)
 
@@ -5434,19 +5440,18 @@ class Texts(CommonTexts, wiking.CachingPytisModule):
         selection_type = CHOICE
 
     class Spec(CommonTexts.Spec):
-        table = 'cms_v_system_texts'
+        table = wiking.dbdefs.cms_v_system_texts
         title = _("System Texts")
         help = _("Edit miscellaneous system texts.")
 
-        def fields(self):
-            extra = (
-                Field('site'),
-                Field('title', label=_("Title"), virtual=True,
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.extend((
+                Field('title', _("Title"), type=pd.String(), virtual=True,
                       computer=computer(lambda r, label, descr: descr or label)),
-                Field('state', label=_("State"), virtual=True, computer=computer(self._state),
-                      enumerator=Texts.TextStates),
-            )
-            return self._inherited_fields(Texts.Spec) + extra
+                Field('state', _("State"), type=pd.String(), virtual=True,
+                      computer=computer(self._state), enumerator=Texts.TextStates),
+            ))
         columns = ('title', 'state',)
 
         def _state(self, record, label, content):
@@ -5635,29 +5640,25 @@ class Emails(CommonTexts):
 
     """
 
-    class LabelType(pytis.data.String):
+    class LabelType(pytis.data.PgName):
 
         def _validate(self, obj, **kwargs):
             if isinstance(obj, str) and not obj.startswith('_'):
                 obj = '_' + obj
-            return pytis.data.String._validate(self, obj, **kwargs)
+            return super()._validate(obj, **kwargs)
 
     class Spec(CommonTexts.Spec):
 
-        table = 'cms_v_emails'
+        table = wiking.dbdefs.cms_v_emails
         title = _("E-mails")
         help = _("Edit e-mail texts.")
 
-        def fields(self):
-            override = (
-                Field('label', type=Emails.LabelType(maxlen=64), editable=ONCE),
-            )
-            extra = (
-                Field('subject', _("Subject")),
-                Field('cc', _("Additional recipients"),
-                      descr=_("Comma separated list of e-mail addresses.")),
-            )
-            return self._inherited_fields(Emails.Spec, override=override) + extra
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('label', type=Emails.LabelType(maxlen=64), editable=ONCE)
+            fields.modify('subject', label=_("Subject"))
+            fields.modify('cc', label=_("Additional recipients"),
+                          descr=_("Comma separated list of e-mail addresses."))
 
         columns = ('label', 'descr',)
         sorting = (('label', ASC,),)
@@ -5821,7 +5822,7 @@ class EmailSpool(MailManagementModule):
     """
     class Spec(Specification):
 
-        table = 'cms_email_spool'
+        table = wiking.dbdefs.cms_email_spool
         # Translators: Section title and menu item. Sending emails to multiple recipients.
         title = _("Bulk E-mails")
 

@@ -21,6 +21,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - The database specifications of cached tables in `wiking.dbdefs` are named
   in snake case after their database objects (`cached_tables`,
   `f_update_cached_tables` etc.), as all the other specifications.
+- All Wiking CMS specifications define `table` by the database specification
+  in [`wiking.dbdefs`](wiking/dbdefs) instead of a table name, so their fields
+  are initialized from it.  Specifications derived from them in applications
+  customize the inherited fields by `_customize_fields()` instead of
+  `_inherited_fields()` and specify the type of their virtual fields.
 
 ## 2.4.5 (2026-11-05)
 

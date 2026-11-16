@@ -70,7 +70,7 @@ class RoleSets(UserManagementModule, CachingPytisModule):
 
     """
     class Spec(wiking.Specification):
-        table = 'role_sets'
+        table = wiking.dbdefs.role_sets
         fields = (
             Field('role_set_id'),
             Field('role_id', _("Group"), not_null=True, codebook='ApplicationRoles',
@@ -228,7 +228,7 @@ class RoleMembers(UserManagementModule):
     """Accessor of user role membership information stored in the database."""
     class Spec(wiking.Specification):
         title = _("User Roles")
-        table = 'cms_v_role_members'
+        table = wiking.dbdefs.cms_v_role_members
 
         def fields(self):
             return (
@@ -332,7 +332,7 @@ class ApplicationRoles(UserManagementModule, CachingPytisModule):
 
     """
     class Spec(wiking.Specification):
-        table = 'roles'
+        table = wiking.dbdefs.roles
         # Translators: Form heading.
         title = _("User Groups")
 
@@ -346,12 +346,13 @@ class ApplicationRoles(UserManagementModule, CachingPytisModule):
                 Field('role_id', _("Identifier"), editable=computer(self._editable)),
                 # Translators: Form field label, noun.
                 Field('name', _("Name"), not_null=True, editable=computer(self._editable)),
-                Field('xname', _("Name"), computer=computer(self._xname_computer), virtual=True),
+                Field('xname', _("Name"), type=pd.String(), virtual=True,
+                      computer=computer(self._xname_computer)),
                 # Translators: Form field label, adjective related to a "User group" (use the
                 # appropriate gender.
                 Field('system', _("System"), default=False, editable=pp.Editable.NEVER),
                 Field('auto', _("Automatic"), default=False, editable=pp.Editable.NEVER),
-                Field('role_info', computer=computer(self._role_info), virtual=True),
+                Field('role_info', type=pd.String(), virtual=True, computer=computer(self._role_info)),
             )
 
         def _editable(self, record, system):
@@ -1676,7 +1677,7 @@ class ActiveUsers(Users, EmbeddableCMSModule):
 
     """
     class Spec(Users.Spec):
-        table = 'users'
+        table = wiking.dbdefs.users
         title = _("Active users")
         help = _("Listing of all active user accounts.")
         condition = pd.EQ('state', pd.Value(pd.String(), Users.AccountState.ENABLED))

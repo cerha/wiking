@@ -37,7 +37,7 @@ class CryptoNames(CMSExtensionModule):
 
     """
     class Spec(wiking.Specification):
-        table = 'cms_crypto_names'
+        table = wiking.dbdefs.cms_crypto_names
         title = _("Crypto Areas")
 
         def fields(self):
@@ -79,7 +79,7 @@ class CryptoKeys(CMSExtensionModule):
 
     """
     class Spec(wiking.Specification):
-        table = 'cms_crypto_keys'
+        table = wiking.dbdefs.cms_crypto_keys
         title = _("Users and Encryption Keys")
 
         def fields(self):
@@ -93,14 +93,15 @@ class CryptoKeys(CMSExtensionModule):
                       selection_type=SelectionType.CHOICE, type=pd.Integer,
                       virtual=True, runtime_filter=computer(self._new_uid_filter)),
                 Field('key', _("Key")),
-                Field('remove', _("Action"), virtual=True,
+                Field('remove', _("Action"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Remove"))),
                 # Encryption passwords are not the login passwords of the user.
                 Field('old_password', _("Current password"), autofill='off',
                       type=pd.Password, verify=False, virtual=True),
                 Field('new_password', _("New password"), autofill='off',
                       type=pd.Password, virtual=True),
-                Field('delete', virtual=True, computer=computer(lambda row: _("Remove"))),
+                Field('delete', type=pd.String(), virtual=True,
+                      computer=computer(lambda row: _("Remove"))),
             )
 
         def _new_uid_filter(self, row, name):
