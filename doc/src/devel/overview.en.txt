@@ -65,17 +65,24 @@ Error handling
   specifically.
 
 Pytis support
-  The class =wiking.PytisModule= makes it possible to create Wiking modules
-  which serve a content stored in a relational database using the abstraction
-  provided by the Pytis toolkit.  Wiking can be also considered a web interface
-  to the Pytis toolkit, but in principle Wiking doesn't depend on Pytis.  Wiking
-  may be used without pytis support (for the features mentioned above), but
-  Pytis based modules belong to its strongest weapons.  Pytis modules are based
-  on abstract specification of database object bindings which then allow Pytis
-  forms to automatically generate a user interface to access and modify the
-  database contents.  Different types of forms for browsing the database records
-  and their manipulation exist.  The relational nature of the data can also be
-  completely hidden by the Wiking module to provide specific rendering and
-  custom access to the data.  An example of this approach may be the Wiking CMS,
-  where the CMS pages are in fact pytis database records, but are rendered as
-  web page contents.
+  Wiking may be used for any web application -- the features mentioned above
+  don't depend on Pytis and an application doesn't need to use Pytis at all
+  (although Pytis is currently installed as a dependency).  Database
+  applications, on the other hand, may build on the Pytis toolkit in two ways.
+  First, Pytis is their infrastructure: the class =wiking.PytisModule= makes it
+  possible to create Wiking modules which serve a content stored in a relational
+  database using the database abstraction and the specifications provided by
+  Pytis.  Pytis modules are based on abstract specification of database object
+  bindings which then allow Pytis forms to automatically generate a user
+  interface to access and modify the database contents.  Different types of
+  forms for browsing the database records and their manipulation exist.  The
+  relational nature of the data can also be completely hidden by the Wiking
+  module to provide specific rendering and custom access to the data.  An
+  example of this approach may be the Wiking CMS, where the CMS pages are in
+  fact pytis database records, but are rendered as web page contents.
+
+  Second, Wiking is a web interface for Pytis applications.  The specifications
+  of Pytis wx applications (desktop database applications) may be published on
+  the web without changes -- Wiking creates a web module for each of them, so
+  the same specifications serve the desktop application and its web interface.
+  See [names#specifications] for details.

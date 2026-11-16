@@ -36,6 +36,26 @@ application code stays about the application.
   abstract specification, rather than implemented page by page.
 
 
+## Wiking and Pytis
+
+Wiking is a framework for any web application -- an application doesn't need to
+work with a database or use [Pytis](https://github.com/cerha/pytis) at all
+(although Pytis is currently installed as a dependency).  For database
+applications, Wiking builds on Pytis in two ways:
+
+- **Infrastructure.**  The database modules of Wiking use the database
+  abstraction of Pytis and its specifications (fields, codebooks, bindings,
+  computed values, access rights), and its web forms render them.  Wiking CMS
+  itself is built this way.
+- **Web interface for Pytis applications.**  The specifications of Pytis wx
+  applications (desktop database applications) may be published on the web
+  without changes.  Wiking creates a web module for each specification found in
+  the configured packages, so the same specifications serve the desktop
+  application and its web interface.  The application decides which of them
+  are accessible and how (see the chapter "Module Names" of the developer
+  documentation).
+
+
 ## Wiking CMS
 
 Wiking CMS is a website managed entirely from a web browser -- and a framework
