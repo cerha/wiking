@@ -2272,8 +2272,6 @@ class Specification(pp.Specification):
 
     def __init__(self, wiking_module):
         self._module = wiking_module
-        if self.table is None:
-            self.table = pytis.util.camel_case_to_lower(wiking_module.name(), '_')
         actions = self.actions
         if callable(actions):
             actions = actions()

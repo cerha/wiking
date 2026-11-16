@@ -15,6 +15,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ### Development
 - Requires the next release of Pytis (`WebContent.inline()`).
+- **Incompatible:** The `table` of specifications of Wiking modules is no
+  longer derived from the module name, it must be defined explicitly
+  ([`Specification`](wiking/util.py)).
 - Bindings with generated content (`content` of `Binding` in Pytis), such as
   a document preview, are displayed in the tabs below the record as a
   separate document in an iframe or directly within the page (`inline` of
