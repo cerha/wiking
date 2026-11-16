@@ -398,3 +398,41 @@ wiking.MainMenu = class extends lcg.FoldableTree {
     }
 
 }
+
+wiking.ViewerFrame = class {
+    /* Iframe displaying the content of a binding (see 'PytisModule._viewer_content()').
+     *
+     * The iframe is only created once the element is displayed (when the
+     * notebook tab containing it is activated for the first time), so that the
+     * document is not loaded until needed.  If 'fit' is true, the iframe
+     * height follows the height of the displayed document (only possible for
+     * documents of the same origin).
+     */
+    constructor(element_id, uri, title, fit) {
+        const element = $('#' + element_id)
+        const load = () => {
+            const iframe = $('<iframe>', {src: uri, title: title})
+            if (fit) {
+                iframe.on('load', () => this._fit(iframe[0]))
+            }
+            element.empty().append(iframe)
+        }
+        const page = element.closest('.notebook-widget > section')
+        if (page.length) {
+            lcg.Notebook.on_activation(page, load)
+        } else {
+            load()
+        }
+    }
+
+    _fit(iframe) {
+        const doc = iframe.contentDocument // Null for documents of other origins.
+        if (doc && doc.documentElement) {
+            const fit = () => {
+                iframe.style.height = doc.documentElement.offsetHeight + 'px'
+            }
+            new ResizeObserver(fit).observe(doc.documentElement)
+            fit()
+        }
+    }
+}

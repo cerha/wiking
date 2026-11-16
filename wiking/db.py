@@ -1411,12 +1411,126 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         for binding in self._bindings(req, record):
             if req.unresolved_path[0] == binding.id():
                 del req.unresolved_path[0]
-                if self._binding_enabled(req, record, binding):
-                    return self._perform_binding_forward(req, record, binding)
-                else:
+                if not self._binding_enabled(req, record, binding):
                     # The URI is valid, but not accessible for some reason.
                     raise Forbidden()
+                elif binding.name() is None:
+                    return self._viewer_document(req, record, binding)
+                else:
+                    return self._perform_binding_forward(req, record, binding)
         raise NotFound()
+
+    _URI_MATCHER = re.compile(r'[a-z][a-z0-9+.-]*:[^\s]', re.IGNORECASE)
+
+    def _viewer_lcg_content(self, content):
+        # Return 'lcg.Content' displaying given viewer content (see 'Binding'
+        # argument 'content'), which is an 'lcg.Content' instance (or a sequence
+        # of them), an 'lcg.ContentNode' instance or an HTML string.  The style
+        # sheets of the content are allocated on export, so that they get into
+        # the head of the page (an 'lcg.ContentNode' carries them in its
+        # resource provider, an 'lcg.Content' in its 'resources').
+        if isinstance(content, lcg.ContentNode):
+            resources = content.resources()
+            content = content.content()
+        elif isinstance(content, str):
+            content = lcg.HtmlContent(content)
+            resources = ()
+        else:
+            content = lcg.coerce(content)
+            resources = content.resources()
+
+        def export(context, element):
+            for resource in resources:
+                if isinstance(resource, lcg.Stylesheet):
+                    context.resource(resource.filename())
+            return content.export(context)
+        return lcg.HtmlContent(export, resources=resources)
+
+    def _viewer_content(self, req, record, binding):
+        """Return the side form content for given binding defined by 'content'.
+
+        Arguments:
+          req -- current 'Request' instance.
+          record -- the current record of the form as 'PytisModule.Record'.
+          binding -- 'pytis.presentation.Binding()' instance with 'content'
+            (and no 'name').
+
+        The content is displayed directly within the page when the content
+        specification allows it (see the argument 'inline' of
+        'pytis.presentation.WebContent').  Otherwise it is displayed in an
+        iframe loading the document returned by '_viewer_document()' from the
+        binding's URI.
+
+        """
+        spec = binding.content()
+        if (isinstance(spec, pp.WebContent) and spec.inline() and
+                not isinstance(spec, pp.XMLContent)):
+            content = spec.content(record, arguments=self._arguments(req))
+            if content is None:
+                return lcg.Content()
+            elif not isinstance(content, str) or not self._URI_MATCHER.match(content):
+                return self._viewer_lcg_content(content)
+        uri = self._current_record_uri(req, record) + '/' + binding.id()
+        # Fit the iframe height to the document unless it is a PDF document.
+        fit = isinstance(spec, pp.WebContent)
+
+        def export(context, element):
+            g = context.generator()
+            element_id = context.unique_id()
+            return g.concat(
+                g.div(g.noscript(g.a(binding.title(), href=uri)),
+                      id=element_id, cls='viewer-frame'),
+                g.script(g.js_call('new wiking.ViewerFrame', element_id, uri,
+                                   binding.title(), fit)),
+            )
+        return lcg.HtmlContent(export)
+
+    def _viewer_document(self, req, record, binding):
+        """Return the document displayed in the iframe of given binding with 'content'.
+
+        Arguments:
+          req -- current 'Request' instance.
+          record -- the current record of the form as 'PytisModule.Record'.
+          binding -- 'pytis.presentation.Binding()' instance with 'content'
+            (and no 'name').
+
+        Returns 'wiking.Document' displaying 'lcg.Content' in the frame layout,
+        'wiking.Response' with the HTML string, the PDF document or the HTML
+        converted from the XML document (see 'pytis.presentation.XMLContent')
+        or raises 'Redirect' to the URI given by the content.  The arguments of
+        'pytis.presentation.WebContent', which only make sense in the wx
+        application ('base_uri', 'resource_provider', 'restrict_navigation' and
+        'on_navigation') are ignored.
+
+        """
+        spec = binding.content()
+        content = spec.content(record, arguments=self._arguments(req))
+        if content is None:
+            content = ''
+        if isinstance(spec, pp.PdfContent):
+            if not content:
+                return wiking.Response('')
+            elif hasattr(content, 'read'):
+                content = content.read()
+            elif not isinstance(content, bytes):
+                # A 'fitz.Document' instance.
+                content = content.tobytes()
+            return wiking.Response(content, content_type='application/pdf')
+        elif isinstance(spec, pp.XMLContent):
+            return wiking.Response(pytis.util.xml_to_html(content, style=spec.style())
+                                   if content else '')
+        elif isinstance(content, str):
+            if self._URI_MATCHER.match(content):
+                raise Redirect(content)
+            # The HTML string may be a complete document, so it is sent as is.
+            return wiking.Response(content)
+        else:
+            if isinstance(content, lcg.ContentNode):
+                title = content.title()
+            else:
+                title = binding.title()
+            return wiking.Document(title, self._viewer_lcg_content(content),
+                                   layout=wiking.Exporter.Layout.FRAME)
 
     def _dbfunction(self, spec, *args, **kwargs):
         """Call the database function given by its specification and return the result.
@@ -2002,7 +2116,8 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
                     section_id = 'binding-' + binding.id()
                     if req.param('set_binding_id') == binding.id():
                         active = section_id
-                    if active is None and req.param('form_name') == binding.name():
+                    if (active is None and binding.name() is not None and
+                            req.param('form_name') == binding.name()):
                         # Form name may not be unique, so always give a higher precedence to
                         # binding_id if present...
                         active = section_id
@@ -2026,6 +2141,8 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         becomes part of '_related_content()' result.
 
         """
+        if binding.name() is None:
+            return [self._viewer_content(req, record, binding)]
         mod = wiking.module(binding.name())
         uri = self._current_record_uri(req, record)
         content = mod.related(req, binding, record, uri=uri)

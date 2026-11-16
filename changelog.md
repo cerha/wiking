@@ -14,6 +14,11 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   validated in a different format than they were displayed in.
 
 ### Development
+- Requires the next release of Pytis (`WebContent.inline()`).
+- Bindings with generated content (`content` of `Binding` in Pytis), such as
+  a document preview, are displayed in the tabs below the record as a
+  separate document in an iframe or directly within the page (`inline` of
+  `WebContent` in Pytis) ([`PytisModule`](wiking/db.py)).
 - Fields with nested rows (`nested_rows` in Pytis) are saved together with the
   record within the same transaction on insert and update
   ([`PytisModule`](wiking/db.py)).
