@@ -26,6 +26,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   are initialized from it.  Specifications derived from them in applications
   customize the inherited fields by `_customize_fields()` instead of
   `_inherited_fields()` and specify the type of their virtual fields.
+- All Wiking CMS specifications customize the fields of their database
+  specification by `_customize_fields()` instead of defining `fields`, so the
+  specifications derived from them in applications must call the inherited
+  `_customize_fields()` when they override it.
 
 ## 2.4.5 (2026-11-05)
 

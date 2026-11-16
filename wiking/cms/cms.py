@@ -670,9 +670,10 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
         help = _("Edit site configuration.")
         table = wiking.dbdefs.cms_config
 
-        def fields(self):
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
             F = self._field
-            return (
+            fields.override(
                 F('site'),
                 F('theme_id', not_null=True, codebook='Themes', selection_type=CHOICE),
                 F('site_title', width=24),
@@ -842,19 +843,10 @@ class PageStructure(SiteSpecificContentModule):
     """
     class Spec(Specification):
         table = wiking.dbdefs.cms_pages
-        fields = (Field('page_id', not_null=True, enumerator='PageTitles'),
-                  Field('site'),
-                  Field('kind'),
-                  Field('identifier'),
-                  Field('modname'),
-                  Field('parent'),
-                  Field('ord'),
-                  Field('menu_visibility'),
-                  Field('tree_order'),
-                  Field('owner'),
-                  Field('read_role_id'),
-                  Field('write_role_id'),
-                  )
+
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('page_id', not_null=True, enumerator='PageTitles')
         sorting = (('tree_order', ASC), ('identifier', ASC),)
 
         def _display(self, row):
@@ -940,48 +932,47 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
         title = _("Panels")
         table = wiking.dbdefs.cms_v_panels
 
-        def fields(self):
-            return (
-                Field('panel_id', width=5, editable=NEVER),
-                Field('site'),
-                Field('lang', _("Language"), not_null=True, editable=ONCE,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
-                # Translators: Title in the meaning of a heading
-                Field('title', _("Title"), width=30, not_null=True),
-                # Translators: Stylesheet is a computer term (CSS), make sure you use the usual
-                # translation.
-                Field('identifier', _("Identifier"), width=30,
-                      type=pd.RegexString(maxlen=32, not_null=False,
-                                          regex='^[a-zA-Z][0-9a-zA-Z_-]*$'),
-                      descr=_("Assign an optional unique panel identifier if you need to refer "
-                              "to this panel in the stylesheet.")),
-                # Translators: Order in the meaning of sequence. A noun, not verb.
-                Field('ord', _("Order"), width=5,
-                      descr=_("Number denoting the order of the panel on the page.")),
-                # Translators: List items can be news, webpages, names of users.
-                # Intentionally general.
-                Field('page_id', _("List items"), width=5, not_null=False,
-                      codebook='PageStructure', selection_type=CHOICE,
-                      runtime_filter=computer(lambda r, site: pd.EQ('site', pd.sval(site))),
-                      descr=_("The items of the extension module used by the selected page will be "
-                              "shown by the panel.  Leave blank for a text content panel.")),
-                Field('modname'),
-                Field('read_role_id'),
-                # Translators: Computer term for a part of application.
-                Field('modtitle', _("Module"), type=pd.String(), virtual=True,
-                      computer=computer(lambda r, modname: _modtitle(modname))),
-                # Translators: As number of items in a table.
-                Field('size', _("Items count"), width=5,
-                      descr=_("Number of items from the selected module, which "
-                              "will be shown by the panel.")),
-                # Translators: Content of a page (text or something else)
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('panel_id', width=5, editable=NEVER)
+            field('lang', label=_("Language"), not_null=True, editable=ONCE,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            # Translators: Title in the meaning of a heading
+            field('title', label=_("Title"), width=30, not_null=True)
+            # Translators: Stylesheet is a computer term (CSS), make sure you use the usual
+            # translation.
+            field('identifier', label=_("Identifier"), width=30,
+                  type=pd.RegexString(maxlen=32, not_null=False,
+                                      regex='^[a-zA-Z][0-9a-zA-Z_-]*$'),
+                  descr=_("Assign an optional unique panel identifier if you need to refer "
+                          "to this panel in the stylesheet."))
+            # Translators: Order in the meaning of sequence. A noun, not verb.
+            field('ord', label=_("Order"), width=5,
+                  descr=_("Number denoting the order of the panel on the page."))
+            # Translators: List items can be news, webpages, names of users.
+            # Intentionally general.
+            field('page_id', label=_("List items"), width=5, not_null=False,
+                  codebook='PageStructure', selection_type=CHOICE,
+                  runtime_filter=computer(lambda r, site: pd.EQ('site', pd.sval(site))),
+                  descr=_("The items of the extension module used by the selected page will be "
+                          "shown by the panel.  Leave blank for a text content panel."))
+            # Translators: As number of items in a table.
+            field('size', label=_("Items count"), width=5,
+                  descr=_("Number of items from the selected module, which "
+                          "will be shown by the panel."))
+            # Translators: Yes/no option whether the item is publicly
+            # visible. Followed by a checkbox.
+            field('published', label=_("Published"), default=True,
+                  descr=_("Controls whether the panel is actually displayed."))
+            # Translators: Content of a page (text or something else)
+            fields.override(
                 ContentField('content', _("Content"), height=10, width=80,
                              descr=_("Additional text content displayed on the panel.")),
-                # Translators: Yes/no option whether the item is publicly
-                # visible. Followed by a checkbox.
-                Field('published', _("Published"), default=True,
-                      descr=_("Controls whether the panel is actually displayed.")),
             )
+            # Translators: Computer term for a part of application.
+            fields.append(Field('modtitle', _("Module"), type=pd.String(), virtual=True,
+                                computer=computer(lambda r, modname: _modtitle(modname))))
         sorting = (('ord', ASC),)
         columns = ('title', 'identifier', 'ord', 'modtitle', 'size', 'published', 'content')
         layout = ('title', 'identifier', 'ord', 'page_id', 'size', 'content', 'published')
@@ -1111,16 +1102,17 @@ class Languages(SettingsManagementModule, wiking.CachingPytisModule):
         title = _("Languages")
         help = _("Manage available languages.")
         table = wiking.dbdefs.cms_languages
-        fields = (
-            Field('lang_id'),
+
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
             # Translators: Language code, e.g. 'cs', 'sk' etc.
-            Field('lang', _("Code"), width=2, column_width=6,
+            field('lang', label=_("Code"), width=2, column_width=6,
                   descr=_("Lower case alphanumeric ISO 639-1 two letter language code."),
-                  filter=ALPHANUMERIC, post_process=LOWER, fixed=True),
+                  filter=ALPHANUMERIC, post_process=LOWER, fixed=True)
             # Translators: Language name: e.g. Czech, Slovak etc.
-            Field('name', _("Name"), type=pd.String(), virtual=True,
-                  computer=computer(lambda r, lang: lcg.language_name(lang))),
-        )
+            fields.append(Field('name', _("Name"), type=pd.String(), virtual=True,
+                                computer=computer(lambda r, lang: lcg.language_name(lang))))
         sorting = (('lang', ASC),)
         cb = CodebookSpec(display=lcg.language_name, prefer_display=True)
         layout = ('lang',)
@@ -1152,16 +1144,17 @@ class Countries(SettingsManagementModule):
         # Translators: Heading and menu item for language configuration section.
         title = _("Countries")
         table = wiking.dbdefs.cms_countries
-        fields = (
-            Field('country_id'),
+
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
             # Translators: Language code, e.g. 'cs', 'sk' etc.
-            Field('country', _("Code"), width=2, column_width=6,
+            field('country', label=_("Code"), width=2, column_width=6,
                   descr=_("Upper case alphanumeric ISO 3166-1 two letter country code."),
-                  filter=ALPHANUMERIC, post_process=LOWER, fixed=True),
+                  filter=ALPHANUMERIC, post_process=LOWER, fixed=True)
             # Translators: Language name: e.g. Czech, Slovak etc.
-            Field('name', _("Name"), type=pd.String(), virtual=True,
-                  computer=computer(lambda r, country: lcg.country_name(country))),
-        )
+            fields.append(Field('name', _("Name"), type=pd.String(), virtual=True,
+                                computer=computer(lambda r, country: lcg.country_name(country))))
         sorting = (('country', ASC),)
         cb = CodebookSpec(display=lcg.country_name, prefer_display=True)
         layout = ('country',)
@@ -1247,17 +1240,16 @@ class Themes(StyleManagementModule, wiking.CachingPytisModule):
         help = _("Manage available color themes.")
         table = wiking.dbdefs.cms_themes
 
-        def fields(self):
-            fields = [Field('theme_id'),
-                      Field('name', _("Name"), nocopy=True),
-                      Field('active', virtual=True, type=pd.Boolean,
-                            computer=computer(self._is_active)),
-                      Field('title', type=pd.String(), virtual=True,
-                            computer=computer(self._title)),
-                      ]
-            for label, group in self._FIELDS:
-                fields.extend(group)
-            return fields
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            fields.modify('name', label=_("Name"), nocopy=True)
+            fields.override(*[field for label, group in self._FIELDS for field in group])
+            fields.extend((
+                Field('active', virtual=True, type=pd.Boolean,
+                      computer=computer(self._is_active)),
+                Field('title', type=pd.String(), virtual=True,
+                      computer=computer(self._title)),
+            ))
 
         def _is_active(self, row, theme_id):
             return wiking.module.Config.theme_id() == theme_id
@@ -1283,6 +1275,11 @@ class Themes(StyleManagementModule, wiking.CachingPytisModule):
         def layout(self):
             return ('name',) + tuple([FieldSet(label, [f.id() for f in fields])
                                       for label, fields in self._FIELDS])
+
+        def columns(self):
+            return ('theme_id', 'name', 'active', 'title') + tuple([
+                f.id() for label, fields in self._FIELDS for f in fields
+            ])
 
         def list_layout(self):
             return pp.ListLayout('title', content=self._preview)
@@ -1374,123 +1371,119 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
                  "(temporary workaround for a known issue).")
         table = wiking.dbdefs.cms_v_pages
 
-        def fields(self):
-            return (
-                Field('page_key'),
-                Field('page_id'),
-                Field('site'),
-                Field('kind', default='page'),
-                Field('identifier', _("Identifier"), width=20, fixed=True, editable=ONCE,
-                      type=pd.RegexString(not_null=True, regex='^[a-zA-Z][0-9a-zA-Z_-]*$'),
-                      computer=computer(self._default_identifier),
-                      descr=_("The identifier may be used to refer to this page from "
-                              "outside and also from other pages. The same identifier "
-                              "is used for all language variants of one page. A valid "
-                              "identifier can only contain letters, digits, dashes and "
-                              "underscores.  It must start with a letter.")),
-                Field('lang', _("Language"), editable=ONCE, not_null=True,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
-                Field('title_or_identifier', _("Title")),
-                Field('title', _("Title"), not_null=True),
-                Field('description', _("Description"), width=64,
-                      descr=_("Brief description shown as a tooltip on links (such as menu items) "
-                              "and in site map.")),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('kind', default='page')
+            field('identifier', label=_("Identifier"), width=20, fixed=True, editable=ONCE,
+                  type=pd.RegexString(not_null=True, regex='^[a-zA-Z][0-9a-zA-Z_-]*$'),
+                  computer=computer(self._default_identifier),
+                  descr=_("The identifier may be used to refer to this page from "
+                          "outside and also from other pages. The same identifier "
+                          "is used for all language variants of one page. A valid "
+                          "identifier can only contain letters, digits, dashes and "
+                          "underscores.  It must start with a letter."))
+            field('lang', label=_("Language"), editable=ONCE, not_null=True,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            field('title_or_identifier', label=_("Title"))
+            field('title', label=_("Title"), not_null=True)
+            field('description', label=_("Description"), width=64,
+                  descr=_("Brief description shown as a tooltip on links (such as menu items) "
+                          "and in site map."))
+            # Translators: "Module" is an independent reusable part of a computer program
+            # (here a module of Wiking CMS).
+            field('modname', label=_("Module"), not_null=False,
+                  enumerator=enum([_m.name() for _m in wiking.cfg.resolver.available_modules()
+                                   if (issubclass(_m, Embeddable) and
+                                       _m not in (EmbeddableCMSModule, CMSExtension))]),
+                  selection_type=CHOICE, display=_modtitle, prefer_display=True,
+                  descr=_("Select the extension module to embed into the page.  Leave blank "
+                          "for an ordinary text page."))
+            # Translators: "Parent item" has the meaning of hierarchical position.  More precise
+            # term might be "Superordinate item" but doesn't sound that nice in English.
+            # The term "item" represents a page, but also a menu item.
+            field('parent', label=_("Parent item"), not_null=False,
+                  codebook='PageStructure', selection_type=CHOICE,
+                  runtime_filter=computer(lambda r, site: pd.EQ('site', pd.sval(site))),
+                  descr=_("Select the superordinate item in page hierarchy.  Leave blank for "
+                          "a top-level page."))
+            # Translators: Page configuration option followed by a selection
+            # input field.  Determines the position in the sense of order in a
+            # sequence.  What is first and what next.
+            field('ord', label=_("Position"), not_null=True, editable=ALWAYS,
+                  enumerator=Pages.PagePositionEnumerator(), selection_type=CHOICE,
+                  runtime_arguments=computer(lambda r, site, parent, page_id:
+                                             dict(site=site, parent=parent, page_id=page_id)),
+                  computer=computer(Pages.PagePositionEnumerator().last_position),
+                  display=lambda x: x.label,  # See PageStructure.page_position_selection().
+                  descr=_("Select the position within the items of the same level."))
+            field('menu_visibility', label=_("Visibility in menu"), not_null=True,
+                  enumerator=Pages.MenuVisibility, selection_type=RADIO,
+                  descr=_('When "%(always)s" is selected, unauthorized users see the menu '
+                          'item, but still can not open the page.  When "%(authorized)s" '
+                          'is selected, visibility is controlled by the "Access Rights" '
+                          'settings below.  Note that when access rights are restricted, '
+                          'the item will be hidden until the user logs in, which may be '
+                          'confusing (the expected item is not there).',
+                          always=dict(Pages.MenuVisibility.enumeration).get('always'),
+                          authorized=dict(Pages.MenuVisibility.enumeration).get('authorized')))
+            field('foldable', label=_("Foldable"), editable=computer(lambda r, menu_visibility:
+                                                                     menu_visibility != 'never'),
+                  descr=_("Check if you want the relevant menu item to be foldable (only makes "
+                          "sense for pages, which have subordinate items in the menu)."))
+            field('tree_order', type=pd.TreeOrder())
+            field('creator', label=_("Creator"), not_null=True,
+                  codebook='Users', selection_type=CHOICE,
+                  inline_referer='creator_login', inline_display='creator_name')
+            field('created', label=_("Created"), default=now)
+            # Translators: Configuration option determining whether the page is publicly
+            # visible or not (passive form of publish).  The label may be followed by
+            # a checkbox.
+            field('published', label=_("Published"), default=False,
+                  # Translators: Item is a generic term to refer to a web page,
+                  # publication, article or another kind of content.
+                  descr=_("Check to make the item visible in production mode. "
+                          "Otherwise it is only visible in preview mode. "
+                          "Allows content development before publishing it. "
+                          "Different language variants may be published "
+                          "independently (switch language to control availability "
+                          "in other languages). Unpublishing also applies to "
+                          "all descendant items in the hierarchy. In other words "
+                          "the item needs to be published itself as well as all "
+                          "its parent items to be actually available."))
+            field('published_since', label=_("Available since"))
+            # Field('grouping', virtual=True,
+            #      computer=computer(lambda r, tree_order: tree_order.split('.')[1])),
+            # Translators: Label of a selector of a group allowed to access the page read only.
+            field('read_role_id', label=_("Read only access"), not_null=True,
+                  codebook='ApplicationRoles', selection_type=CHOICE,
+                  computer=self._parent_field_computer('read_role_id', Roles.ANYONE.id()),
+                  editable=ALWAYS,
+                  descr=_("Select the role allowed to view the page contents."))
+            # Translators: Label of a selector of a group allowed to edit the page.
+            field('write_role_id', label=_("Read/write access"), not_null=True,
+                  codebook='ApplicationRoles', selection_type=CHOICE,
+                  computer=self._parent_field_computer('write_role_id',
+                                                       Roles.CONTENT_ADMIN.id()),
+                  editable=ALWAYS,
+                  descr=_("Select the role allowed to edit the page contents."))
+            field('owner', label=_("Owner"), not_null=False,
+                  codebook='Users', selection_type=CHOICE,
+                  inline_referer='owner_login', inline_display='owner_name',
+                  computer=self._parent_field_computer('owner'), editable=ALWAYS,
+                  descr=_("The owner has full read/write access regardless of roles "
+                          "settings above."))
+            fields.override(
                 ContentField('_content', _("Content"), compact=True, height=20, width=80,
                              attachment_storage=self._attachment_storage),
                 ContentField('content'),
+            )
+            fields.extend((
                 Field('comment', _("Comment"), virtual=True, width=70, type=pd.String(),
                       descr=_("Describe briefly the changes you made.")),
-                # Translators: "Module" is an independent reusable part of a computer program
-                # (here a module of Wiking CMS).
-                Field('modname', _("Module"), not_null=False,
-                      enumerator=enum([_m.name() for _m in wiking.cfg.resolver.available_modules()
-                                       if (issubclass(_m, Embeddable) and
-                                           _m not in (EmbeddableCMSModule, CMSExtension))]),
-                      selection_type=CHOICE, display=_modtitle, prefer_display=True,
-                      descr=_("Select the extension module to embed into the page.  Leave blank "
-                              "for an ordinary text page.")),
-                # Translators: "Parent item" has the meaning of hierarchical position.  More precise
-                # term might be "Superordinate item" but doesn't sound that nice in English.
-                # The term "item" represents a page, but also a menu item.
-                Field('parent', _("Parent item"), not_null=False,
-                      codebook='PageStructure', selection_type=CHOICE,
-                      runtime_filter=computer(lambda r, site: pd.EQ('site', pd.sval(site))),
-                      descr=_("Select the superordinate item in page hierarchy.  Leave blank for "
-                              "a top-level page.")),
-                # Translators: Page configuration option followed by a selection
-                # input field.  Determines the position in the sense of order in a
-                # sequence.  What is first and what next.
-                Field('ord', _("Position"), not_null=True, editable=ALWAYS,
-                      enumerator=Pages.PagePositionEnumerator(), selection_type=CHOICE,
-                      runtime_arguments=computer(lambda r, site, parent, page_id:
-                                                 dict(site=site, parent=parent, page_id=page_id)),
-                      computer=computer(Pages.PagePositionEnumerator().last_position),
-                      display=lambda x: x.label,  # See PageStructure.page_position_selection().
-                      descr=_("Select the position within the items of the same level.")),
-                Field('menu_visibility', _("Visibility in menu"), not_null=True,
-                      enumerator=Pages.MenuVisibility, selection_type=RADIO,
-                      descr=_('When "%(always)s" is selected, unauthorized users see the menu '
-                              'item, but still can not open the page.  When "%(authorized)s" '
-                              'is selected, visibility is controlled by the "Access Rights" '
-                              'settings below.  Note that when access rights are restricted, '
-                              'the item will be hidden until the user logs in, which may be '
-                              'confusing (the expected item is not there).',
-                              always=dict(Pages.MenuVisibility.enumeration).get('always'),
-                              authorized=dict(Pages.MenuVisibility.enumeration).get('authorized'))),
-                Field('foldable', _("Foldable"), editable=computer(lambda r, menu_visibility:
-                                                                   menu_visibility != 'never'),
-                      descr=_("Check if you want the relevant menu item to be foldable (only makes "
-                              "sense for pages, which have subordinate items in the menu).")),
-                Field('tree_order', type=pd.TreeOrder()),
-                Field('creator', _("Creator"), not_null=True,
-                      codebook='Users', selection_type=CHOICE,
-                      inline_referer='creator_login', inline_display='creator_name'),
-                Field('creator_login'),
-                Field('creator_name'),
-                Field('created', _("Created"), default=now),
-                # Translators: Configuration option determining whether the page is publicly
-                # visible or not (passive form of publish).  The label may be followed by
-                # a checkbox.
-                Field('published', _("Published"), default=False,
-                      # Translators: Item is a generic term to refer to a web page,
-                      # publication, article or another kind of content.
-                      descr=_("Check to make the item visible in production mode. "
-                              "Otherwise it is only visible in preview mode. "
-                              "Allows content development before publishing it. "
-                              "Different language variants may be published "
-                              "independently (switch language to control availability "
-                              "in other languages). Unpublishing also applies to "
-                              "all descendant items in the hierarchy. In other words "
-                              "the item needs to be published itself as well as all "
-                              "its parent items to be actually available.")),
-                Field('published_since', _("Available since")),
-                Field('parents_published'),
                 Field('status', _("Status"), virtual=True, type=pd.String(),
                       computer=computer(self._status)),
-                # Field('grouping', virtual=True,
-                #      computer=computer(lambda r, tree_order: tree_order.split('.')[1])),
-                # Translators: Label of a selector of a group allowed to access the page read only.
-                Field('read_role_id', _("Read only access"), not_null=True,
-                      codebook='ApplicationRoles', selection_type=CHOICE,
-                      computer=self._parent_field_computer('read_role_id', Roles.ANYONE.id()),
-                      editable=ALWAYS,
-                      descr=_("Select the role allowed to view the page contents.")),
-                # Translators: Label of a selector of a group allowed to edit the page.
-                Field('write_role_id', _("Read/write access"), not_null=True,
-                      codebook='ApplicationRoles', selection_type=CHOICE,
-                      computer=self._parent_field_computer('write_role_id',
-                                                           Roles.CONTENT_ADMIN.id()),
-                      editable=ALWAYS,
-                      descr=_("Select the role allowed to edit the page contents.")),
-                Field('owner', _("Owner"), not_null=False,
-                      codebook='Users', selection_type=CHOICE,
-                      inline_referer='owner_login', inline_display='owner_name',
-                      computer=self._parent_field_computer('owner'), editable=ALWAYS,
-                      descr=_("The owner has full read/write access regardless of roles "
-                              "settings above.")),
-                Field('owner_login'),
-                Field('owner_name'),
-            )
+            ))
 
         def _status(self, record, _content, content):
             if _content == content:
@@ -2359,14 +2352,14 @@ class CmsPageExcerpts(EmbeddableCMSModule, BrailleExporter):
         title = _("Excerpts")
         table = wiking.dbdefs.cms_page_excerpts
 
-        def fields(self):
-            return (Field('id', _("Id")),
-                    Field('title', _("Title")),
-                    Field('page_id', _("Page"), not_null=True,
-                          codebook='PageStructure', selection_type=CHOICE),
-                    Field('lang'),
-                    ContentField('content', _("Content")),
-                    )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('id', label=_("Id"))
+            field('title', label=_("Title"))
+            field('page_id', label=_("Page"), not_null=True,
+                  codebook='PageStructure', selection_type=CHOICE)
+            fields.override(ContentField('content', _("Content")))
         columns = ('title', 'page_id',)
 
     def _authorized(self, req, action, record=None, **kwargs):
@@ -3084,39 +3077,40 @@ class PublicationExports(ContentManagementModule):
         title = _("Exported Publication Versions")
         table = wiking.dbdefs.cms_v_publication_exports
 
-        def fields(self):
-            return (
-                Field('page_key', codebook='Publications', selection_type=CHOICE),
-                Field('format', _("Format"), enumerator=PublicationExports.Formats),
-                Field('version', _("Version"),
-                      type=pd.RegexString(maxlen=64, regex=r'^[0-9a-zA-Z\.\-]+$'),
-                      descr=_("Version number and optional variant identifiers.  The whole string "
-                              "is used as a part of the output file name, so it should only "
-                              "contain digits, letters, dashes and periods.  Version number may "
-                              "consist of major and minor version numbers, such as 2.4, where 2 "
-                              "is the major version and 4 is the minor version.  Major version "
-                              "typically changes on significant changes while minor version "
-                              "changes on fixes and less significant changes.  Variant identifier "
-                              "may be used for example to distinguish exported variants for "
-                              "different purposes, such as various braille formats and sizes. "
-                              "Example version string may be '2.4-evernote' to denote the target "
-                              "Braille printer.  The final file name will be "
-                              "'publication-identifier-2.4-evernote.brl' in this case. "
-                              "Use creatively to distinguish between different exported versions "
-                              "but take care decide for one versioning scheme and use it "
-                              "consistently throughout your publications.")),
-                Field('timestamp', _("Created"), default=now),
-                Field('public', _("Public"), default=True,
-                      descr=_("If checked, this export will be available to anyone having access "
-                              "to the publication, otherwise only editors (with read/write "
-                              "access) will see it.")),
-                Field('bytesize', _("Size"), formatter=format_byte_size),
-                Field('notes', _("Notes"), width=80,
-                      descr=_("Short text describing this exported version and/or variant. "
-                              "Leave empty if there is nothing important to note.")),
-            ) + (BrailleExporter.braille_option_fields(virtual=True) +
-                 Publications.epub_option_fields(virtual=True) +
-                 Publications.pdf_option_fields(virtual=True))
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('page_key', codebook='Publications', selection_type=CHOICE)
+            field('format', label=_("Format"), enumerator=PublicationExports.Formats)
+            field('version', label=_("Version"),
+                  type=pd.RegexString(maxlen=64, regex=r'^[0-9a-zA-Z\.\-]+$'),
+                  descr=_("Version number and optional variant identifiers.  The whole string "
+                          "is used as a part of the output file name, so it should only "
+                          "contain digits, letters, dashes and periods.  Version number may "
+                          "consist of major and minor version numbers, such as 2.4, where 2 "
+                          "is the major version and 4 is the minor version.  Major version "
+                          "typically changes on significant changes while minor version "
+                          "changes on fixes and less significant changes.  Variant identifier "
+                          "may be used for example to distinguish exported variants for "
+                          "different purposes, such as various braille formats and sizes. "
+                          "Example version string may be '2.4-evernote' to denote the target "
+                          "Braille printer.  The final file name will be "
+                          "'publication-identifier-2.4-evernote.brl' in this case. "
+                          "Use creatively to distinguish between different exported versions "
+                          "but take care decide for one versioning scheme and use it "
+                          "consistently throughout your publications."))
+            field('timestamp', label=_("Created"), default=now)
+            field('public', label=_("Public"), default=True,
+                  descr=_("If checked, this export will be available to anyone having access "
+                          "to the publication, otherwise only editors (with read/write "
+                          "access) will see it."))
+            field('bytesize', label=_("Size"), formatter=format_byte_size)
+            field('notes', label=_("Notes"), width=80,
+                  descr=_("Short text describing this exported version and/or variant. "
+                          "Leave empty if there is nothing important to note."))
+            fields.extend(BrailleExporter.braille_option_fields(virtual=True) +
+                          Publications.epub_option_fields(virtual=True) +
+                          Publications.pdf_option_fields(virtual=True))
         layout = ('format', 'version', 'timestamp', 'bytesize', 'public', 'notes')
         columns = ('format', 'version', 'timestamp', 'bytesize', 'public')
         actions = (
@@ -3311,30 +3305,27 @@ class PageHistory(ContentManagementModule):
     class Spec(Specification):
         table = wiking.dbdefs.cms_v_page_history
 
-        def fields(self):
-            return (
-                Field('history_id'),
-                Field('page_key', not_null=True, codebook='Pages', selection_type=CHOICE),
-                Field('page_id'),
-                Field('lang'),
-                Field('uid', not_null=True, codebook='Users', selection_type=CHOICE,
-                      inline_referer='login'),
-                Field('login'),
-                Field('user', _("Changed by"), computer=pp.CbComputer('uid', 'user_')),
-                Field('timestamp', _("Date"), utc=True),
-                Field('comment', _("Comment")),
-                Field('content'),
-                Field('inserted_lines', _("Inserted lines")),
-                Field('changed_lines', _("Changed lines")),
-                Field('deleted_lines', _("Deleted lines")),
-                Field('changes', _("Inserted / Changed / Deleted Lines")),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('page_key', not_null=True, codebook='Pages', selection_type=CHOICE)
+            field('uid', not_null=True, codebook='Users', selection_type=CHOICE,
+                  inline_referer='login')
+            field('user', label=_("Changed by"), computer=pp.CbComputer('uid', 'user_'))
+            field('timestamp', label=_("Date"), utc=True)
+            field('comment', label=_("Comment"))
+            field('inserted_lines', label=_("Inserted lines"))
+            field('changed_lines', label=_("Changed lines"))
+            field('deleted_lines', label=_("Deleted lines"))
+            field('changes', label=_("Inserted / Changed / Deleted Lines"))
+            fields.extend((
                 Field('diff_add', _("Inserted"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Green"))),
                 Field('diff_chg', _("Changed"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Yellow"))),
                 Field('diff_sub', _("Deleted"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Red"))),
-            )
+            ))
         sorting = (('timestamp', pd.DESCENDANT),)
         columns = ('timestamp', 'user', 'comment', 'changes')
         # actions = (
@@ -3462,21 +3453,70 @@ class Attachments(ContentManagementModule):
         title = _("Attachments")
         table = wiking.dbdefs.cms_v_page_attachments
 
-        def fields(self):
-            return (
-                Field('attachment_key',
-                      computer=computer(lambda r, attachment_id, lang:
-                                        attachment_id and '%d.%s' % (attachment_id, lang))),
-                Field('attachment_id'),
-                Field('page_id', _("Page"), not_null=True, editable=ALWAYS,
-                      codebook='PageStructure', selection_type=CHOICE,
-                      runtime_filter=computer(lambda r: pd.EQ('site',
-                                                              pd.sval(wiking.cfg.server_hostname))),
-                      descr=_("Select the page where you want to move this attachment.  "
-                              "Don't forget to update all explicit links to "
-                              "this attachment within page text(s).")),
-                Field('lang', _("Language"), not_null=True, editable=ONCE,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('attachment_key',
+                  computer=computer(lambda r, attachment_id, lang:
+                                    attachment_id and '%d.%s' % (attachment_id, lang)))
+            field('page_id', label=_("Page"), not_null=True, editable=ALWAYS,
+                  codebook='PageStructure', selection_type=CHOICE,
+                  runtime_filter=computer(lambda r: pd.EQ('site',
+                                                          pd.sval(wiking.cfg.server_hostname))),
+                  descr=_("Select the page where you want to move this attachment.  "
+                          "Don't forget to update all explicit links to "
+                          "this attachment within page text(s)."))
+            field('lang', label=_("Language"), not_null=True, editable=ONCE,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            field('filename', label=_("Filename"),
+                  computer=computer(lambda r, upload: upload and upload.filename() or None),
+                  type=pd.RegexString(maxlen=64, not_null=True, regex=r'^[0-9a-zA-Z_\.-]*$'))
+            field('mime_type', label=_("MIME type"), width=22,
+                  computer=computer(lambda r, upload: upload and upload.mime_type() or None))
+            field('title', label=_("Title"), width=30, maxlen=64,
+                  descr=_("The name of the attachment (e.g. the full name of the document). "
+                          "If empty, the file name will be used instead."))
+            field('description', label=_("Description"), height=3, width=60, maxlen=240,
+                  descr=_("Optional description used for the listing of attachments "
+                          "(see below)."))
+            field('created', label=_("Created"), editable=pp.Editable.NEVER, default=now)
+            field('last_modified', label=_("Last Modified"), editable=pp.Editable.NEVER,
+                  default=now, computer=computer(self._last_modified))
+            # Translators: Size of a file, in number of bytes, kilobytes etc.
+            field('bytesize', label=_("Size"),
+                  computer=computer(self._bytesize),
+                  formatter=format_byte_size)
+            field('thumbnail', label='', type=pd.Image(), computer=computer(self._thumbnail))
+            # Translators: Thumbnail is a small image preview in computer terminology.
+            field('thumbnail_size', label=_("Preview size"), not_null=False,
+                  enumerator=enum(('small', 'medium', 'large')), default='medium',
+                  display=self._thumbnail_size_display, prefer_display=True,
+                  null_display=_("Full size (don't resize)"),
+                  selection_type=RADIO,
+                  descr=_("Only relevant for images.  When set, the image will not be "
+                          "displayed in full size, but as a small clickable preview."))
+            # thumbnail_size is the desired maximal width (the corresponding
+            # pixel width may change with configuration option
+            # wiking.cms.cfg.image_thumbnail_sizes), while thumbnail_width and
+            # thumbnail_height reflect the actual size of the thumbnail when it
+            # is generated (they also reflect the image aspect ratio).
+            field('thumbnail_width', computer=computer(self._thumbnail_width))
+            field('thumbnail_height', computer=computer(self._thumbnail_height))
+            field('image', type=pd.Image(), computer=computer(self._resized_image))
+            field('image_width', computer=computer(self._resized_image_width))
+            field('image_height', computer=computer(self._resized_image_height))
+            field('width', computer=computer(self._orig_width))
+            field('height', computer=computer(self._orig_height))
+            field('in_gallery', label=_("In Gallery"),
+                  # editable=computer(lambda r, thumbnail_size: thumbnail_size is not None),
+                  # The computer doesn't work (probably a PresentedRow issue?).
+                  # computer=computer(lambda r, thumbnail_size: thumbnail_size is not None),
+                  descr=_("Check if you want the image to appear in an image Gallery "
+                          "below the page text."))
+            field('listed', label=_("Listed"), default=False,
+                  descr=_("Check if you want the item to appear in the listing of attachments "
+                          "at the bottom of the page."))
+            fields.extend((
                 # Translators: Noun. File on disk. Computer terminology.
                 Field('upload', _("File"), virtual=True, editable=ALWAYS,
                       type=pd.Binary(not_null=True, maxlen=wiking.cms.cfg.upload_limit),
@@ -3494,55 +3534,7 @@ class Attachments(ContentManagementModule):
                       # as the size of the file.
                       computer=computer(lambda r, file_path: self._FakeFile(file_path)),
                       filename=lambda r: r['filename'].value()),
-                Field('filename', _("Filename"),
-                      computer=computer(lambda r, upload: upload and upload.filename() or None),
-                      type=pd.RegexString(maxlen=64, not_null=True, regex=r'^[0-9a-zA-Z_\.-]*$')),
-                Field('mime_type', _("MIME type"), width=22,
-                      computer=computer(lambda r, upload: upload and upload.mime_type() or None)),
-                Field('title', _("Title"), width=30, maxlen=64,
-                      descr=_("The name of the attachment (e.g. the full name of the document). "
-                              "If empty, the file name will be used instead.")),
-                Field('description', _("Description"), height=3, width=60, maxlen=240,
-                      descr=_("Optional description used for the listing of attachments "
-                              "(see below).")),
-                Field('created', _("Created"), editable=pp.Editable.NEVER, default=now),
-                Field('last_modified', _("Last Modified"), editable=pp.Editable.NEVER, default=now,
-                      computer=computer(self._last_modified)),
                 Field('ext', type=pd.String(), virtual=True, computer=computer(self._ext)),
-                # Translators: Size of a file, in number of bytes, kilobytes etc.
-                Field('bytesize', _("Size"),
-                      computer=computer(self._bytesize),
-                      formatter=format_byte_size),
-                Field('thumbnail', '', type=pd.Image(), computer=computer(self._thumbnail)),
-                # Translators: Thumbnail is a small image preview in computer terminology.
-                Field('thumbnail_size', _("Preview size"), not_null=False,
-                      enumerator=enum(('small', 'medium', 'large')), default='medium',
-                      display=self._thumbnail_size_display, prefer_display=True,
-                      null_display=_("Full size (don't resize)"),
-                      selection_type=RADIO,
-                      descr=_("Only relevant for images.  When set, the image will not be "
-                              "displayed in full size, but as a small clickable preview.")),
-                # thumbnail_size is the desired maximal width (the corresponding
-                # pixel width may change with configuration option
-                # wiking.cms.cfg.image_thumbnail_sizes), while thumbnail_width and
-                # thumbnail_height reflect the actual size of the thumbnail when it
-                # is generated (they also reflect the image aspect ratio).
-                Field('thumbnail_width', computer=computer(self._thumbnail_width)),
-                Field('thumbnail_height', computer=computer(self._thumbnail_height)),
-                Field('image', type=pd.Image(), computer=computer(self._resized_image)),
-                Field('image_width', computer=computer(self._resized_image_width)),
-                Field('image_height', computer=computer(self._resized_image_height)),
-                Field('width', computer=computer(self._orig_width)),
-                Field('height', computer=computer(self._orig_height)),
-                Field('in_gallery', _("In Gallery"),
-                      # editable=computer(lambda r, thumbnail_size: thumbnail_size is not None),
-                      # The computer doesn't work (probably a PresentedRow issue?).
-                      # computer=computer(lambda r, thumbnail_size: thumbnail_size is not None),
-                      descr=_("Check if you want the image to appear in an image Gallery "
-                              "below the page text.")),
-                Field('listed', _("Listed"), default=False,
-                      descr=_("Check if you want the item to appear in the listing of attachments "
-                              "at the bottom of the page.")),
                 # Field('author', _("Author"), width=30),
                 # Field('location', _("Location"), width=50),
                 # Field('exif_date', _("EXIF date")),
@@ -3564,7 +3556,7 @@ class Attachments(ContentManagementModule):
                               "possible to change types of some files, such as replace "
                               "JPEGs by PNGs (file 'xy.png' replaces an existing file "
                               "'xy.jpg' because their names without extension match).")),
-            )
+            ))
 
         def _ext(self, record, filename):
             if filename is None:
@@ -4135,28 +4127,29 @@ class _News(ContentManagementModule, EmbeddableCMSModule, wiking.CachingPytisMod
     """Common base class for News and Planner."""
     class Spec(Specification):
 
-        def fields(self):
-            return (
-                Field('page_id', _("Page"), not_null=True, editable=ONCE,
-                      codebook='PageStructure', selection_type=CHOICE,
-                      runtime_filter=computer(lambda r:
-                                              pd.EQ('site', pd.sval(wiking.cfg.server_hostname)))),
-                Field('lang', _("Language"), not_null=True, editable=ONCE,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
-                Field('timestamp', _("Date"), default=now, nocopy=True),
-                Field('title', _("Title"), column_label=_("Message"), width=32,
-                      descr=_("The item brief summary.")),
-                ContentField('content', _("Message"), height=6, width=80),
-                Field('author', _("Author"), not_null=True,
-                      codebook='Users', selection_type=CHOICE,
-                      inline_referer='author_login', inline_display='author_name'),
-                Field('author_name'),
-                Field('author_login'),
-                Field('date', _("Date"), type=pd.String(), virtual=True, computer=computer(self._date),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('page_id', label=_("Page"), not_null=True, editable=ONCE,
+                  codebook='PageStructure', selection_type=CHOICE,
+                  runtime_filter=computer(lambda r:
+                                          pd.EQ('site', pd.sval(wiking.cfg.server_hostname))))
+            field('lang', label=_("Language"), not_null=True, editable=ONCE,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            field('timestamp', label=_("Date"), default=now, nocopy=True)
+            field('title', label=_("Title"), column_label=_("Message"), width=32,
+                  descr=_("The item brief summary."))
+            field('author', label=_("Author"), not_null=True,
+                  codebook='Users', selection_type=CHOICE,
+                  inline_referer='author_login', inline_display='author_name')
+            fields.override(ContentField('content', _("Message"), height=6, width=80))
+            fields.extend((
+                Field('date', _("Date"), type=pd.String(), virtual=True,
+                      computer=computer(self._date),
                       descr=_("Date of the news item creation.")),
                 Field('date_title', type=pd.String(), virtual=True,
                       computer=computer(self._date_title)),
-            )
+            ))
 
         def _date(self, record, timestamp):
             return pw.localizable_export(pd.dval(record['timestamp'].value().date()))
@@ -4328,40 +4321,40 @@ class Newsletters(EmbeddableCMSModule):
         title = _("E-mail Newsletters")
         table = wiking.dbdefs.cms_newsletters
 
-        def fields(self):
-            return (
-                Field('page_id', codebook='PageStructure', selection_type=CHOICE),
-                Field('title', _("Title")),
-                Field('lang', _("Language"), editable=ONCE,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
-                Field('description', _("Description"), width=80, height=5,
-                      descr=_("Description of the newsletter purpose and estimated "
-                              "target audience.")),
-                Field('image', _("Image"), type=pd.Image()),
-                Field('image_width', computer=computer(self._image_width)),
-                Field('image_height', computer=computer(self._image_height)),
-                Field('sender', _("Sender")),
-                Field('address', _("Address"), height=4, width=50),
-                Field('read_role_id', _("Read only access"), default=Roles.ANYONE.id(),
-                      codebook='ApplicationRoles', selection_type=CHOICE,
-                      descr=_("Select the role allowed to read the newsletter online and "
-                              "subscribe for e-mail distribution.")),
-                # Translators: Label of a selector of a group allowed to edit the page.
-                Field('write_role_id', _("Read/write access"), default=Roles.CONTENT_ADMIN.id(),
-                      codebook='ApplicationRoles', selection_type=CHOICE,
-                      descr=_("Select the role allowed create and send the newsletter editions.")),
-                # Template substitution colors.
-                Field('text_color', _("Text"), type=pd.Color(), default='#000000'),
-                Field('link_color', _("Links"), type=pd.Color(), default='#000000'),
-                Field('heading_color', _("Headings"), type=pd.Color(), default='#000000'),
-                Field('bg_color', _("Background"), type=pd.Color(), default='#FFFFFF'),
-                Field('top_text_color', _("Text"), type=pd.Color(), default='#FFFFFF'),
-                Field('top_link_color', _("Links"), type=pd.Color(), default='#FFFFFF'),
-                Field('top_bg_color', _("Background"), type=pd.Color(), default='#000000'),
-                Field('footer_text_color', _("Text"), type=pd.Color(), default='#000000'),
-                Field('footer_link_color', _("Links"), type=pd.Color(), default='#000000'),
-                Field('footer_bg_color', _("Background"), type=pd.Color(), default='#D8E0F0'),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('page_id', codebook='PageStructure', selection_type=CHOICE)
+            field('title', label=_("Title"))
+            field('lang', label=_("Language"), editable=ONCE,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            field('description', label=_("Description"), width=80, height=5,
+                  descr=_("Description of the newsletter purpose and estimated "
+                          "target audience."))
+            field('image', label=_("Image"), type=pd.Image())
+            field('image_width', computer=computer(self._image_width))
+            field('image_height', computer=computer(self._image_height))
+            field('sender', label=_("Sender"))
+            field('address', label=_("Address"), height=4, width=50)
+            field('read_role_id', label=_("Read only access"), default=Roles.ANYONE.id(),
+                  codebook='ApplicationRoles', selection_type=CHOICE,
+                  descr=_("Select the role allowed to read the newsletter online and "
+                          "subscribe for e-mail distribution."))
+            # Translators: Label of a selector of a group allowed to edit the page.
+            field('write_role_id', label=_("Read/write access"), default=Roles.CONTENT_ADMIN.id(),
+                  codebook='ApplicationRoles', selection_type=CHOICE,
+                  descr=_("Select the role allowed create and send the newsletter editions."))
+            # Template substitution colors.
+            field('text_color', label=_("Text"), type=pd.Color(), default='#000000')
+            field('link_color', label=_("Links"), type=pd.Color(), default='#000000')
+            field('heading_color', label=_("Headings"), type=pd.Color(), default='#000000')
+            field('bg_color', label=_("Background"), type=pd.Color(), default='#FFFFFF')
+            field('top_text_color', label=_("Text"), type=pd.Color(), default='#FFFFFF')
+            field('top_link_color', label=_("Links"), type=pd.Color(), default='#FFFFFF')
+            field('top_bg_color', label=_("Background"), type=pd.Color(), default='#000000')
+            field('footer_text_color', label=_("Text"), type=pd.Color(), default='#000000')
+            field('footer_link_color', label=_("Links"), type=pd.Color(), default='#000000')
+            field('footer_bg_color', label=_("Background"), type=pd.Color(), default='#D8E0F0')
 
         def _image_width(self, record, image):
             return image.image().size[0] if image else None
@@ -4456,14 +4449,14 @@ class NewsletterSubscription(CMSModule):
     class Spec(Specification):
         table = wiking.dbdefs.cms_v_newsletter_subscription
 
-        def fields(self):
-            return (
-                Field('newsletter_id', codebook='Newsletters', selection_type=CHOICE),
-                Field('uid', _("User"), codebook='Users', selection_type=CHOICE,
-                      inline_referer='user_login', inline_display='user_name'),
-                Field('email', _("E-mail"), type=pd.Email()),
-                Field('timestamp', _("Since"), editable=pp.Editable.NEVER, default=now),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('newsletter_id', codebook='Newsletters', selection_type=CHOICE)
+            field('uid', label=_("User"), codebook='Users', selection_type=CHOICE,
+                  inline_referer='user_login', inline_display='user_name')
+            field('email', label=_("E-mail"), type=pd.Email())
+            field('timestamp', label=_("Since"), editable=pp.Editable.NEVER, default=now)
         layout = ('email',)
         columns = ('email', 'uid', 'timestamp')
 
@@ -4577,16 +4570,16 @@ class NewsletterEditions(CMSModule):
     class Spec(Specification):
         table = wiking.dbdefs.cms_newsletter_editions
 
-        def fields(self):
-            return (
-                Field('newsletter_id', codebook='Newsletters', selection_type=CHOICE),
-                Field('creator', _("Creator"), codebook='Users', selection_type=CHOICE),
-                Field('created', _("Created"), editable=pp.Editable.NEVER, default=now,
-                      visible=computer(lambda r: r.req().vars.newsletter_write_access)),
-                Field('sent', _("Sent"), editable=pp.Editable.NEVER),
-                Field('access_code',),
-                Field('title', type=pd.String(), virtual=True, computer=computer(self._title)),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('newsletter_id', codebook='Newsletters', selection_type=CHOICE)
+            field('creator', label=_("Creator"), codebook='Users', selection_type=CHOICE)
+            field('created', label=_("Created"), editable=pp.Editable.NEVER, default=now,
+                  visible=computer(lambda r: r.req().vars.newsletter_write_access))
+            field('sent', label=_("Sent"), editable=pp.Editable.NEVER)
+            fields.append(Field('title', type=pd.String(), virtual=True,
+                                computer=computer(self._title)))
 
         def _title(self, record, created, sent):
             if sent:
@@ -4831,20 +4824,20 @@ class NewsletterPosts(CMSModule):
     class Spec(Specification):
         table = wiking.dbdefs.cms_newsletter_posts
 
-        def fields(self):
-            return (
-                Field('edition_id', codebook='NewsletterEditions', selection_type=CHOICE),
-                Field('title', _("Title"), width=70),
-                Field('ord', _("Order"), width=5, computer=computer(self._last_order),
-                      editable=ALWAYS,
-                      descr=_("Number denoting the order of the post on the page."),),
-                Field('content', _("Content"), width=80, height=6, compact=True),
-                Field('image', _("Image"), type=pd.Image()),
-                Field('image_position', _("Image Position"),
-                      enumerator=NewsletterPosts.ImagePositions),
-                Field('image_width', computer=computer(self._image_width)),
-                Field('image_height', computer=computer(self._image_height)),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('edition_id', codebook='NewsletterEditions', selection_type=CHOICE)
+            field('title', label=_("Title"), width=70)
+            field('ord', label=_("Order"), width=5, computer=computer(self._last_order),
+                  editable=ALWAYS,
+                  descr=_("Number denoting the order of the post on the page."),)
+            field('content', label=_("Content"), width=80, height=6, compact=True)
+            field('image', label=_("Image"), type=pd.Image())
+            field('image_position', label=_("Image Position"),
+                  enumerator=NewsletterPosts.ImagePositions)
+            field('image_width', computer=computer(self._image_width))
+            field('image_height', computer=computer(self._image_height))
 
         def _last_order(self, record, edition_id):
             return wiking.module.NewsletterPosts.last(edition_id)
@@ -4924,22 +4917,21 @@ class Discussions(ContentManagementModule, EmbeddableCMSModule):
         help = _("Allow logged in users to post messages as in a simple forum.")
         table = wiking.dbdefs.cms_discussions
 
-        def fields(self):
-            return (
-                Field('comment_id', editable=NEVER),
-                Field('page_id', not_null=True, editable=ONCE,
-                      codebook='PageStructure', selection_type=CHOICE,
-                      runtime_filter=computer(lambda r:
-                                              pd.EQ('site', pd.sval(wiking.cfg.server_hostname)))),
-                Field('lang', not_null=True, editable=ONCE,
-                      codebook='Languages', selection_type=CHOICE, value_column='lang'),
-                Field('in_reply_to'),
-                Field('tree_order', type=pd.TreeOrder()),
-                Field('timestamp', default=now),
-                Field('author', not_null=True, codebook='Users', selection_type=CHOICE),
-                # Translators: Field label for posting a message to the discussion.
-                Field('text', _("Your comment"), height=6, width=80, compact=True,),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('comment_id', editable=NEVER)
+            field('page_id', not_null=True, editable=ONCE,
+                  codebook='PageStructure', selection_type=CHOICE,
+                  runtime_filter=computer(lambda r:
+                                          pd.EQ('site', pd.sval(wiking.cfg.server_hostname))))
+            field('lang', not_null=True, editable=ONCE,
+                  codebook='Languages', selection_type=CHOICE, value_column='lang')
+            field('tree_order', type=pd.TreeOrder())
+            field('timestamp', default=now)
+            field('author', not_null=True, codebook='Users', selection_type=CHOICE)
+            # Translators: Field label for posting a message to the discussion.
+            field('text', label=_("Your comment"), height=6, width=80, compact=True,)
         sorting = (('tree_order', ASC),)
         layout = ('text',)
 
@@ -5283,28 +5275,17 @@ class CommonTexts(SettingsManagementModule):
         # This must be a private attribute, otherwise Pytis handles it in a special way
         _texts = {}
 
-        def fields(self):
-            return (
-                Field('text_id'),
-                Field('label'),
-                Field('lang'),
-                Field('description'),
-                Field('descr', _("Purpose"), width=64, type=pd.String(), virtual=True,
-                      computer=computer(self._description)),
-                # This field is used implicitly for texts with no text_format
-                # defined and its type is controlled by the current value of
-                # 'wiking.cms.cfg.content_editor'.  The fields added in
-                # _customize_fields() are used for texts with a specific
-                # text_format value.
-                ContentField('content', _("Text"), width=80, height=10),
-            )
-
         def _customize_fields(self, fields):
             super()._customize_fields(fields)
-            # These fields share the database column 'content' with the field
-            # 'content', so they can't be defined in fields(), where each field
-            # is bound to its own column of the database specification.
+            # The field 'content' is used implicitly for texts with no
+            # text_format defined and its type is controlled by the current
+            # value of 'wiking.cms.cfg.content_editor'.  The other fields bound
+            # to the database column 'content' below are used for texts with a
+            # specific text_format value.
+            fields.override(ContentField('content', _("Text"), width=80, height=10))
             fields.extend((
+                Field('descr', _("Purpose"), width=64, type=pd.String(), virtual=True,
+                      computer=computer(self._description)),
                 ContentField('plain_content', _("Text"), dbcolumn='content', type=pd.String(),
                              text_format=pp.TextFormat.PLAIN, width=80, height=10),
                 ContentField('lcg_content', _("Text"), dbcolumn='content', type=pd.String(),
@@ -5826,24 +5807,24 @@ class EmailSpool(MailManagementModule):
         # Translators: Section title and menu item. Sending emails to multiple recipients.
         title = _("Bulk E-mails")
 
-        def fields(self):
-            return (
-                Field('id', editable=NEVER),
-                Field('sender_address', _("Sender address"),
-                      default=wiking.cfg.default_sender_address,
-                      descr=_("E-mail address of the sender.")),
-                # Translators: List of recipients of an email message
-                Field('role_id', _("Recipients"), not_null=False,
-                      # Translators: All users are intended recipients of an email message
-                      codebook='UserGroups', selection_type=CHOICE, null_display=_("All users")),
-                Field('subject', _("Subject")),
-                ContentField('content', _("Text"), width=80, height=10),
-                Field('date', _("Date"), default=now, editable=NEVER),
-                Field('pid', editable=NEVER),
-                Field('finished', editable=NEVER),
-                Field('state', _("State"), type=pytis.data.String(), editable=NEVER,
-                      virtual=True, computer=computer(self._state_computer)),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('id', editable=NEVER)
+            field('sender_address', label=_("Sender address"),
+                  default=wiking.cfg.default_sender_address,
+                  descr=_("E-mail address of the sender."))
+            # Translators: List of recipients of an email message
+            field('role_id', label=_("Recipients"), not_null=False,
+                  # Translators: All users are intended recipients of an email message
+                  codebook='UserGroups', selection_type=CHOICE, null_display=_("All users"))
+            field('subject', label=_("Subject"))
+            field('date', label=_("Date"), default=now, editable=NEVER)
+            field('pid', editable=NEVER)
+            field('finished', editable=NEVER)
+            fields.override(ContentField('content', _("Text"), width=80, height=10))
+            fields.append(Field('state', _("State"), type=pytis.data.String(), editable=NEVER,
+                                virtual=True, computer=computer(self._state_computer)))
 
         def _state_computer(self, row, pid, finished):
             if finished:

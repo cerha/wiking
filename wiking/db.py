@@ -30,7 +30,7 @@ import pytis
 import pytis.data as pd
 import pytis.output
 import pytis.presentation as pp
-from pytis.presentation import Action, Field
+from pytis.presentation import Action
 import pytis.util
 import pytis.web as pw
 from pytis.web import UriType
@@ -2773,12 +2773,6 @@ class CachedTables(PytisModule):
     """
     class Spec(wiking.Specification):
         table = wiking.dbdefs.cached_tables
-        fields = (
-            Field('object_schema'),
-            Field('object_name'),
-            Field('version'),
-            Field('stamp'),
-        )
 
     _instance = None
 

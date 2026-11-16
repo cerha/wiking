@@ -40,11 +40,11 @@ class CryptoNames(CMSExtensionModule):
         table = wiking.dbdefs.cms_crypto_names
         title = _("Crypto Areas")
 
-        def fields(self):
-            return (
-                Field('name', _("Name")),
-                Field('description', _("Description")),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('name', label=_("Name"))
+            field('description', label=_("Description"))
         sorting = (('name', pd.ASCENDENT,),
                    )
         bindings = (wiking.Binding('keys', _("Users and Keys"), 'CryptoKeys', 'name',
@@ -82,17 +82,19 @@ class CryptoKeys(CMSExtensionModule):
         table = wiking.dbdefs.cms_crypto_keys
         title = _("Users and Encryption Keys")
 
-        def fields(self):
-            return (
-                Field('key_id', _("Id"), editable=Editable.NEVER),
-                Field('name', _("Name"), not_null=True,
-                      codebook='CryptoNames', editable=Editable.NEVER),
-                Field('uid', _("User"), not_null=True, codebook='Users',
-                      selection_type=SelectionType.CHOICE, editable=Editable.ONCE),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('key_id', label=_("Id"), editable=Editable.NEVER)
+            field('name', label=_("Name"), not_null=True,
+                  codebook='CryptoNames', editable=Editable.NEVER)
+            field('uid', label=_("User"), not_null=True, codebook='Users',
+                  selection_type=SelectionType.CHOICE, editable=Editable.ONCE)
+            field('key', label=_("Key"))
+            fields.extend((
                 Field('new_uid', _("New user"), not_null=True, codebook='Users',
                       selection_type=SelectionType.CHOICE, type=pd.Integer,
                       virtual=True, runtime_filter=computer(self._new_uid_filter)),
-                Field('key', _("Key")),
                 Field('remove', _("Action"), type=pd.String(), virtual=True,
                       computer=computer(lambda r: _("Remove"))),
                 # Encryption passwords are not the login passwords of the user.
@@ -102,7 +104,7 @@ class CryptoKeys(CMSExtensionModule):
                       type=pd.Password, virtual=True),
                 Field('delete', type=pd.String(), virtual=True,
                       computer=computer(lambda row: _("Remove"))),
-            )
+            ))
 
         def _new_uid_filter(self, row, name):
             assigned_users = wiking.module(self._resolver).assigned_users(row['name'])

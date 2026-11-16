@@ -71,13 +71,14 @@ class RoleSets(UserManagementModule, CachingPytisModule):
     """
     class Spec(wiking.Specification):
         table = wiking.dbdefs.role_sets
-        fields = (
-            Field('role_set_id'),
-            Field('role_id', _("Group"), not_null=True, codebook='ApplicationRoles',
-                  selection_type=pp.SelectionType.CHOICE),
-            Field('member_role_id', _("Gets rights of"), not_null=True, codebook='UserGroups',
-                  selection_type=pp.SelectionType.CHOICE),
-        )
+
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('role_id', label=_("Group"), not_null=True, codebook='ApplicationRoles',
+                  selection_type=pp.SelectionType.CHOICE)
+            field('member_role_id', label=_("Gets rights of"), not_null=True, codebook='UserGroups',
+                  selection_type=pp.SelectionType.CHOICE)
         columns = layout = ('role_id', 'member_role_id')
 
     _TITLE_COLUMN = 'member_role_id'
@@ -230,18 +231,14 @@ class RoleMembers(UserManagementModule):
         title = _("User Roles")
         table = wiking.dbdefs.cms_v_role_members
 
-        def fields(self):
-            return (
-                Field('role_member_id'),
-                Field('role_id', _("Group"), not_null=True, codebook='UserGroups',
-                      selection_type=pp.SelectionType.CHOICE),
-                Field('role_name'),
-                Field('uid', _("User"), not_null=True, codebook='Users',
-                      selection_type=pp.SelectionType.CHOICE,
-                      inline_display='user_name', inline_referer='user_login'),
-                Field('user_login'),
-                Field('user_name'),
-            )
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('role_id', label=_("Group"), not_null=True, codebook='UserGroups',
+                  selection_type=pp.SelectionType.CHOICE)
+            field('uid', label=_("User"), not_null=True, codebook='Users',
+                  selection_type=pp.SelectionType.CHOICE,
+                  inline_display='user_name', inline_referer='user_login')
         columns = layout = ('role_id', 'uid',)
 
     _TITLE_COLUMN = 'uid'
@@ -340,20 +337,23 @@ class ApplicationRoles(UserManagementModule, CachingPytisModule):
             super(ApplicationRoles.Spec, self).__init__(*args, **kwargs)
             self._roles = wiking.module.Users.Roles()
 
-        def fields(self):
-            return (
-                # Translators: Form field label.
-                Field('role_id', _("Identifier"), editable=computer(self._editable)),
-                # Translators: Form field label, noun.
-                Field('name', _("Name"), not_null=True, editable=computer(self._editable)),
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            # Translators: Form field label.
+            field('role_id', label=_("Identifier"), editable=computer(self._editable))
+            # Translators: Form field label, noun.
+            field('name', label=_("Name"), not_null=True, editable=computer(self._editable))
+            # Translators: Form field label, adjective related to a "User group" (use the
+            # appropriate gender.
+            field('system', label=_("System"), default=False, editable=pp.Editable.NEVER)
+            field('auto', label=_("Automatic"), default=False, editable=pp.Editable.NEVER)
+            fields.extend((
                 Field('xname', _("Name"), type=pd.String(), virtual=True,
                       computer=computer(self._xname_computer)),
-                # Translators: Form field label, adjective related to a "User group" (use the
-                # appropriate gender.
-                Field('system', _("System"), default=False, editable=pp.Editable.NEVER),
-                Field('auto', _("Automatic"), default=False, editable=pp.Editable.NEVER),
-                Field('role_info', type=pd.String(), virtual=True, computer=computer(self._role_info)),
-            )
+                Field('role_info', type=pd.String(), virtual=True,
+                      computer=computer(self._role_info)),
+            ))
 
         def _editable(self, record, system):
             return not system
@@ -585,23 +585,82 @@ class Users(UserManagementModule, CachingPytisModule):
                     return 'off'
             return autofill
 
-        def fields(self):
+        def _customize_fields(self, fields):
+            super()._customize_fields(fields)
+            field = fields.modify
+            field('uid', width=8, editable=NEVER)
+            # Translators: Login name for a website. Registration form field.
+            field('login', label=_("Login name"), width=36, editable=ONCE,
+                  autofill=self._autofill('username'),
+                  type=(pd.Email(not_null=True) if wiking.cms.cfg.login_is_email else
+                        pd.RegexString(maxlen=64, not_null=True,
+                                       regex=r'^[a-zA-Z][0-9a-zA-Z_\.-]*$')),
+                  computer=computer(self._login),
+                  descr=(None if wiking.cms.cfg.login_is_email else
+                         _("A valid login name can only contain letters, digits, "
+                           "underscores, dashes, at signs and dots and must start "
+                           "with a letter.")))
+            # The actual DB password field (never present in the UI)
+            field('password', type=pd.Password(not_null=True),
+                  computer=computer(self._password))
+            # Translators: User account information field label (contains date and time).
+            # TODO: Last password change is currently not displayed anywhere.  It should be only
+            # visible to the admin and to the user himself, so it requires a dynamic 'view'
+            # layout.
+            field('last_password_change', label=_("Last password change"),
+                  default=now, computer=computer(self._last_password_change))
+            field('firstname', label=_("First name"), autofill=self._autofill('given-name'))
+            field('surname', label=_("Surname"), autofill=self._autofill('family-name'))
+            # Translators: Name of a user to display on a website if he doesn't want the
+            # default "Name Surname". Registration form field.
+            field('nickname', label=_("Displayed name"), autofill=self._autofill('nickname'),
+                  descr=_("Leave blank if you want to be referred by your full name "
+                          "or enter an alternate name, such as nickname or monogram."),
+                  visible=self._field_visible('nickname'))
+            field('gender', label=_("Gender"), not_null=False, enumerator=Users.Gender,
+                  visible=self._field_visible('gender'))
+            # Translators: E-mail address. Registration form field.
+            field('email', label=_("E-mail"), width=36, type=pd.Email(not_null=True),
+                  # The e-mail is the login name if login_is_email.
+                  autofill=self._autofill('username' if wiking.cms.cfg.login_is_email
+                                          else 'email'))
+            # Translators: Telephone number. Registration form field.
+            field('phone', label=_("Phone"), autofill=self._autofill('tel'),
+                  visible=self._field_visible('phone'))
+            # Translators: Post address. Registration form field.
+            field('address', label=_("Address"), width=20, height=3,
+                  visible=self._field_visible('address'))
+            # Translators: Do not translate (means Uniform Resource Identifier).
+            field('uri', label=_("URI"), width=36, autofill=self._autofill('url'),
+                  visible=self._field_visible('uri'))
+            # Translators: Generic note for further information. Registration form field.
+            field('note', label=_("Note"), width=60, height=6, compact=True,
+                  descr=wiking.module.Texts.text(wiking.cms.texts.registration_note_descr),
+                  visible=self._field_visible('note'))
+            # Translators: Label of a checkbox to confirm usage conditions or a
+            # similar kind of agreement specific for given website.
+            field('confirm', label=_("I agree"), type=pd.Boolean,
+                  editable=computer(lambda r, confirm: not confirm),
+                  descr=_("Please check if (and only if) you have read the conditions above "
+                          "and you agree with them."))
+            # Translators: Since when the user is registered. Table column heading
+            # and field label for a date/time value.
+            field('since', label=_("Registered since"), default=now)
+            # Translators: The state of the user account (e.g. Enabled vs Disabled).  Column
+            # heading and field label.
+            field('state', label=_("State"), enumerator=Users.AccountState,
+                  default=Users.AccountState.NEW, style=self._state_style)
+            field('lang', computer=computer(self._lang))
+            field('regexpire', default=self._registration_expiry)
+            field('regcode', default=self._generate_registration_code)
+            # TODO: What does this mean (missing translators note): Translators:
+            fields.override(Field('user', _("User"), dbcolumn='user_',
+                                  computer=computer(lambda r, nickname, fullname:
+                                                    nickname or fullname)))
             pwdtype = pd.Password(strength=wiking.cms.cfg.password_strength,
                                   minlen=wiking.cms.cfg.password_min_length,
                                   maxlen=32, verify=True, not_null=True)
-            return (
-                Field('uid', width=8, editable=NEVER),
-                # Translators: Login name for a website. Registration form field.
-                Field('login', _("Login name"), width=36, editable=ONCE,
-                      autofill=self._autofill('username'),
-                      type=(pd.Email(not_null=True) if wiking.cms.cfg.login_is_email else
-                            pd.RegexString(maxlen=64, not_null=True,
-                                           regex=r'^[a-zA-Z][0-9a-zA-Z_\.-]*$')),
-                      computer=computer(self._login),
-                      descr=(None if wiking.cms.cfg.login_is_email else
-                             _("A valid login name can only contain letters, digits, "
-                               "underscores, dashes, at signs and dots and must start "
-                               "with a letter."))),
+            fields.extend((
                 # UI Fields for new user insertion (by admin or by registration).
                 Field('initial_password', _("Password"), virtual=True, width=16, type=pwdtype,
                       autofill=self._autofill('new-password'),
@@ -616,66 +675,10 @@ class Users(UserManagementModule, CachingPytisModule):
                 Field('new_password', _("New password"), virtual=True, width=16, type=pwdtype,
                       autofill=self._autofill('new-password'),
                       descr=_("Write the same password into both fields.")),
-                # The actual DB password field (never present in the UI)
-                Field('password', type=pd.Password(not_null=True),
-                      computer=computer(self._password)),
-                # Translators: User account information field label (contains date and time).
-                # TODO: Last password change is currently not displayed anywhere.  It should be only
-                # visible to the admin and to the user himself, so it requires a dynamic 'view'
-                # layout.
-                Field('last_password_change', _("Last password change"),
-                      default=now, computer=computer(self._last_password_change)),
                 # Translators: Full name of a person. Registration form field.
                 Field('fullname', _("Full Name"), virtual=True, editable=NEVER,
                       computer=computer(self._fullname), type=pd.String()),
-                # TODO: What does this mean (missing translators note): Translators:
-                Field('user', _("User"), dbcolumn='user_',
-                      computer=computer(lambda r, nickname, fullname: nickname or fullname)),
-                Field('firstname', _("First name"), autofill=self._autofill('given-name')),
-                Field('surname', _("Surname"), autofill=self._autofill('family-name')),
-                # Translators: Name of a user to display on a website if he doesn't want the
-                # default "Name Surname". Registration form field.
-                Field('nickname', _("Displayed name"), autofill=self._autofill('nickname'),
-                      descr=_("Leave blank if you want to be referred by your full name "
-                              "or enter an alternate name, such as nickname or monogram."),
-                      visible=self._field_visible('nickname')),
-                Field('gender', _("Gender"), not_null=False, enumerator=Users.Gender,
-                      visible=self._field_visible('gender')),
-                # Translators: E-mail address. Registration form field.
-                Field('email', _("E-mail"), width=36, type=pd.Email(not_null=True),
-                      # The e-mail is the login name if login_is_email.
-                      autofill=self._autofill('username' if wiking.cms.cfg.login_is_email
-                                              else 'email')),
-                # Translators: Telephone number. Registration form field.
-                Field('phone', _("Phone"), autofill=self._autofill('tel'),
-                      visible=self._field_visible('phone')),
-                # Translators: Post address. Registration form field.
-                Field('address', _("Address"), width=20, height=3,
-                      visible=self._field_visible('address')),
-                # Translators: Do not translate (means Uniform Resource Identifier).
-                Field('uri', _("URI"), width=36, autofill=self._autofill('url'),
-                      visible=self._field_visible('uri')),
-                # Translators: Generic note for further information. Registration form field.
-                Field('note', _("Note"), width=60, height=6, compact=True,
-                      descr=wiking.module.Texts.text(wiking.cms.texts.registration_note_descr),
-                      visible=self._field_visible('note')),
-                # Translators: Label of a checkbox to confirm usage conditions or a
-                # similar kind of agreement specific for given website.
-                Field('confirm', _("I agree"), type=pd.Boolean,
-                      editable=computer(lambda r, confirm: not confirm),
-                      descr=_("Please check if (and only if) you have read the conditions above "
-                              "and you agree with them.")),
-                # Translators: Since when the user is registered. Table column heading
-                # and field label for a date/time value.
-                Field('since', _("Registered since"), default=now),
-                # Translators: The state of the user account (e.g. Enabled vs Disabled).  Column
-                # heading and field label.
-                Field('state', _("State"), enumerator=Users.AccountState,
-                      default=Users.AccountState.NEW, style=self._state_style),
-                Field('lang', computer=computer(self._lang)),
-                Field('regexpire', default=self._registration_expiry),
-                Field('regcode', default=self._generate_registration_code),
-            )
+            ))
 
         def _login(self, record, email):
             if record.req().param('action') == 'reinsert' and record['login'].value() is None:
