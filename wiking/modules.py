@@ -67,7 +67,7 @@ class Module:
         """
         self._resolved_name = name
         # log(OPR, 'New module instance: %s[%x]' % (name, lcg.positive_id(self)))
-        super(Module, self).__init__()
+        super().__init__()
 
 
 class RequestHandler:
@@ -307,7 +307,7 @@ class Resources(Module, RequestHandler):
     _DEFAULT_THEME_MTIME = datetime.datetime.utcnow()
 
     def __init__(self, *args, **kwargs):
-        super(Resources, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._provider = lcg.ResourceProvider(dirs=wiking.cfg.resource_path)
 
     def _theme(self, req):
@@ -537,7 +537,7 @@ class Reload(Module):
     _RELOADABLE_REGEXP = '.*/wikingmodules/.*'
 
     def __init__(self, *args, **kwargs):
-        super(Reload, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._reloadable_regexp = re.compile(self._RELOADABLE_REGEXP)
 
     def _module_reloadable(self, name, module, req):

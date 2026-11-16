@@ -95,7 +95,7 @@ class RoleSets(UserManagementModule, CachingPytisModule):
         if action in ('view', 'update'):
             return False
         else:
-            return super(RoleSets, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _layout(self, req, action, record=None):
         return (self._TITLE_COLUMN,)
@@ -103,10 +103,10 @@ class RoleSets(UserManagementModule, CachingPytisModule):
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid is None:
             cid = self._TITLE_COLUMN
-        return super(RoleSets, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _load_cache(self, transaction=None):
-        super(RoleSets, self)._load_cache(transaction=transaction)
+        super()._load_cache(transaction=transaction)
         cache = self._get_cache('containment')
 
         def add(row):
@@ -119,7 +119,7 @@ class RoleSets(UserManagementModule, CachingPytisModule):
         self._data.select_map(add, transaction=transaction)
 
     def related(self, req, binding, record, uri):
-        content = super(RoleSets, self).related(req, binding, record, uri)
+        content = super().related(req, binding, record, uri)
         if binding.id() == 'contained':
             info = _("Users of group '%s' automatically gain rights of the following groups:",
                      record['xname'].value())
@@ -251,7 +251,7 @@ class RoleMembers(UserManagementModule):
         if action in ('view', 'update'):
             return False
         else:
-            return super(RoleMembers, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _layout(self, req, action, record=None):
         return (self._TITLE_COLUMN,)
@@ -259,7 +259,7 @@ class RoleMembers(UserManagementModule):
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid is None:
             cid = self._TITLE_COLUMN
-        return super(RoleMembers, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def user_ids(self, role, strict=False):
         """
@@ -334,7 +334,7 @@ class ApplicationRoles(UserManagementModule, CachingPytisModule):
         title = _("User Groups")
 
         def __init__(self, *args, **kwargs):
-            super(ApplicationRoles.Spec, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
             self._roles = wiking.module.Users.Roles()
 
         def _customize_fields(self, fields):
@@ -412,14 +412,14 @@ class ApplicationRoles(UserManagementModule, CachingPytisModule):
         if action in ('view', 'list'):
             return req.check_roles(Roles.USER)
         else:
-            return super(ApplicationRoles, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _layout(self, req, action, **kwargs):
         if 'action' == 'view':
             return (('role_id', 'xname', 'system'),
                     lambda r: wiking.Message(r['role_info'].value()))
         else:
-            return super(ApplicationRoles, self)._layout(req, action, **kwargs)
+            return super()._layout(req, action, **kwargs)
 
     def _update_enabled(self, req, record):
         return not record['system'].value()
@@ -929,14 +929,14 @@ class Users(UserManagementModule, CachingPytisModule):
         elif action in ('enable', 'disable', 'reject', 'reinsert', 'export'):
             return req.check_roles(Roles.USER_ADMIN)
         else:
-            return super(Users, self)._authorized(req, action, record=record, **kwargs)
+            return super()._authorized(req, action, record=record, **kwargs)
 
     def _exported_columns(self, req):
         return ['uid'] + list(self._columns(req))
 
     def _insert_form_content(self, req, form, record):
         return (self._registration_form_intro(req, record) +
-                super(Users, self)._insert_form_content(req, form, record))
+                super()._insert_form_content(req, form, record))
 
     def _registration_form_intro(self, req, record):
         content = wiking.module.Texts.parsed_text(req, wiking.cms.texts.regintro,
@@ -990,25 +990,25 @@ class Users(UserManagementModule, CachingPytisModule):
             # the field 'email' is editable.
             layout.insert(0, 'login')
             return layout
-        return super(Users, self)._layout(req, action, record=record)
+        return super()._layout(req, action, record=record)
 
     def _default_actions_last(self, req, record):
         # Omit the default `delete' action to allow its redefinition in Spec.actions.
-        return tuple([a for a in super(Users, self)._default_actions_last(req, record)
+        return tuple([a for a in super()._default_actions_last(req, record)
                       if a.id() != 'delete'])
 
     def _base_uri(self, req):
         if req.path[0] == '_registration':
             return '_registration'
-        return super(Users, self)._base_uri(req)
+        return super()._base_uri(req)
 
     def _form_actions(self, req, record, form, exclude=()):
         if req.path[0] == '_registration':
             exclude += ('list',)
-        return super(Users, self)._form_actions(req, record, form, exclude=exclude)
+        return super()._form_actions(req, record, form, exclude=exclude)
 
     def _hidden_fields(self, req, action, record=None):
-        fields = super(Users, self)._hidden_fields(req, action, record=record)
+        fields = super()._hidden_fields(req, action, record=record)
         if action == 'insert' and req.param('action') == 'reinsert':
             fields = [(name, value) for name, value in fields if name != 'action'] + [
                 # Force 'action' to 'reinsert', the super method produces 'insert'...
@@ -1032,7 +1032,7 @@ class Users(UserManagementModule, CachingPytisModule):
 
     def _insert(self, req, record, transaction):
         try:
-            result = super(Users, self)._insert(req, record, transaction)
+            result = super()._insert(req, record, transaction)
         except pytis.data.DBException as e:
             msg = str(e.exception()).splitlines()[0].strip()
             if msg == 'duplicate key value violates unique constraint "users_login_key"':
@@ -1106,7 +1106,7 @@ class Users(UserManagementModule, CachingPytisModule):
         if req.param('success') == 'yes':
             # Handle redirection in _redirect_after_insert() above (to honour Post/Redirect/Get).
             return Document(_("Account created"), content=())
-        return super(Users, self).action_insert(req, **kwargs)
+        return super().action_insert(req, **kwargs)
 
     def _send_registration_email(self, req, record):
         text = (
@@ -1148,12 +1148,12 @@ class Users(UserManagementModule, CachingPytisModule):
         if req.param('action') == 'reset_password':
             req.message(_("You can log in now with the new password."), req.SUCCESS)
             raise wiking.Redirect('/', command='login')
-        return super(Users, self)._redirect_after_update(req, record)
+        return super()._redirect_after_update(req, record)
 
     def _action_subtitle(self, req, action, record=None):
         if action == 'reset_password':
             return _("Restore Forgotten Password")
-        return super(Users, self)._action_subtitle(req, action, record=record)
+        return super()._action_subtitle(req, action, record=record)
 
     def _state_info(self, req, record):
         state = record['state'].value()
@@ -1719,7 +1719,7 @@ class Registration(Module, ActionHandler):
                     return True
             return False
         else:
-            return super(Registration, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _default_action(self, req, **kwargs):
         return 'view'
@@ -1729,7 +1729,7 @@ class Registration(Module, ActionHandler):
                 and req.unresolved_path[0] == req.user().login():
             return wiking.module.Users.handle(req)
         else:
-            return super(Registration, self)._handle(req, action, **kwargs)
+            return super()._handle(req, action, **kwargs)
 
     def _user_record(self, req):
         # We can not use the record from user.data() directly as it
@@ -1781,7 +1781,7 @@ class ActivationForm(lcg.Content):
 
     def __init__(self, uid):
         self._uid = uid
-        super(ActivationForm, self).__init__()
+        super().__init__()
 
     def export(self, context):
         g = context.generator()
@@ -1914,11 +1914,11 @@ class SessionHistory(UserManagementModule):
         if action != 'list':
             return False
         else:
-            return super(SessionHistory, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid == 'uid':
-            return super(SessionHistory, self)._link_provider(req, uri, record, cid, **kwargs)
+            return super()._link_provider(req, uri, record, cid, **kwargs)
         else:
             return None
 
@@ -1970,4 +1970,4 @@ class LoginFailures(UserManagementModule):
         if action not in ('list', 'view'):
             return False
         else:
-            return super(LoginFailures, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)

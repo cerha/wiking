@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2006-2012, 2016 OUI Technology Ltd.
-# Copyright (C) 2019-2020 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -34,7 +34,7 @@ class ModPythonRequest(wiking.Request):
         self._options = self._init_options()
         self._params = self._init_params(encoding)
         self._uri = str(req.uri, encoding)
-        super(ModPythonRequest, self).__init__(encoding=encoding)
+        super().__init__(encoding=encoding)
 
     def _init_options(self):
         options = self._req.get_options()

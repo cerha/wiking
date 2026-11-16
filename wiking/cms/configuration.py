@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2006-2016 OUI Technology Ltd.
-# Copyright (C) 2019-2021 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -74,7 +74,7 @@ class CMSConfiguration(cfg):
             # Temporary hack: Automatically upgrade the legacy values 'plain' and 'md5'
             # to the new UniversalPasswordStorage instance.  This instance is compatible
             # with existing passwords when upgrade.72.sql was applied.
-            value = super(CMSConfiguration._Option_password_storage, self).value()
+            value = super().value()
             if value in ('plain', 'md5'):
                 from pytis.util import OPERATIONAL, log
                 log(OPERATIONAL,

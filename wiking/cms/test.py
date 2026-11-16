@@ -67,7 +67,7 @@ class CMSTest(wiking.test.Test):
 
     @classmethod
     def _config_options(cls):
-        return dict(super(CMSTest, cls)._config_options(), dbname=cls.database)
+        return dict(super()._config_options(), dbname=cls.database)
 
     @pytest.fixture(scope='class', autouse=True)
     def test_user(self, request):

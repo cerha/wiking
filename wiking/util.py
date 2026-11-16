@@ -92,7 +92,7 @@ class RequestError(Exception):
         self._message = message
         self._traceback = ''.join(["Traceback (most recent call last):\n"] +
                                   traceback.format_stack()[:-1])
-        super(RequestError, self).__init__()
+        super().__init__()
 
     def _messages(self, req):
         """Return the error information as a tuple of (localizable) strings.
@@ -199,7 +199,7 @@ class Redirect(RequestError):
 
         """
         assert isinstance(uri, str)
-        super(Redirect, self).__init__()
+        super().__init__()
         self._uri = uri
         self._args = args + tuple(kwargs.items())
 
@@ -399,7 +399,7 @@ class NotAcceptable(RequestError):
             of the requested resource (page/document/...).
 
         """
-        super(NotAcceptable, self).__init__(message=message)
+        super().__init__(message=message)
         self._variants = tuple(variants)
 
     def _messages(self, req):
@@ -407,7 +407,7 @@ class NotAcceptable(RequestError):
                                    "of the requested languages.", req.uri()),)
 
     def content(self, req):
-        content = super(NotAcceptable, self).content(req)
+        content = super().content(req)
         if self._variants:
             # Translators: Meaning language variants. A selection of links to various language
             # versions follows.
@@ -428,7 +428,7 @@ class NotAcceptable(RequestError):
 
     def data(self, req):
         return dict(
-            super(NotAcceptable, self).data(req),
+            super().data(req),
             variants=self._variants,
         )
 
@@ -468,7 +468,7 @@ class InternalServerError(RequestError):
         finally:
             # See sys.exc_info() documentation why we are deleting it here.
             del tb
-        super(InternalServerError, self).__init__()
+        super().__init__()
 
     def traceback(self, detailed=False, format='text'):
         """Return the traceback of the exception which caused this InternalServerError.
@@ -536,7 +536,7 @@ class ServiceUnavailable(RequestError):
                   "Try repeating your request later."),)
 
     def content(self, req):
-        return (super(ServiceUnavailable, self).content(req) +
+        return (super().content(req) +
                 [lcg.p(_("Please inform the server administrator, %s if the problem "
                          "persists.", wiking.cfg.webmaster_address), formatted=True)])
 
@@ -565,7 +565,7 @@ class Abort(Exception):
         """
         assert isinstance(result, (lcg.Content, wiking.Document, wiking.Response))
         self._result = result
-        super(Abort, self).__init__()
+        super().__init__()
 
     def result(self):
         """Return the request processing result passed to the constructor."""
@@ -1415,10 +1415,10 @@ class Pbkdf2Md5PasswordStorage(Pbkdf2PasswordStorage, UnsaltedMd5PasswordStorage
     """
 
     def stored_password(self, password):
-        return super(Pbkdf2Md5PasswordStorage, self).stored_password(self._md5(password))
+        return super().stored_password(self._md5(password))
 
     def check_password(self, password, stored_password):
-        return super(Pbkdf2Md5PasswordStorage, self).check_password(self._md5(password),
+        return super().check_password(self._md5(password),
                                                                     stored_password)
 
 
@@ -1957,7 +1957,7 @@ class LanguageSelection(TopBarControl):
     def export(self, context):
         if len(context.node().variants()) <= 1:
             return ''
-        return super(LanguageSelection, self).export(context)
+        return super().export(context)
 
 
 class MaximizedModeControl(TopBarControl):
@@ -1992,7 +1992,7 @@ class LoginDialog(lcg.Content):
         self._top_content = top_content
         self._bottom_content = bottom_content
         self._login_is_email = login_is_email
-        super(LoginDialog, self).__init__()
+        super().__init__()
 
     def export(self, context):
         g = context.generator()
@@ -2068,7 +2068,7 @@ class DecryptionDialog(lcg.Content):
     def __init__(self, name):
         assert isinstance(name, str)
         self._decryption_name = name
-        super(DecryptionDialog, self).__init__()
+        super().__init__()
 
     def export(self, context):
         g = context.generator()
@@ -2140,7 +2140,7 @@ class Message(lcg.Container):
             content = FormattedString(content)
         else:
             content = lcg.coerce(content, formatted=formatted)
-        super(Message, self).__init__((icon, lcg.Container(content, name='content')),
+        super().__init__((icon, lcg.Container(content, name='content')),
                                       name=' '.join(('message', kind) + ((name,) if name else ())),
                                       **kwargs)
         self._kind = kind
@@ -2157,7 +2157,7 @@ class IFrame(lcg.Content):
         self._uri = uri
         self._width = width
         self._height = height
-        super(IFrame, self).__init__()
+        super().__init__()
 
     def export(self, context):
         return context.generator().iframe(self._uri, width=self._width, height=self._height)
@@ -2182,7 +2182,7 @@ class WikingDefaultDataClass(DBAPIData):
     """
 
     def __init__(self, *args, **kwargs):
-        super(WikingDefaultDataClass, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         # We don't want to care how `connection_data' is stored in the parent class...
         self._dbconnection = kwargs['connection_data'].select(kwargs.get('connection_name'))
 
@@ -2235,32 +2235,32 @@ class WikingDefaultDataClass(DBAPIData):
         wiking.CachedTables.reload_info_if_used()
 
     def insert(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).insert(*args, **kwargs)
+        result = super().insert(*args, **kwargs)
         self._update_cached_tables()
         return result
 
     def insert_many(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).insert_many(*args, **kwargs)
+        result = super().insert_many(*args, **kwargs)
         self._update_cached_tables()
         return result
 
     def update(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).update(*args, **kwargs)
+        result = super().update(*args, **kwargs)
         self._update_cached_tables()
         return result
 
     def update_many(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).update_many(*args, **kwargs)
+        result = super().update_many(*args, **kwargs)
         self._update_cached_tables()
         return result
 
     def delete(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).delete(*args, **kwargs)
+        result = super().delete(*args, **kwargs)
         self._update_cached_tables()
         return result
 
     def delete_many(self, *args, **kwargs):
-        result = super(WikingDefaultDataClass, self).delete_many(*args, **kwargs)
+        result = super().delete_many(*args, **kwargs)
         self._update_cached_tables()
         return result
 
@@ -2285,7 +2285,7 @@ class Specification(pp.Specification):
                     if action not in actions:
                         actions.append(action)
         self.actions = tuple(actions)
-        super(Specification, self).__init__()
+        super().__init__()
 
     @classmethod
     def _spec_name(cls):
@@ -2316,7 +2316,7 @@ class Binding(pp.Binding):
 
         """
         form = kwargs.pop('form', None)
-        super(Binding, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         if isinstance(form, tuple):
             form_cls, form_kwargs = form
             assert issubclass(form_cls, pytis.web.Form), form_cls
@@ -2354,7 +2354,7 @@ class WikingResolver(pytis.util.Resolver):
             import wiking
             return wiking.cms.Users
         else:
-            return super(WikingResolver, self)._get_object_by_name(name)
+            return super()._get_object_by_name(name)
 
     def wiking_module_cls(self, name):
         """Return the Wiking module class of given 'name'."""
@@ -2398,7 +2398,7 @@ class ModuleInstanceResolver:
 
     def __getattr__(self, name):
         if name.startswith('_'):
-            return super(ModuleInstanceResolver, self).__getattr__(name)
+            return super().__getattr__(name)
         else:
             try:
                 return wiking.cfg.resolver.wiking_module(name)
@@ -2433,13 +2433,13 @@ class DateTime(pytis.data.DateTime):
         format = '%Y-%m-%d %H:%M'
         if exact:
             format += ':%S'
-        super(DateTime, self).__init__(format=format, **kwargs)
+        super().__init__(format=format, **kwargs)
 
     def exact(self):
         return self._exact
 
     def _export(self, value, show_weekday=False, show_time=None, **kwargs):
-        result = super(DateTime, self)._export(value, **kwargs)
+        result = super()._export(value, **kwargs)
         if show_time is None:
             show_time = self._show_time
         return lcg.LocalizableDateTime(result, show_weekday=show_weekday, utc=self._utc,
@@ -2453,10 +2453,10 @@ class Date(pytis.data.Date):
 
     def __init__(self, leading_zeros=True, **kwargs):
         self._leading_zeros = leading_zeros
-        super(Date, self).__init__(format='%Y-%m-%d', **kwargs)
+        super().__init__(format='%Y-%m-%d', **kwargs)
 
     def _export(self, value, show_weekday=False, **kwargs):
-        result = super(Date, self)._export(value, **kwargs)
+        result = super()._export(value, **kwargs)
         return lcg.LocalizableDateTime(result, show_weekday=show_weekday,
                                        leading_zeros=self._leading_zeros)
 
@@ -2469,13 +2469,13 @@ class Time(pytis.data.Time):
         format = '%H:%M'
         if exact:
             format += ':%S'
-        super(Time, self).__init__(format=format, **kwargs)
+        super().__init__(format=format, **kwargs)
 
     def exact(self):
         return self._exact
 
     def _export(self, value, **kwargs):
-        return lcg.LocalizableTime(super(Time, self)._export(value, **kwargs))
+        return lcg.LocalizableTime(super()._export(value, **kwargs))
 
 
 class TZInfo(datetime.tzinfo):

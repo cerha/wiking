@@ -76,7 +76,7 @@ class WsgiRequest(wiking.Request):
         self._unset_params = []
         self._response_headers_storage = []
         self._response_headers = wsgiref.headers.Headers(self._response_headers_storage)
-        super(WsgiRequest, self).__init__(encoding=encoding)
+        super().__init__(encoding=encoding)
 
     def _wsgi_str(self, value):
         # PEP 3333 passes the URI path components as bytes decoded as latin-1.

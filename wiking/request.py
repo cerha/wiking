@@ -331,7 +331,7 @@ class Request(ServerInterface):
         # configuration values as the first Request instance is created before
         # the wiking.Handler instance and the configuration is initialized in
         # wiking.Handler constructor.
-        super(Request, self).__init__()
+        super().__init__()
         self._encoding = encoding
         self._forwards = []
         self._module_uri = {}

@@ -63,7 +63,7 @@ class Application(wiking.Module):
     _PREFERRED_LANGUAGE_COOKIE = 'wiking_preferred_language'
 
     def __init__(self, *args, **kwargs):
-        super(Application, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._mapping = dict(self._MAPPING)
         self._reverse_mapping = dict([(v, k) for k, v in self._MAPPING.items()])
         uri = self._reverse_mapping.get('Resources')

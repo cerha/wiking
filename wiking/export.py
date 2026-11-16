@@ -38,7 +38,7 @@ class MinimalExporter(lcg.HtmlExporter):
             uri = context.req().module_uri('Resources')
         except Exception:
             uri = '_resources'
-        return super(MinimalExporter, self)._head(context) + \
+        return super()._head(context) + \
             [g.link(rel='stylesheet', href='/%s/default.css' % uri)]
 
     def _meta(self, context):
@@ -49,7 +49,7 @@ class MinimalExporter(lcg.HtmlExporter):
     def _main(self, context):
         g = context.generator()
         return (g.h1(context.node().title()),
-                super(MinimalExporter, self)._content(context))
+                super()._content(context))
 
     def _bottom_bar(self, context):
         g = context.generator()
@@ -64,7 +64,7 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
     class Context(lcg.HtmlExporter.Context):
 
         def _init_kwargs(self, req=None, layout='default', **kwargs):
-            super(Exporter.Context, self)._init_kwargs(
+            super()._init_kwargs(
                 timezone=req.timezone(), default_timezone=wiking.cfg.default_timezone, **kwargs
             )
             assert layout in pytis.util.public_attr_values(self._exporter.Layout), layout
@@ -193,7 +193,7 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
         return context.req().module_uri('Resources')
 
     def _uri_resource(self, context, resource):
-        uri = super(Exporter, self)._uri_resource(context, resource)
+        uri = super()._uri_resource(context, resource)
         # Minor hack to make CMS theme preview work (pass theme_id to styles heets).
         theme_id = context.req().param('preview_theme')
         if theme_id and isinstance(resource, lcg.Stylesheet):
@@ -210,7 +210,7 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
 
     def _head(self, context):
         g = self._generator
-        tags = super(Exporter, self)._head(context) + \
+        tags = super()._head(context) + \
             [g.link(rel='alternate', type='application/rss+xml', title=p.title(), href=p.channel())
              for p in context.panels() if p.channel() is not None]
         if wiking.cfg.site_icon:
@@ -232,10 +232,10 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
             return (messages and self._generator.div(messages, id='messages') or '',
                     self._content(context))
         else:
-            return super(Exporter, self)._body_content(context)
+            return super()._body_content(context)
 
     def _body_attr(self, context):
-        attr = super(Exporter, self)._body_attr(context)
+        attr = super()._body_attr(context)
         cls = ['page-id-' + self._safe_css_id(context.node().id().strip('/'))]
         cls.extend(['parent-page-id-' + self._safe_css_id(node.id().strip('/'))
                     for node in context.node().path()[1:-1]])

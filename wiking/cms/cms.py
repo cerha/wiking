@@ -286,7 +286,7 @@ class Roles(wiking.Roles):
 
     def __getitem__(self, role_id):
         try:
-            return super(Roles, self).__getitem__(role_id)
+            return super().__getitem__(role_id)
         except KeyError:
             role = wiking.module.ApplicationRoles.get_role(role_id)
             if role is None:
@@ -294,7 +294,7 @@ class Roles(wiking.Roles):
             return role
 
     def all_roles(self):
-        standard_roles = super(Roles, self).all_roles()
+        standard_roles = super().all_roles()
         user_defined_roles = wiking.module.ApplicationRoles.user_defined_roles()
         return standard_roles + user_defined_roles
 
@@ -318,7 +318,7 @@ class CMSModule(wiking.PytisModule, wiking.RssModule):
             return req.check_roles(Roles.ADMIN)
         else:
             # Actions 'export' and 'copy' denied by default.  Enable explicitly when needed.
-            return super(CMSModule, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _embed_binding(self, modname):
         """Helper method to get a binding instance if given module is EmbeddableCMSModule."""
@@ -375,7 +375,7 @@ class CMSModule(wiking.PytisModule, wiking.RssModule):
 
     def handle(self, req):
         self._check_crypto_passwords(req)
-        return super(CMSModule, self).handle(req)
+        return super().handle(req)
 
     def submenu(self, req):
         return []
@@ -420,7 +420,7 @@ class _ManagementModule(CMSModule):
         if action in ('insert', 'update', 'delete'):
             return req.check_roles(*self._ADMIN_ROLES)
         else:
-            return super(_ManagementModule, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _list_form_content(self, req, form, uri=None):
         # Add short module help text above the list form.
@@ -428,7 +428,7 @@ class _ManagementModule(CMSModule):
         description = self._view.help()
         if description:
             content = [lcg.p(description)]
-        return content + super(CMSModule, self)._list_form_content(req, form, uri=uri)
+        return content + super()._list_form_content(req, form, uri=uri)
 
 
 class ContentManagementModule(_ManagementModule):
@@ -572,7 +572,7 @@ class CMSExtension(wiking.Module, Embeddable, wiking.RequestHandler):
     """Define the menu as a sequence of 'CMSExtension.MenuItem' instances."""
 
     def __init__(self, *args, **kwargs):
-        super(CMSExtension, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._mapping = {}
         self._rmapping = {}
 
@@ -619,7 +619,7 @@ class CMSExtensionMenuModule:
 
     def __init__(self, *args, **kwargs):
         self._parent = None
-        super(CMSExtensionMenuModule, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def set_parent(self, parent):
         assert isinstance(parent, CMSExtension)
@@ -725,7 +725,7 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid is None and not kwargs:
             return self._base_uri(req)
-        return super(Config, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _redirect_after_update(self, req, record):
         req.message(self._update_msg(req, record), req.SUCCESS)
@@ -804,15 +804,15 @@ class Config(SettingsManagementModule, wiking.CachingPytisModule):
 class SiteSpecificContentModule(ContentManagementModule):
 
     def _refered_row_values(self, req, value):
-        return dict(super(SiteSpecificContentModule, self)._refered_row_values(req, value),
+        return dict(super()._refered_row_values(req, value),
                     site=wiking.cfg.server_hostname)
 
     def _condition(self, req):
-        return pd.AND(super(SiteSpecificContentModule, self)._condition(req),
+        return pd.AND(super()._condition(req),
                       pd.EQ('site', pd.sval(wiking.cfg.server_hostname)))
 
     def _prefill(self, req):
-        return dict(super(SiteSpecificContentModule, self)._prefill(req),
+        return dict(super()._prefill(req),
                     site=wiking.cfg.server_hostname)
 
 
@@ -994,7 +994,7 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
         elif action in ('publish', 'unpublish'):
             return req.check_roles(*self._ADMIN_ROLES)
         else:
-            return super(Panels, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _resolve(self, req):
         # Don't allow resolution by uri, panels have no URI so the
@@ -1008,7 +1008,7 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
         return req.uri()
 
     def _hidden_fields(self, req, action, record=None):
-        hidden_fields = super(Panels, self)._hidden_fields(req, action, record=record)
+        hidden_fields = super()._hidden_fields(req, action, record=record)
         hidden_fields.extend((('_manage_cms_panels', '1'),
                               ('panel_id', record['panel_id'].export())))
         return hidden_fields
@@ -1025,7 +1025,7 @@ class Panels(SiteSpecificContentModule, wiking.CachingPytisModule):
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid is None and not kwargs:
             return '/'
-        return super(Panels, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def panels(self, req, lang):
         panels = []
@@ -1302,7 +1302,7 @@ class Themes(StyleManagementModule, wiking.CachingPytisModule):
         if action in ('copy', 'activate'):
             return req.check_roles(*self._ADMIN_ROLES)
         else:
-            return super(Themes, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def theme(self, theme_id):
         return self._get_value(theme_id)
@@ -1646,7 +1646,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
             req.vars.page_record = record
             req.vars.page_read_access = self._check_page_access(req, record, readonly=True)
             req.vars.page_write_access = self._check_page_access(req, record)
-        return super(Pages, self)._handle(req, action, **kwargs)
+        return super()._handle(req, action, **kwargs)
 
     def _authorization_error(self, req, record=None, **kwargs):
         if ((record
@@ -1656,7 +1656,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
             raise wiking.AuthorizationError(_("The page is not visible in production mode. "
                                               "You need to switch to the preview mode "
                                               "to be able to access it."))
-        return super(Pages, self)._authorization_error(req, record=record, **kwargs)
+        return super()._authorization_error(req, record=record, **kwargs)
 
     def _authorized(self, req, action, record=None, **kwargs):
         if action in ('new_page', 'insert', 'list', 'options', 'commit', 'revert', 'delete'):
@@ -1706,7 +1706,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
                         # Don't allow further processing if unresolved_path was already consumed.
                         if not req.unresolved_path:
                             raise
-        return super(Pages, self)._handle_subpath(req, record)
+        return super()._handle_subpath(req, record)
 
     def _binding_visible(self, req, record, binding):
         if binding.id() == 'attachments':
@@ -1764,15 +1764,15 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
     def _action(self, req, **kwargs):
         if hasattr(req.vars, 'pages_rss'):
             return 'rss'
-        return super(Pages, self)._action(req, **kwargs)
+        return super()._action(req, **kwargs)
 
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid == 'parent':
             return None
-        return super(Pages, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _prefill(self, req):
-        return dict(super(Pages, self)._prefill(req),
+        return dict(super()._prefill(req),
                     lang=req.preferred_language(raise_error=False),
                     creator=req.user().uid())
 
@@ -1786,7 +1786,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
                 return ((None, _("Save as Concept")),
                         ('commit', _("Save as Production Version"), 'publish-icon'))
         else:
-            return super(Pages, self)._submit_buttons(req, action, record=record)
+            return super()._submit_buttons(req, action, record=record)
 
     def _before_page_change(self, req, record):
         if req.has_param('commit') or record.new() or not (record['published'].value() and
@@ -1826,13 +1826,13 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
 
     def _insert(self, req, record, transaction):
         self._before_page_change(req, record)
-        result = super(Pages, self)._insert(req, record, transaction)
+        result = super()._insert(req, record, transaction)
         wiking.module.PageHistory.on_page_change(req, record, transaction=transaction)
         return result
 
     def _update(self, req, record, transaction):
         self._before_page_change(req, record)
-        super(Pages, self)._update(req, record, transaction)
+        super()._update(req, record, transaction)
         wiking.module.PageHistory.on_page_change(req, record, transaction=transaction)
 
     def _insert_msg(self, req, record):
@@ -2091,7 +2091,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
             req.message(_("There are unpublished changes which are not visible "
                           "in production mode."), req.WARNING)
             application.set_preview_mode(req, True)
-        return super(Pages, self).action_update(req, record, action=action, **kwargs)
+        return super().action_update(req, record, action=action, **kwargs)
 
     def action_rss(self, req, record):
         modname = record['modname'].value()
@@ -2163,7 +2163,7 @@ class NavigablePages(Pages):
 
         def __init__(self, position):
             self._position = position
-            super(NavigablePages.Navigation, self).__init__()
+            super().__init__()
 
         def _navigation_links(self, req, node):
             publication_id = '/%s/data/%s' % (req.vars.page_record['identifier'].value(),
@@ -2212,7 +2212,7 @@ class NavigablePages(Pages):
                          cls='page-navigation ' + self._position)
 
     def _inner_page_content(self, req, record, preview=False):
-        return super(NavigablePages, self)._page_content(req, record, preview=preview)
+        return super()._page_content(req, record, preview=preview)
 
     def _page_content(self, req, record, preview=False):
         return ([self.Navigation('top')] +
@@ -2592,7 +2592,7 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
                 # where the publication belongs.
                 req.vars.page_read_access = self._check_page_access(req, record, readonly=True)
                 req.vars.page_write_access = self._check_page_access(req, record)
-        return super(Publications, self)._handle(req, action, **kwargs)
+        return super()._handle(req, action, **kwargs)
 
     def _layout(self, req, action, record=None):
         if action in ('insert', 'options'):
@@ -2630,7 +2630,7 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
     def _condition(self, req):
         uid = req.user() and req.user().uid()
         conditions = [
-            super(Publications, self)._condition(req),
+            super()._condition(req),
             # Beware, this condition actually duplicates the logic in _check_page_access().
             pd.OR(pd.EQ('owner', pd.ival(uid)),
                   *[pd.FunctionCondition('cms_f_role_member', pd.ival(uid), role) for role in
@@ -2641,7 +2641,7 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
         return pd.AND(*conditions)
 
     def _columns(self, req):
-        columns = super(Publications, self)._columns(req)
+        columns = super()._columns(req)
         if not wiking.module.Application.preview_mode(req):
             columns = [c for c in columns if c != 'published']
         return columns
@@ -2656,11 +2656,11 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid == 'lang':
             return None
-        return super(Publications, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _binding_visible(self, req, record, binding):
         return (binding.id() != 'chapters' and
-                super(Publications, self)._binding_visible(req, record, binding))
+                super()._binding_visible(req, record, binding))
 
     def _publication_export_form(self, req, record):
         if not self._check_page_access(req, record):
@@ -2735,7 +2735,7 @@ class Publications(NavigablePages, EmbeddableCMSModule, BrailleExporter, PDFExpo
 
     def _page_actions_content(self, req, record):
         return ([self._publication_export_form(req, record)] +
-                super(Publications, self)._page_actions_content(req, record))
+                super()._page_actions_content(req, record))
 
     def _publication_info(self, req, record, online=True):
         def format(fid):
@@ -2957,7 +2957,7 @@ class PublicationChapters(NavigablePages):
             ))
 
         def _default_identifier(self, record, title):
-            identifier = super(PublicationChapters.Spec, self)._default_identifier(record, title)
+            identifier = super()._default_identifier(record, title)
             if title and record['identifier'].value() is None:
                 identifier = '%s-%s' % (record['parent'].export(), identifier)
             return identifier
@@ -3016,13 +3016,13 @@ class PublicationChapters(NavigablePages):
         elif action == 'excerpt':
             return ('excerpt_title', '_content', 'excerpt_content',)
         else:
-            return super(PublicationChapters, self)._layout(req, action, record=record)
+            return super()._layout(req, action, record=record)
 
     def _submit_buttons(self, req, action, record=None):
         if action == 'excerpt':
             return ((None, _("Store")),)
         else:
-            return super(PublicationChapters, self)._submit_buttons(req, action, record=record)
+            return super()._submit_buttons(req, action, record=record)
 
     def _update(self, req, record, transaction):
         if req.param('action') == 'excerpt':
@@ -3033,7 +3033,7 @@ class PublicationChapters(NavigablePages):
                                                         record['excerpt_title'],
                                                         record['excerpt_content'])
         else:
-            super(PublicationChapters, self)._update(req, record, transaction)
+            super()._update(req, record, transaction)
 
     def _current_base_uri(self, req, record=None):
         # Use PytisModule._current_base_uri (skip Pages._current_base_uri).
@@ -3151,7 +3151,7 @@ class PublicationExports(ContentManagementModule):
                     FieldSet(_("Export Progress Log"),
                              (lambda r: lcg.HtmlContent(self._render_export_messages, r),)))
         else:
-            return super(PublicationExports, self)._layout(req, action, record=record)
+            return super()._layout(req, action, record=record)
 
     def _render_export_messages(self, context, element, record):
         # Note: This code partially duplicates the Javascript code in
@@ -3206,7 +3206,7 @@ class PublicationExports(ContentManagementModule):
                            ('bytesize', bytesize),
                            ('log', json.dumps([(x, req.localize(msg)) for x, msg in messages]))):
             record[key] = pd.Value(record.type(key), value)
-        super(PublicationExports, self)._insert(req, record, transaction)
+        super()._insert(req, record, transaction)
         path = self._file_path(req, record)
         directory = os.path.split(path)[0]
         if not os.path.exists(directory):
@@ -3346,7 +3346,7 @@ class PageHistory(ContentManagementModule):
             dt = record['timestamp'].value().strftime('%Y-%m-%d %H:%M:%S')
             return page_title + ' :: ' + _("Changed on %s", lcg.LocalizableDateTime(dt, utc=True))
         else:
-            return super(PageHistory, self)._document_title(req, record)
+            return super()._document_title(req, record)
 
     def _layout(self, req, action, record=None):
         if action == 'view':
@@ -3360,7 +3360,7 @@ class PageHistory(ContentManagementModule):
                 self._diff,
             )
         else:
-            return super(PageHistory, self)._layout(req, action, record=record)
+            return super()._layout(req, action, record=record)
 
     def _diff(self, record):
         req = record.req()
@@ -3749,7 +3749,7 @@ class Attachments(ContentManagementModule):
     _ASYNC_LOAD = True
 
     def _delayed_init(self):
-        super(Attachments, self)._delayed_init()
+        super()._delayed_init()
         self._non_binary_columns = [c.id() for c in self._data.columns()
                                     if not isinstance(c.type(), pd.Binary)]
 
@@ -3791,12 +3791,12 @@ class Attachments(ContentManagementModule):
                 layout.remove('thumbnail_size')
                 layout.remove('in_gallery')
             return layout
-        return super(Attachments, self)._layout(req, action, record=record)
+        return super()._layout(req, action, record=record)
 
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid == 'fake_file':
             return self._link_provider(req, uri, record, None, action='download')
-        return super(Attachments, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _image_provider(self, req, uri, record, cid):
         if cid == 'fake_file':
@@ -3804,7 +3804,7 @@ class Attachments(ContentManagementModule):
                 return self._link_provider(req, uri, record, None, action='thumbnail')
             else:
                 return None
-        return super(Attachments, self)._image_provider(req, uri, record, cid)
+        return super()._image_provider(req, uri, record, cid)
 
     def _tooltip_provider(self, req, uri, record, cid):
         if cid == 'filename':
@@ -3812,10 +3812,10 @@ class Attachments(ContentManagementModule):
                 return self._link_provider(req, uri, record, None, action='thumbnail')
             else:
                 return None
-        return super(Attachments, self)._tooltip_provider(req, uri, record, cid)
+        return super()._tooltip_provider(req, uri, record, cid)
 
     def _binding_column(self, req):
-        column, value = super(Attachments, self)._binding_column(req)
+        column, value = super()._binding_column(req)
         if not column:
             # If the parent page is not the in binding column, it is in the
             # binding prefill, see PublicationChapters.Spec.bindings...
@@ -3845,21 +3845,21 @@ class Attachments(ContentManagementModule):
         return self._transaction()
 
     def _insert(self, req, record, transaction):
-        super(Attachments, self)._insert(req, record, transaction)
+        super()._insert(req, record, transaction)
         self._save_attachment_file(record)
 
     def _update_transaction(self, req, record):
         return self._transaction()
 
     def _update(self, req, record, transaction):
-        super(Attachments, self)._update(req, record, transaction)
+        super()._update(req, record, transaction)
         self._save_attachment_file(record)
 
     def _delete_transaction(self, req, record):
         return self._transaction()
 
     def _delete(self, req, record, transaction):
-        super(Attachments, self)._delete(req, record, transaction)
+        super()._delete(req, record, transaction)
         path = record['file_path'].value()
         if os.path.exists(path):
             os.unlink(path)
@@ -3869,7 +3869,7 @@ class Attachments(ContentManagementModule):
             # The URI /page/attachments/x.jpg displays the image itself so we
             # need to add the explicit action, but not when invoked from list.
             kwargs['action'] = 'view'
-        return super(Attachments, self)._redirect_after_update_uri(req, record, **kwargs)
+        return super()._redirect_after_update_uri(req, record, **kwargs)
 
     def storage_api_row(self, req, page_id, lang, filename):
         return self._data.get_row(columns=self._non_binary_columns,
@@ -4175,7 +4175,7 @@ class _News(ContentManagementModule, EmbeddableCMSModule, wiking.CachingPytisMod
             return False
 
     def _prefill(self, req):
-        return dict(super(_News, self)._prefill(req),
+        return dict(super()._prefill(req),
                     author=req.user().uid())
 
     def _record_uri(self, req, record, *args, **kwargs):
@@ -4253,7 +4253,7 @@ class News(_News):
     _RSS_DATE_COLUMN = 'timestamp'
 
     def _panel_condition(self, req, relation):
-        return pd.AND(super(News, self)._panel_condition(req, relation),
+        return pd.AND(super()._panel_condition(req, relation),
                       pd.FunctionCondition('cms_recent_timestamp', 'timestamp', 'days_displayed'))
 
 
@@ -4302,7 +4302,7 @@ class Planner(_News):
     _RSS_DATE_COLUMN = None
 
     def _condition(self, req):
-        scondition = super(Planner, self)._condition(req)
+        scondition = super()._condition(req)
         today = pd.Date.datetime()
         condition = pd.OR(pd.GE('start_date', pd.dval(today)), pd.GE('end_date', pd.dval(today)))
         if scondition:
@@ -4311,7 +4311,7 @@ class Planner(_News):
             return condition
 
     def _panel_condition(self, req, relation):
-        return pd.AND(super(Planner, self)._panel_condition(req, relation),
+        return pd.AND(super()._panel_condition(req, relation),
                       self._condition(req))
 
 
@@ -4419,13 +4419,13 @@ class Newsletters(EmbeddableCMSModule):
         return layout
 
     def _prefill(self, req):
-        return dict(super(Newsletters, self)._prefill(req),
+        return dict(super()._prefill(req),
                     lang=req.preferred_language())
 
     def _image_provider(self, req, uri, record, cid):
         if cid == 'image':
             return self._link_provider(req, uri, record, None, action='image')
-        return super(Newsletters, self)._image_provider(req, uri, record, cid)
+        return super()._image_provider(req, uri, record, cid)
 
     def action_colors(self, req, record):
         return self.action_update(req, record, action='colors')
@@ -4623,13 +4623,13 @@ class NewsletterEditions(CMSModule):
             return False
 
     def _condition(self, req):
-        condition = super(NewsletterEditions, self)._condition(req)
+        condition = super()._condition(req)
         if not req.vars.newsletter_write_access:
             condition = pd.AND(condition, pd.NE('sent', pd.dtval(None)))
         return condition
 
     def _prefill(self, req):
-        return dict(super(NewsletterEditions, self)._prefill(req),
+        return dict(super()._prefill(req),
                     creator=req.user().uid())
 
     def _newsletter_html(self, req, record):
@@ -4888,7 +4888,7 @@ class NewsletterPosts(CMSModule):
     def _image_provider(self, req, uri, record, cid):
         if cid == 'image':
             return self._link_provider(req, uri, record, None, action='image')
-        return super(NewsletterPosts, self)._image_provider(req, uri, record, cid)
+        return super()._image_provider(req, uri, record, cid)
 
     def last(self, edition_id):
         ords = [r['ord'].value() for r in self._data.get_rows(edition_id=edition_id)]
@@ -4958,12 +4958,12 @@ class Discussions(ContentManagementModule, EmbeddableCMSModule):
     def _link_provider(self, req, uri, record, cid, **kwargs):
         if cid is None:
             return None
-        return super(Discussions, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _actions(self, req, record):
         # Disable the New Record button under the list as we have the insertion
         # form just below.
-        return [a for a in super(Discussions, self)._actions(req, record) if a.id() != 'insert']
+        return [a for a in super()._actions(req, record) if a.id() != 'insert']
 
     def _authorized(self, req, action, record=None):
         if action in ('list', 'insert', 'reply'):
@@ -4976,7 +4976,7 @@ class Discussions(ContentManagementModule, EmbeddableCMSModule):
         raise Redirect(self._binding_parent_uri(req))
 
     def _prefill(self, req):
-        return dict(super(Discussions, self)._prefill(req),
+        return dict(super()._prefill(req),
                     timestamp=now(),
                     author=req.user().uid(),
                     page_id=req.vars.page_record['page_id'].value(),
@@ -4997,7 +4997,7 @@ class Discussions(ContentManagementModule, EmbeddableCMSModule):
             return self._redirect_after_insert(req, record)
 
     def _list_form_content(self, req, form, uri=None):
-        content = super(Discussions, self)._list_form_content(req, form, uri=uri)
+        content = super()._list_form_content(req, form, uri=uri)
         if uri is not None:
             def render(context, element):
                 # Add JavaScript initialization below the list.
@@ -5128,7 +5128,7 @@ class Resources(wiking.Resources):
             mtime = wiking.module.StyleSheets.cached_table_timestamp(utc=True)
             return wiking.Response(content, content_type='text/css', last_modified=mtime)
         else:
-            return super(Resources, self)._handle_resource(req, filename)
+            return super()._handle_resource(req, filename)
 
 
 class StyleSheets(SiteSpecificContentModule, StyleManagementModule,
@@ -5336,10 +5336,10 @@ class CommonTexts(SettingsManagementModule):
             # Allow deletion of texts which don't exist in the application anymore.
             return record['label'].value() not in self.Spec._texts
         else:
-            return super(CommonTexts, self)._authorized(req, action, record=record, **kwargs)
+            return super()._authorized(req, action, record=record, **kwargs)
 
     def _delayed_init(self):
-        super(CommonTexts, self)._delayed_init()
+        super()._delayed_init()
         self._register_texts()
 
     def _register_texts(self):
@@ -5394,7 +5394,7 @@ class CommonTexts(SettingsManagementModule):
         return ()
 
     def _record(self, req, row, new=False, prefill=None):
-        record = super(CommonTexts, self)._record(req, row, new=new, prefill=prefill)
+        record = super()._record(req, row, new=new, prefill=prefill)
         values_to_update = {}
         for field_id, function in self._auto_filled_fields(req):
             if not record[field_id].value():
@@ -5456,15 +5456,15 @@ class Texts(CommonTexts, wiking.CachingPytisModule):
     _ASYNC_ROW_EXPANSION = True
 
     def _refered_row_values(self, req, value):
-        return dict(super(Texts, self)._refered_row_values(req, value),
+        return dict(super()._refered_row_values(req, value),
                     site=wiking.cfg.server_hostname)
 
     def _condition(self, req):
-        return pd.AND(super(Texts, self)._condition(req),
+        return pd.AND(super()._condition(req),
                       pd.EQ('site', pd.sval(wiking.cfg.server_hostname)))
 
     def _prefill(self, req):
-        return dict(super(Texts, self)._prefill(req), site=wiking.cfg.server_hostname)
+        return dict(super()._prefill(req), site=wiking.cfg.server_hostname)
 
     def _auto_filled_fields(self, req):
         def content(req, record, field_id):
@@ -5496,7 +5496,7 @@ class Texts(CommonTexts, wiking.CachingPytisModule):
         if cid is None and not kwargs:
             return self._link_provider(req, uri, record, None, action='update',
                                        __invoked_from='ListView')
-        return super(Texts, self)._link_provider(req, uri, record, cid, **kwargs)
+        return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _expand_row(self, req, record, form):
         try:
@@ -5651,7 +5651,7 @@ class Emails(CommonTexts):
                 self._dbfunction(wiking.dbdefs.cms_add_email_label, text.label())
 
     def _actions(self, req, record):
-        actions = super(Emails, self)._actions(req, record)
+        actions = super()._actions(req, record)
         if record is not None and not record['label'].value().startswith('_'):
             actions = [a for a in actions if a.id() != 'delete']
         return actions
@@ -5854,10 +5854,10 @@ class EmailSpool(MailManagementModule):
         if action == 'copy':
             return req.check_roles(*self._ADMIN_ROLES)
         else:
-            return super(EmailSpool, self)._authorized(req, action, **kwargs)
+            return super()._authorized(req, action, **kwargs)
 
     def _layout(self, req, action, **kwargs):
         if 'action' == 'insert':
             return ('role_id', 'sender_address', 'subject', 'content',)
         else:
-            return super(EmailSpool, self)._layout(req, action, **kwargs)
+            return super()._layout(req, action, **kwargs)

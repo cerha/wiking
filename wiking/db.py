@@ -63,7 +63,7 @@ class DBException(pd.DBException):
     def __init__(self, message, column=None):
         self._message = message
         self._column = column
-        super(DBException, self).__init__(message, None)
+        super().__init__(message, None)
 
     def column(self):
         return self._column
@@ -290,7 +290,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         def __init__(self, req, module, *args, **kwargs):
             self._req = req
             self._module = module
-            super(PytisModule.Record, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
 
         def req(self):
             return self._req
@@ -329,7 +329,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
             return pd.Row(rdata)
 
         def display(self, key, **kwargs):
-            return super(PytisModule.Record, self).display(key, **kwargs)
+            return super().display(key, **kwargs)
 
         def module(self):
             return self._module
@@ -345,7 +345,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
     # Instance methods
 
     def __init__(self, name):
-        super(PytisModule, self).__init__(name)
+        super().__init__(name)
         self._dbconnection = pytis.config.dbconnection.select(self.Spec.connection)
         resolver = wiking.cfg.resolver
         self._data_spec = resolver.get(name, 'data_spec')
@@ -358,7 +358,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
     def __getattr__(self, name):
         if name not in ('_data', '_key', '_table', '_sorting', '_referer', '_links', '_type'):
             try:
-                return super(PytisModule, self).__getattr__(name)
+                return super().__getattr__(name)
             except AttributeError:  # can be thrown in absence of __getattr__ itself!
                 raise AttributeError(name)
         self._delayed_init()
@@ -1366,7 +1366,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
         if unresolved_subpath:
             self._authorize(req, action='view', record=record)
             return self._handle_subpath(req, record)
-        return super(PytisModule, self)._handle(req, action, **kwargs)
+        return super()._handle(req, action, **kwargs)
 
     def _bindings(self, req, record):
         return self._view.bindings()
@@ -2517,7 +2517,7 @@ class APIProvider:
     """
 
     def __init__(self, *args, **kwargs):
-        super(APIProvider, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def _api_serializer(self, column_id):
         ctype = self._type[column_id]
@@ -2611,7 +2611,7 @@ class APIProvider:
         if record is None and req.is_api_request():
             return self._api_list(req)
         else:
-            return super(APIProvider, self).action_list(req, record=record)
+            return super().action_list(req, record=record)
 
     def _api_view(self, req, record):
         serializers = self._api_serializers(self._api_columns(req))
@@ -2622,7 +2622,7 @@ class APIProvider:
         if req.is_api_request():
             return self._api_view(req, record)
         else:
-            return super(APIProvider, self).action_view(req, record=record)
+            return super().action_view(req, record=record)
 
 
 class RssModule:
@@ -2792,13 +2792,13 @@ class PytisRssModule(PytisModule):
             # ending with '.rss'.  The developer must only care not to define a
             # channel with a possibly conflicting URI.  This is actually quite
             # a theoretical problem, since referer columns are often numeric.
-        return super(PytisRssModule, self)._action_args(req)
+        return super()._action_args(req)
 
     def _default_action(self, req, channel=None, lang=None, **kwargs):
         if channel is not None:
             return 'rss'
         else:
-            return super(PytisRssModule, self)._default_action(req, **kwargs)
+            return super()._default_action(req, **kwargs)
 
     def _rss_channel_uri(self, req, channel, uri):
         if uri is None:
@@ -2806,7 +2806,7 @@ class PytisRssModule(PytisModule):
         return uri + '/' + channel.id() + '.rss'
 
     def _list_form_content(self, req, form, uri=None):
-        content = super(PytisRssModule, self)._list_form_content(req, form, uri=uri)
+        content = super()._list_form_content(req, form, uri=uri)
         channel_links = [lcg.link(self._rss_channel_uri(req, ch, uri), ch.title(),
                                   descr=_('RSS channel "%s"', ch.title()),
                                   type='application/rss+xml')
@@ -2894,7 +2894,7 @@ class CachedTables(PytisModule):
     _instance = None
 
     def __init__(self, *args, **kwargs):
-        super(CachedTables, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         class Key:
             pass
@@ -3053,7 +3053,7 @@ class CachingPytisModule(PytisModule):
     _cache_dependencies = ()
 
     def __init__(self, *args, **kwargs):
-        super(CachingPytisModule, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self._init_cache()
 
     def _init_cache(self):
@@ -3189,10 +3189,10 @@ class CbCachingPytisModule(CachingPytisModule):
                 cache_key = self.key() + (key, self[key].value(),)
                 return module._get_value(cache_key, cache_id='fields',
                                          loader=self._load_value, transaction=self._transaction)
-            return super(CbCachingPytisModule.Record, self).display(key, **kwargs)
+            return super().display(key, **kwargs)
 
     def __init__(self, *args, **kwargs):
-        super(CbCachingPytisModule, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         for f in self._view.fields():
             if f.id() in self._cached_field_ids:
                 codebook = f.codebook()

@@ -132,7 +132,7 @@ class CryptoKeys(CMSExtensionModule):
             return False
 
     def _prefill(self, req):
-        return dict(super(CryptoKeys, self)._prefill(req),
+        return dict(super()._prefill(req),
                     uid=req.user().uid())
 
     def _layout(self, req, action, record=None):
@@ -147,7 +147,7 @@ class CryptoKeys(CMSExtensionModule):
         return layout
 
     def _columns(self, req):
-        columns = super(CryptoKeys, self)._columns(req)
+        columns = super()._columns(req)
         if not hasattr(req.vars, 'crypto_name'):
             columns = [c for c in columns if c != 'delete']
         return columns
@@ -156,10 +156,10 @@ class CryptoKeys(CMSExtensionModule):
         if cid == 'delete':
             return req.make_uri(uri, key_id=record['key_id'].value(), action='delete')
         else:
-            return super(CryptoKeys, self)._link_provider(req, uri, record, cid, **kwargs)
+            return super()._link_provider(req, uri, record, cid, **kwargs)
 
     def _list_form_kwargs(self, req, form_cls):
-        kwargs = super(CryptoKeys, self)._list_form_kwargs(req, form_cls)
+        kwargs = super()._list_form_kwargs(req, form_cls)
         if issubclass(form_cls, pw.ItemizedView) and req.check_roles(Roles.USER_ADMIN):
             kwargs['template'] = lcg.TranslatableText("%%(%s)s [%%(delete)s]" % self._TITLE_COLUMN)
         return kwargs
@@ -167,10 +167,10 @@ class CryptoKeys(CMSExtensionModule):
     def related(self, req, binding, record, uri):
         if 'name' in record:
             req.vars.crypto_name = record['name']
-        return super(CryptoKeys, self).related(req, binding, record, uri)
+        return super().related(req, binding, record, uri)
 
     def _actions(self, req, record):
-        actions = super(CryptoKeys, self)._actions(req, record)
+        actions = super()._actions(req, record)
         if record is None and hasattr(req.vars, 'crypto_name'):
             condition = pd.EQ('name', req.vars.crypto_name)
             try:
@@ -225,7 +225,7 @@ class CryptoKeys(CMSExtensionModule):
                                    "Maybe he is the last key holder?"))
 
     def action_adduser(self, req, record, action='adduser'):
-        return super(CryptoKeys, self).action_update(req, record, action=action)
+        return super().action_update(req, record, action=action)
 
     def action_password(self, req, record=None):
         return self.action_update(req, record=record, action='password')

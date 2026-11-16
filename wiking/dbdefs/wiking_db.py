@@ -74,5 +74,5 @@ class Base_CachingTable(sql.SQLTable):
     """
     @property
     def triggers(self):
-        return (super(Base_CachingTable, self).triggers +
+        return (super().triggers +
                 ((cached_tables_update_trigger, self.schema, self.pytis_name(), True,),))

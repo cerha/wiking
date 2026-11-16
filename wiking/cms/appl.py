@@ -183,7 +183,7 @@ class Application(wiking.Application):
             return req.forward(wiking.module(modname))
         else:
             try:
-                return super(Application, self).handle(req)
+                return super().handle(req)
             except wiking.Forbidden:
                 # The parent method raises Forbidden when there are no menu items to redirect to.
                 if req.check_roles(Roles.CONTENT_ADMIN):
@@ -267,7 +267,7 @@ class Application(wiking.Application):
 
         """
         # Try the static mapping first.
-        uri = super(Application, self).module_uri(req, modname)
+        uri = super().module_uri(req, modname)
         if uri is None:
             # Try if the module is directly embedded in a page.
             uri = wiking.module.Pages.module_uri(req, modname)
@@ -362,7 +362,7 @@ class Application(wiking.Application):
         req.message(message, req.WARNING, formatted=True)
 
     def logout_hook(self, req, user):
-        super(Application, self).logout_hook(req, user)
+        super().logout_hook(req, user)
         if user is not None:
             wiking.module.CryptoKeys.clear_crypto_passwords(req, user)
 
@@ -407,7 +407,7 @@ class Application(wiking.Application):
         return wiking.module.Texts.localized_text(req, text, lang=lang)
 
     def top_content(self, req):
-        content = super(Application, self).top_content(req)
+        content = super().top_content(req)
         top_text = self._text_content(req, wiking.cms.texts.top)
         if top_text:
             content.append(lcg.Container(text2content(req, top_text), name='top-text'))
