@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 # Copyright (C) 2013 OUI Technology Ltd.
-# Copyright (C) 2019 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -24,7 +24,7 @@ class CommonAccesRights:
     access_rights = (('all', 'www-data'),)
 
 
-class CachedTables(CommonAccesRights, sql.SQLTable):
+class cached_tables(CommonAccesRights, sql.SQLTable):
     """Information about data versions of cached tables.
     Cached tables are tables or views with data cached in Wiking application
     accross HTTP requests.
@@ -39,7 +39,7 @@ class CachedTables(CommonAccesRights, sql.SQLTable):
               )
 
 
-class FUpdateCachedTables(sql.SQLPlFunction):
+class f_update_cached_tables(sql.SQLPlFunction):
     """Trigger function to increase data versions of cached tables.
     It increments version of both the given SCHEMA_.NAME_ table and
     of all the dependent tables.
@@ -50,29 +50,29 @@ class FUpdateCachedTables(sql.SQLPlFunction):
                  sql.Argument('top_', pytis.data.Boolean()),
                  )
     result_type = None
-    depends_on = (CachedTables,)
+    depends_on = (cached_tables,)
 
 
-class FUpdateCachedTablesAfter(sql.SQLPlFunction, sql.SQLTrigger):
+class f_update_cached_tables_after(sql.SQLPlFunction, sql.SQLTrigger):
     name = 'f_update_cached_tables_after'
     events = ()
     arguments = ()
-    depends_on = (FUpdateCachedTables,)
+    depends_on = (f_update_cached_tables,)
 
 
-class CachedTablesUpdateTrigger(sql.SQLTrigger):
+class cached_tables_update_trigger(sql.SQLTrigger):
     name = 'cached_tables_update_trigger'
     events = ('insert', 'update', 'delete', 'truncate',)
     position = 'after'
     each_row = False
-    body = FUpdateCachedTablesAfter
+    body = f_update_cached_tables_after
 
 
 class Base_CachingTable(sql.SQLTable):
-    """Base class for tables with CachedTablesUpdateTrigger.
-    Such tables increase their version in CachedTables on each modification.
+    """Base class for tables with cached_tables_update_trigger.
+    Such tables increase their version in cached_tables on each modification.
     """
     @property
     def triggers(self):
         return (super(Base_CachingTable, self).triggers +
-                ((CachedTablesUpdateTrigger, self.schema, self.pytis_name(), True,),))
+                ((cached_tables_update_trigger, self.schema, self.pytis_name(), True,),))

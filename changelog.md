@@ -18,6 +18,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - Fixed saving records in applications which use neither Wiking CMS nor
   caching modules and thus don't have the table `cached_tables` in their
   database ([`CachedTables`](wiking/db.py)).
+- The database specifications of cached tables in `wiking.dbdefs` are named
+  in snake case after their database objects (`cached_tables`,
+  `f_update_cached_tables` etc.), as all the other specifications.
 
 ## 2.4.5 (2026-11-05)
 
