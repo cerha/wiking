@@ -2343,6 +2343,9 @@ class WikingResolver(pytis.util.Resolver):
     def _get_specification(self, key):
         name, kwargs = key
         module_cls = self.wiking_module_cls(name)
+        if not hasattr(module_cls, 'Spec'):
+            # Such as 'Application' looked up by 'pytis.util.resource_dirs()'.
+            raise pytis.util.ResolverError("Module '%s' has no specification." % name)
         return module_cls.Spec(module_cls, **dict(kwargs))
 
     def _get_object_by_name(self, name):

@@ -30,6 +30,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   specification by `_customize_fields()` instead of defining `fields`, so the
   specifications derived from them in applications must call the inherited
   `_customize_fields()` when they override it.
+- Fixed resolving Pytis specifications of Wiking modules which don't define
+  any, such as `Application` asked for by `pytis.util.lcg_node()`
+  ([`WikingResolver`](wiking/util.py)).
 
 ## 2.4.5 (2026-11-05)
 
