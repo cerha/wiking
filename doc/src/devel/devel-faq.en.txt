@@ -18,12 +18,17 @@ people worldwide can understand.
 
 It may be necessary to customize the behavior implemented by an existing Wiking
 (or Wiking CMS) module.  This may be achieved by defining a new module derived
-from the built-in module.  This module must be exported in by your `\__init__py'
-under the same name as the original module.  If the *Python* module with the
-customized version of the Wiking module appears earlier in =cfg.modules= than
-the Python module with its original definition (such as `wiking.cms'), the
-customized module will take precedence.  Wiking distinguishes its modules just
-by name.
+from the built-in module and declaring it as its replacement by the decorator
+'wiking.overrides'.  The Python package defining the new module must be named in
+=cfg.search_modules=.  The new module takes over the name of the original
+module, so all references to the original module lead to it.  See
+[names#overrides] for details.
+
+=== How do I replace a module only within some part of the application? ===
+
+You can't -- there is one module for each name in the application (see
+[names]).  Define a new module (derived from the original one) with another
+name and refer to it by that name where needed.
 
 
 == User Interface ==

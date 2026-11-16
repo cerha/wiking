@@ -1043,10 +1043,10 @@ class Users(UserManagementModule, CachingPytisModule):
                 # through to the "login already taken" message below.  This is intentional but
                 # not perfectly thought through — if the behavior needs to change (e.g. to show
                 # a more informative message), handle the REJECTED case explicitly here.
-                user = wiking.module('wiking.cms.Users').user(req, login)
+                user = wiking.module.CMSUsers.user(req, login)
                 if user and not wiking.module.Users.user(req, login):
                     if not req.check_roles(Roles.USER_ADMIN):
-                        code = wiking.module('wiking.cms.Users').regenerate_registration_code(user)
+                        code = wiking.module.CMSUsers.regenerate_registration_code(user)
                     else:
                         code = None
                     req.message(_("User %s is already registered for another site. "
@@ -1439,7 +1439,7 @@ class Users(UserManagementModule, CachingPytisModule):
         # Add user which already exists in the global CMS users table to an application
         # specific user table.
         if not req.param('submit'):
-            user = wiking.module('wiking.cms.Users').user(req, req.param('login'))
+            user = wiking.module.CMSUsers.user(req, req.param('login'))
             row = user.data().row()
             prefill = dict([(key, row[key].value(),) for key in row.keys()])
         else:
@@ -1671,6 +1671,20 @@ class Users(UserManagementModule, CachingPytisModule):
         return n, errors
 
 
+class CMSUsers(Users):
+    """Users of the global users table of Wiking CMS.
+
+    Applications may replace the module `Users` (see `wiking.overrides`),
+    for example to limit the users to an application specific table.  This
+    module always works with the global table of Wiking CMS, no matter
+    whether `Users` is replaced.  It is used to handle the users registered
+    for another application sharing the same database (see the action
+    `reinsert` of `Users`).
+
+    """
+    pass
+
+
 class ActiveUsers(Users, EmbeddableCMSModule):
     """User listing to be embedded into page content.
 
@@ -1714,7 +1728,7 @@ class Registration(Module, ActionHandler):
             login = req.param('login')
             regcode = req.param('regcode')
             if login and regcode:
-                user = wiking.module('wiking.cms.Users').user(req, login=login)
+                user = wiking.module.CMSUsers.user(req, login=login)
                 if user and regcode == user.data()['regcode'].value():
                     return True
             return False

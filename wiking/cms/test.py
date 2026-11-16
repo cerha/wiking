@@ -55,7 +55,7 @@ class CMSTest(wiking.test.Test):
     """
     host = 'localhost'
     language = 'en'
-    config_options = dict(modules=('wiking.cms',))
+    config_options = dict(search_modules=('wiking.cms',))
 
     database = os.environ.get('WIKING_TEST_DB', 'wiking-test')
     """Name of the tested application's database."""

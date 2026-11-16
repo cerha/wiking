@@ -22,6 +22,7 @@ import re
 import os
 import sys
 import pytis
+import pytis.util
 import wiking
 import datetime
 from xml.sax import saxutils
@@ -30,6 +31,15 @@ import lcg
 from wiking import OPR, log
 
 _ = lcg.TranslatableTextFactory('wiking')
+
+
+def _module_name(name: str) -> str:
+    # Return the name (identity) of the module referred to by 'name' (see
+    # 'WikingResolver.name()'), or 'name' itself if there is no such module.
+    try:
+        return wiking.cfg.resolver.name(name)
+    except pytis.util.ResolverError:
+        return name
 
 
 class Application(wiking.Module):
@@ -65,7 +75,7 @@ class Application(wiking.Module):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._mapping = dict(self._MAPPING)
-        self._reverse_mapping = dict([(v, k) for k, v in self._MAPPING.items()])
+        self._reverse_mapping = dict([(_module_name(v), k) for k, v in self._MAPPING.items()])
         uri = self._reverse_mapping.get('Resources')
         if wiking.cfg.resources_version is not None and uri is not None:
             del self._mapping[uri]
@@ -159,7 +169,8 @@ class Application(wiking.Module):
     def module_uri(self, req, modname):
         """Return the base URI of given Wiking module (relative to server root).
 
-        The argument 'modname' is the Wiking module name as a string.
+        The argument 'modname' is the name of a Wiking module or the full Python
+        name of its class (see 'WikingResolver').
 
         If the module has no definite global path within the application, None
         may be returned.  The exact behavior depends on the particular
@@ -178,7 +189,7 @@ class Application(wiking.Module):
         internally if necessary).
 
         """
-        identitier = self._reverse_mapping.get(modname)
+        identitier = self._reverse_mapping.get(_module_name(modname))
         return identitier and '/' + identitier or None
 
     def authenticate(self, req, login, password, auth_type):

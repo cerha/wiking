@@ -16,8 +16,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+from __future__ import annotations
+
 import collections
 import datetime
+import importlib
 import json
 import mimetypes
 import base64
@@ -26,6 +29,8 @@ import os
 import re
 import sys
 import time
+import types
+import typing
 import cgitb
 import traceback
 from xml.sax import saxutils
@@ -2286,19 +2291,24 @@ class Specification(pp.Specification):
         super().__init__()
 
     @classmethod
-    def _spec_name(cls):
-        # Return the name of the Wiking module defining this specification, so
-        # that the codebooks assigned automatically from the references of
-        # the database specification (see 'table') can be resolved.
+    def _spec_name(cls) -> str:
+        # Return the full name of the Wiking module class defining this
+        # specification, so that the codebooks assigned automatically from
+        # the references of the database specification (see 'table') can be
+        # resolved.  The full name is accepted by 'WikingResolver' no matter
+        # where the module is available and leads to its possible
+        # replacement (see 'wiking.overrides()').  The module name can't be
+        # used, because Pytis calls this method when the specification class
+        # is created, before the resolver knows the module.
         names = cls.__qualname__.split('.')
-        if len(names) > 1:
-            return names[-2]
+        if len(names) > 1 and '<locals>' not in names:
+            return cls.__module__ + '.' + '.'.join(names[:-1])
         else:
             return super()._spec_name()
 
     def _action_spec_name(self):
         # Mainly to indicate the module name in specification error messages...
-        return self._module.__module__ + '.' + self._module.name()
+        return self._module.__module__ + '.' + self._module.__qualname__
 
 
 class Binding(pp.Binding):
@@ -2333,73 +2343,411 @@ class Binding(pp.Binding):
         return self._form_kwargs
 
 
+def overrides(module: type) -> typing.Callable[[type], type]:
+    """Return a class decorator declaring a replacement of a Wiking module.
+
+    The decorated Wiking module class replaces given `module` in the
+    application.  It takes over the name of the replaced module (see
+    `Module.name`), so all references to the replaced module, such as
+    `wiking.module.Users`, the URI mapping of the application or the
+    codebooks and bindings in specifications, lead to the decorated class.
+
+    The replacement only takes effect when the decorated class is found
+    within the packages named by the configuration option `search_modules`
+    (see `WikingResolver`).  Importing the class doesn't replace anything.
+
+    A replacement may be replaced again (a chain of replacements), but two
+    independent replacements of the same module are an error.
+
+    Arguments:
+      module: The class of the replaced Wiking module (derived from
+        `wiking.Module`) or a Pytis specification class (derived from
+        `pytis.presentation.Specification`).  In the latter case the decorated
+        class replaces the module which would be created automatically for the
+        specification (see `DefaultModule`).
+
+    Examples (an e-shop replacing the user management of Wiking CMS and the
+    module of a Pytis specification of its back office):
+
+        @wiking.overrides(wiking.cms.Users)
+        class Users(wiking.cms.Users):
+            ...
+
+        @wiking.overrides(eshop.defs.billing.Invoices)
+        class Invoices(wiking.DefaultModule):
+            class Spec(wiking.Specification, eshop.defs.billing.Invoices):
+                ...
+
+    The decorated class doesn't need to be derived from the replaced class,
+    although it typically is.  Deriving a class without this decorator, on
+    the other hand, never replaces anything -- the derived class is just
+    another module.
+
+    """
+    assert isinstance(module, type) and (issubclass(module, wiking.Module) or
+                                         issubclass(module, pp.Specification)), module
+
+    def decorator(cls: type) -> type:
+        assert isinstance(cls, type) and issubclass(cls, wiking.Module), cls
+        cls._wiking_overrides = module
+        return cls
+    return decorator
+
+
+class _ModuleRegistry:
+    """Wiking modules and Pytis specifications found within the search modules.
+
+    Internal helper of `WikingResolver`.  The registry is built at once by
+    scanning the namespaces of the search modules (Python packages) and
+    their submodules.  It assigns the names (identities) to the found
+    classes and resolves the replacements declared by `overrides`.
+
+    """
+
+    def __init__(self, search: typing.Sequence[str]) -> None:
+        self._search = tuple(search)
+        occurrences: dict[type, list[tuple[str, str]]] = {}
+        for package in self._search:
+            self._scan(importlib.import_module(package), package, '', occurrences)
+        # The original (not replacing) classes and their names.
+        self._names = {}
+        self._originals = {}
+        replacements = {}
+        for cls, found in occurrences.items():
+            replaced = vars(cls).get('_wiking_overrides')
+            if replaced is not None:
+                replacements.setdefault(replaced, []).append(cls)
+            else:
+                name = self._name(cls, found)
+                self._names[cls] = name
+                self._originals.setdefault(name, []).append(cls)
+        # Follow the chains of replacements of each original class.
+        self._final = {}
+        for cls, name in tuple(self._names.items()):
+            final = cls
+            while final in replacements:
+                replacing = replacements.pop(final)
+                if len(replacing) > 1:
+                    raise pytis.util.ResolverError(
+                        "Module '%s' (%s) replaced more than once: %s" %
+                        (name, self._class_name(final),
+                         ', '.join(self._class_name(c) for c in replacing)))
+                final = replacing[0]
+                self._names[final] = name
+            self._final[cls] = final
+        if replacements:
+            replaced, replacing = next(iter(replacements.items()))
+            raise pytis.util.ResolverError(
+                "%s replaces %s, which is not available within %s." %
+                (self._class_name(replacing[0]), self._class_name(replaced),
+                 ', '.join(self._search)))
+
+    @staticmethod
+    def _class_name(cls: type) -> str:
+        return cls.__module__ + '.' + cls.__qualname__
+
+    @staticmethod
+    def _registered(value: object) -> bool:
+        # Wiking module classes and Pytis specifications other than
+        # 'wiking.Specification' (which belong to Wiking modules).
+        return (isinstance(value, type) and
+                (issubclass(value, wiking.Module) or
+                 (issubclass(value, pp.Specification) and
+                  not issubclass(value, wiking.Specification) and
+                  value is not pp.Specification)))
+
+    def _scan(self, module: types.ModuleType, package: str, path: str,
+              occurrences: dict[type, list[tuple[str, str]]]) -> None:
+        # Record the classes found in 'module' with their paths relative to
+        # 'package' and continue in its submodules.  Subpackages are not
+        # scanned (they may be named in the search modules separately),
+        # because their presence in the namespace of the package depends on
+        # whether anybody imported them, so the result would not be stable.
+        # Private names (starting with an underscore) are skipped.
+        submodules = []
+        for name, value in vars(module).items():
+            if name.startswith('_'):
+                continue
+            elif self._registered(value):
+                occurrences.setdefault(value, []).append((package, path + name))
+            elif (isinstance(value, types.ModuleType) and
+                  value.__name__.startswith(module.__name__ + '.') and
+                  value.__name__ not in self._search and
+                  not hasattr(value, '__path__')):
+                submodules.append(value)
+        for submodule in submodules:
+            name = submodule.__name__[len(module.__name__) + 1:]
+            self._scan(submodule, package, path + name + '.', occurrences)
+
+    def _name(self, cls: type, found: list[tuple[str, str]]) -> str:
+        # The name of a class is its shortest path within the search module
+        # where it is defined, so that importing it elsewhere doesn't change
+        # it.  Classes defined outside all search modules take the shortest
+        # path of all.
+        home = [package for package in self._search
+                if cls.__module__ == package or cls.__module__.startswith(package + '.')]
+        if home:
+            package = max(home, key=len)
+            paths = [path for p, path in found if p == package]
+        else:
+            paths = ()
+        return min(paths or [path for p, path in found],
+                   key=lambda path: (path.count('.'), len(path), path))
+
+    def lookup(self, name: str) -> type | None:
+        """Return the class of given module name or None if not registered."""
+        classes = self._originals.get(name)
+        if classes is None:
+            return None
+        elif len(classes) > 1:
+            raise pytis.util.ResolverError(
+                "Conflicting modules '%s': %s (use `wiking.overrides` to replace a module)." %
+                (name, ', '.join(self._class_name(c) for c in classes)))
+        else:
+            return self._final[classes[0]]
+
+    def name(self, cls: type) -> str | None:
+        """Return the name of given registered class or None."""
+        return self._names.get(cls)
+
+    def names(self) -> tuple[str, ...]:
+        """Return the names of all registered modules and specifications."""
+        return tuple(self._originals.keys())
+
+
 class WikingResolver(pytis.util.Resolver):
-    """A custom resolver of Wiking modules."""
-    _wiking_module_instance_cache = {}
-    _wiking_module_class_cache = {}
+    """Resolver of Wiking modules.
+
+    The resolver finds the Wiking modules (and Pytis specifications) by their
+    names.  It is created by Wiking for the packages named by the
+    configuration option `search_modules`.  See the chapter "Module names" of
+    the developer documentation for the full explanation.  In brief:
+
+    - The packages are scanned together with their modules (not
+      subpackages, which may be named separately, and not private names
+      starting with an underscore) on the first use of the resolver.  Each
+      Wiking module class and each Pytis specification found gets a name --
+      its shortest path relative to the package where it is defined, such as
+      'Users' (a class in the top level namespace of the package) or
+      'billing.Invoices' (a class in its module 'billing').
+    - The name is the identity of the module, returned by `Module.name`.
+      The order of the packages doesn't matter.  Two different classes with
+      the same name are an error (when the name is used), unless one
+      replaces the other explicitly (see `wiking.overrides`).
+    - A Wiking module is created automatically for each Pytis specification
+      without a Wiking module (see `DefaultModule`).
+    - The modules may also be referred to by the full Python names of their
+      classes, such as 'wiking.cms.Users'.  The full name leads to the same
+      module (instance) as its name, including its possible replacement.
+      Wiking modules outside `search_modules` are only available by their
+      full names, which are also their names (identities).  Pytis
+      specifications outside `search_modules` are not available.
+
+    The references to modules, such as the codebooks and bindings of
+    specifications or the URI mapping of the application, may be names or
+    full names.  Use `name` to get the name of the referred module to compare
+    it with `Module.name`.  The instances are obtained by `module` (or rather
+    `wiking.module`), the classes by `module_class` and the classes of all
+    modules available by name by `modules`.
+
+    """
+
+    def __init__(self, search: typing.Sequence[str] = ()) -> None:
+        super().__init__(search=search)
+        self._registry: _ModuleRegistry | None = None
+        self._modules: dict[str, tuple[str, type]] = {}
+        self._default_modules: dict[str, type] = {}
+        self._instances: dict[str, wiking.Module] = {}
+
+    def _module_registry(self) -> _ModuleRegistry:
+        if self._registry is None:
+            self._registry = _ModuleRegistry(self._search)
+        return self._registry
+
+    def _find(self, name: str) -> tuple[str, type]:
+        # Return the pair (identity, module class) for given module name or
+        # full name of a class.
+        try:
+            return self._modules[name]
+        except KeyError:
+            pass
+        registry = self._module_registry()
+        cls = registry.lookup(name)
+        if cls is not None:
+            identity = name
+        else:
+            cls = self._import_class(name)
+            identity = registry.name(cls)
+            if identity is not None:
+                cls = registry.lookup(identity)
+            elif issubclass(cls, wiking.Module):
+                identity = cls.__module__ + '.' + cls.__qualname__
+            else:
+                # Publishing specifications is decided by naming their
+                # packages in 'search_modules'.
+                raise pytis.util.ResolverError("Specification '%s' is not within %s." %
+                                               (name, ', '.join(self._search)))
+        if not issubclass(cls, wiking.Module):
+            cls = self._default_module(identity, cls)
+        self._modules[name] = result = (identity, cls)
+        return result
+
+    def _import_class(self, name: str) -> type:
+        # Import the class given by its full Python name.
+        if '.' not in name:
+            raise pytis.util.ResolverError("Module '%s' not found within %s." %
+                                           (name, ', '.join(self._search)))
+        module_name, class_name = name.rsplit('.', 1)
+        try:
+            module = self._import_module(module_name)
+        except pytis.util.ResolverError:
+            module = None
+        cls = getattr(module, class_name, None)
+        if not _ModuleRegistry._registered(cls):
+            raise pytis.util.ResolverError("Module '%s' not found within %s and it is not the "
+                                           "full name of a Wiking module or a Pytis "
+                                           "specification class." %
+                                           (name, ', '.join(self._search)))
+        return cls
+
+    def _default_module(self, identity: str, specification: type) -> type:
+        # Return the module class created automatically for given Pytis specification.
+        try:
+            return self._default_modules[identity]
+        except KeyError:
+            pass
+        base = self._module_registry().lookup('DefaultModule') or wiking.DefaultModule
+        attributes = dict(__module__=specification.__module__, __doc__=specification.__doc__)
+        spec = type('Spec', (wiking.Specification, specification),
+                    dict(attributes, __qualname__=specification.__qualname__ + '.Spec'))
+        cls = type(specification.__name__, (base,),
+                   dict(attributes, __qualname__=specification.__qualname__, Spec=spec))
+        self._default_modules[identity] = cls
+        return cls
 
     def _get_specification(self, key):
         name, kwargs = key
-        module_cls = self.wiking_module_cls(name)
+        module_cls = self.module_class(name)
         if not hasattr(module_cls, 'Spec'):
             # Such as 'Application' looked up by 'pytis.util.resource_dirs()'.
             raise pytis.util.ResolverError("Module '%s' has no specification." % name)
         return module_cls.Spec(module_cls, **dict(kwargs))
 
-    def _get_object_by_name(self, name):
-        # Temporary hack
-        if name.startswith('cms.'):
-            import wiking
-            return wiking.cms.Users
-        else:
-            return super()._get_object_by_name(name)
+    def name(self, module: str | type) -> str:
+        """Return the name (identity) of given module.
 
-    def wiking_module_cls(self, name):
-        """Return the Wiking module class of given 'name'."""
-        try:
-            module_cls = self._wiking_module_class_cache[name]
-        except KeyError:
-            module_cls = self._get_object_by_name(name)
-            self._wiking_module_class_cache[name] = module_cls
-        return module_cls
+        Arguments:
+          module: The name of a module, the full Python name of its class or
+            the class itself.  All of them lead to the same module (see the
+            class docstring).
 
-    def wiking_module(self, name, **kwargs):
-        """Return the instance of a Wiking module given by 'name'.
+        This is the value returned by `Module.name` of the module, so
+        `resolver.name(x) == resolver.module(x).name()`, only no instance is
+        created.  Use it to compare a reference to a module (such as the name
+        of a codebook or binding in a specification) with the name of a
+        module.  The classes which are not found within `search_modules` are
+        named by their full Python names.
 
-        Any keyword arguments are be passed to the module constructor.  The
-        instances are cached internally (for matching constructor arguments).
+        Raises `ResolverError` if no module of given name exists.
 
         """
-        key = (name, tuple(kwargs.items()))
-        try:
-            module_instance = self._wiking_module_instance_cache[key]
-            # TODO: Check the class definition for changes and reload in runtime?
-            # if module_instance.__class__ is not cls:
-            #     # Dispose the instance if the class definition has changed.
-            #     raise KeyError()
-        except KeyError:
-            cls = self.wiking_module_cls(name)
-            module_instance = cls(name, **kwargs)
-            self._wiking_module_instance_cache[key] = module_instance
-        return module_instance
+        if isinstance(module, type):
+            name = self._module_registry().name(module)
+            if name is None:
+                for identity, default_module in self._default_modules.items():
+                    if default_module is module:
+                        return identity
+                name = module.__module__ + '.' + module.__qualname__
+            return name
+        else:
+            return self._find(module)[0]
 
-    def available_modules(self):
-        """Return a tuple of classes of all available Wiking modules."""
-        return [module_cls for name, module_cls in self.walk(wiking.Module)]
+    def module_class(self, module: str | type) -> type:
+        """Return the class of given module.
+
+        Arguments:
+          module: The name of a module, the full Python name of its class or
+            the class itself (see `name`).
+
+        The class may differ from the class given as `module`, when the module
+        is replaced (see `wiking.overrides`).
+
+        """
+        if isinstance(module, type):
+            module = self.name(module)
+        return self._find(module)[1]
+
+    def module(self, module: str | type) -> wiking.Module:
+        """Return the instance of given module.
+
+        Arguments:
+          module: The name of a module, the full Python name of its class or
+            the class itself (see `name`).
+
+        There is one instance for each module, so all references to the same
+        module return the same instance.  This is what `wiking.module` uses.
+
+        """
+        if isinstance(module, type):
+            module = self.name(module)
+        identity, cls = self._find(module)
+        try:
+            return self._instances[identity]
+        except KeyError:
+            instance = self._instances[identity] = cls(identity)
+            return instance
+
+    def modules(self, base: type | None = None) -> list[type]:
+        """Return the classes of all modules available by name.
+
+        Arguments:
+          base: If given, only the modules derived from this class are
+            returned.
+
+        The modules created automatically for Pytis specifications and the
+        names of conflicting modules are not included.
+
+        """
+        registry = self._module_registry()
+        result = []
+        for name in registry.names():
+            try:
+                module_cls = registry.lookup(name)
+            except pytis.util.ResolverError:
+                continue
+            if issubclass(module_cls, base or wiking.Module):
+                result.append(module_cls)
+        return result
+
+    def specification(self, name, **kwargs):
+        return super().specification(self.name(name), **kwargs)
+
+    def get(self, name, method_name, **kwargs):
+        return super().get(self.name(name), method_name, **kwargs)
+
+    def get_object(self, spec_name, object_name):
+        return super().get_object(self.name(spec_name), object_name)
+
+    def clear(self) -> None:
+        super().clear()
+        self._registry = None
+        self._modules = {}
+        self._default_modules = {}
+        self._instances = {}
 
 
 class ModuleInstanceResolver:
     """Single purpose class to be used as 'wiking.module' instance (see below)."""
 
     def __call__(self, name):
-        return wiking.cfg.resolver.wiking_module(name)
+        return wiking.cfg.resolver.module(name)
 
     def __getattr__(self, name):
         if name.startswith('_'):
             return super().__getattr__(name)
         else:
             try:
-                return wiking.cfg.resolver.wiking_module(name)
+                return wiking.cfg.resolver.module(name)
             except pytis.util.ResolverError as e:
                 raise AttributeError(str(e))
 

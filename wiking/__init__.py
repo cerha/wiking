@@ -31,7 +31,7 @@ from .util import (  # noqa: F401
     Redirect, RequestError, Response, RssWriter, ServiceUnavailable,
     Specification, TZInfo, Theme, Time, TopBarControl, UniversalPasswordStorage,
     UnsaltedMd5PasswordStorage, WikingDefaultDataClass, WikingResolver,
-    ajax_response, format_http_date, generate_random_string, log, module,
+    ajax_response, format_http_date, generate_random_string, log, module, overrides,
     parse_http_date, pdf_document, send_mail, serve_file, validate_email_address, breakpoint,
 )
 
@@ -44,7 +44,7 @@ from .modules import (  # noqa: F401
 )
 from .db import (  # noqa: F401
     APIProvider, CachedTables, CachingPytisModule, CbCachingPytisModule, DBException,
-    PytisModule, PytisRssModule, RssModule,
+    DefaultModule, PytisModule, PytisRssModule, RssModule,
 )
 
 from .application import Application  # noqa: F401

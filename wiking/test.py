@@ -28,6 +28,7 @@ Applications are tested through their WSGI interface within the test process
 """
 
 import copy
+import doctest
 import os
 import pytest
 import random
@@ -39,6 +40,8 @@ import webtest
 
 import lcg
 
+import pytis.presentation
+import pytis.util
 import wiking
 import wiking.wsgi_interface
 
@@ -69,7 +72,7 @@ class _TestBase:
     When None, a temporary configuration file is created from 'config_options'.
 
     """
-    config_options = dict(modules=('wiking.test',),
+    config_options = dict(search_modules=('wiking.test',),
                           # Authentication requires a database (see 'wiking.cms.test').
                           authentication_providers=())
     """Wiking configuration of the tested application as a dictionary.
@@ -366,15 +369,14 @@ class Test(_TestBase):
         global _configured
         if _configured != self._config_file:
             wiking.cfg = wiking.Configuration()
-            # The caches below live in classes, so they would survive into the
-            # new application if they were not reset here.  The cached tables
-            # module matters the most -- the data caches of all modules are
-            # invalidated according to the table versions it keeps, so the
-            # modules of the new application would keep consulting the version
+            # The module instances are cached by the resolver of the new
+            # configuration, but the cache below lives in a class, so it would
+            # survive into the new application if it was not reset here.  The
+            # data caches of all modules are invalidated according to the
+            # table versions kept by the cached tables module, so the modules
+            # of the new application would keep consulting the version
             # information of the old one, which is never reloaded again, and
             # would thus never notice a change of the data.
-            wiking.WikingResolver._wiking_module_class_cache.clear()
-            wiking.WikingResolver._wiking_module_instance_cache.clear()
             wiking.CachingPytisModule._cached_tables_module = None
             wiking.wsgi_interface.application._handler = None
             _configured = self._config_file
@@ -855,3 +857,331 @@ class TestApplication(Test):
 
     def test_forbidden(self):
         assert 'Access Denied' in self._get('/secret', status=403)
+
+
+def _define_module(name: str, source: str = '') -> types.ModuleType:
+    """Define a Python module `name` from `source` for the resolver tests.
+
+    The module is put into `sys.modules` (and into the namespace of its parent
+    module, which becomes a package), so that it may be found by the resolver
+    as if it was imported from a file.  Returns the module.
+
+    """
+    module = types.ModuleType(name)
+    sys.modules[name] = module
+    if '.' in name:
+        parent_name, attribute = name.rsplit('.', 1)
+        parent = sys.modules[parent_name]
+        if not hasattr(parent, '__path__'):
+            parent.__path__ = []
+        setattr(parent, attribute, module)
+    exec(source, module.__dict__)
+    return module
+
+
+def _resolver_examples():
+    """Examples of naming Wiking modules (see `wiking.WikingResolver`).
+
+    Let's have an e-shop with its web modules in the package 'eshop.web' -- the
+    module `Cart` in its top level namespace and `Sales` in its module
+    'reports'.  The modules get their names according to their location
+    within the package:
+
+    >>> _ = _define_module('eshop')
+    >>> _ = _define_module('eshop.web', '''
+    ... import wiking
+    ... class Cart(wiking.Module):
+    ...     pass
+    ... ''')
+    >>> _ = _define_module('eshop.web.reports', '''
+    ... import wiking
+    ... class Sales(wiking.Module):
+    ...     pass
+    ... ''')
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.web',))
+    >>> resolver.name('Cart')
+    'Cart'
+    >>> resolver.name('reports.Sales')
+    'reports.Sales'
+
+    The name is the identity of the module returned by `Module.name`.  The
+    full Python name of the class leads to the same module (and instance):
+
+    >>> resolver.name('eshop.web.reports.Sales')
+    'reports.Sales'
+    >>> resolver.module('eshop.web.Cart') is resolver.module('Cart')
+    True
+    >>> resolver.module('Cart').name()
+    'Cart'
+
+    An extension (say for gift cards) providing an unrelated module of the
+    same name is a conflict (the order of packages in `search_modules` doesn't
+    matter):
+
+    >>> _ = _define_module('giftcards', '''
+    ... import wiking
+    ... class Cart(wiking.Module):
+    ...     pass
+    ... ''')
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.web', 'giftcards'))
+    >>> try:
+    ...     resolver.name('Cart')
+    ... except pytis.util.ResolverError as e:
+    ...     print(e)
+    Conflicting modules 'Cart': eshop.web.Cart, giftcards.Cart (use ...).
+
+    A module replaces another module only explicitly.  An extension adding
+    payments to the cart takes over its name, no matter where the replacing
+    class is defined and what its class name is:
+
+    >>> payments = _define_module('payments', '''
+    ... import wiking, eshop.web
+    ... @wiking.overrides(eshop.web.Cart)
+    ... class PaymentCart(eshop.web.Cart):
+    ...     pass
+    ... ''')
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.web', 'payments'))
+    >>> resolver.module_class('Cart') is payments.PaymentCart
+    True
+    >>> payments.PaymentCart.name()
+    'Cart'
+    >>> resolver.module('eshop.web.Cart') is resolver.module('payments.PaymentCart')
+    True
+
+    A Wiking module is created automatically for a Pytis specification, such
+    as a specification of the back office of the e-shop (a Pytis wx
+    application).  Its name is the name of the specification:
+
+    >>> _ = _define_module('eshop.defs')
+    >>> _ = _define_module('eshop.defs.billing', '''
+    ... import pytis.presentation
+    ... class Invoices(pytis.presentation.Specification):
+    ...     title = 'Invoices'
+    ... ''')
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.web', 'eshop.defs'))
+    >>> invoices = resolver.module_class('billing.Invoices')
+    >>> issubclass(invoices, wiking.DefaultModule), invoices.name()
+    (True, 'billing.Invoices')
+
+    Importing a class elsewhere doesn't change its name.  The name is given
+    by the package where the class is defined:
+
+    >>> _ = _define_module('eshop.web.checkout', 'from eshop.defs.billing import Invoices')
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.web', 'eshop.defs'))
+    >>> resolver.name('checkout.Invoices')
+    Traceback (most recent call last):
+    ...
+    pytis.util.resolver.ResolverError: Module 'checkout.Invoices' not found within eshop.web, ...
+    >>> resolver.name('eshop.defs.billing.Invoices')
+    'billing.Invoices'
+
+    Wiking modules outside `search_modules` are only available by their full
+    names, which are also their names:
+
+    >>> resolver = wiking.cfg.resolver = wiking.WikingResolver(('eshop.defs',))
+    >>> resolver.name('eshop.web.reports.Sales')
+    'eshop.web.reports.Sales'
+    >>> resolver.module('eshop.web.reports.Sales').name()
+    'eshop.web.reports.Sales'
+
+    """
+
+
+@pytest.fixture
+def _resolver_modules():
+    # Remove the modules defined by '_define_module()' and the resolver after
+    # the test, so that they don't affect other tests.
+    modules = set(sys.modules)
+    resolver = wiking.cfg.resolver
+    yield
+    wiking.cfg.resolver = resolver
+    for name in set(sys.modules) - modules:
+        del sys.modules[name]
+
+
+class TestResolver:
+    """Test naming and resolution of Wiking modules (see `wiking.WikingResolver`)."""
+
+    @pytest.fixture(autouse=True)
+    def modules(self, _resolver_modules):
+        pass
+
+    def _resolver(self, *search: str) -> wiking.WikingResolver:
+        resolver = wiking.cfg.resolver = wiking.WikingResolver(search)
+        return resolver
+
+    def test_examples(self):
+        finder = doctest.DocTestFinder()
+        runner = doctest.DocTestRunner(optionflags=doctest.ELLIPSIS)
+        for test in finder.find(_resolver_examples, globs=dict(globals())):
+            runner.run(test)
+        assert runner.failures == 0
+
+    def test_names(self):
+        _define_module('app', '''
+import wiking
+class Products(wiking.Module):
+    pass
+class _Helper(wiking.Module):
+    pass
+''')
+        _define_module('app.admin', '''
+import wiking
+class Reports(wiking.Module):
+    pass
+''')
+        _define_module('app.sub', '')
+        _define_module('app.sub.inner', '''
+import wiking
+class Hidden(wiking.Module):
+    pass
+''')
+        sys.modules['app.sub'].__path__ = []
+        resolver = self._resolver('app')
+        assert resolver.name('Products') == 'Products'
+        assert resolver.name('admin.Reports') == 'admin.Reports'
+        assert resolver.name('app.admin.Reports') == 'admin.Reports'
+        # Private names and subpackages are not scanned (subpackages are
+        # only available by full names unless named in 'search_modules').
+        with pytest.raises(pytis.util.ResolverError):
+            resolver.name('_Helper')
+        assert resolver.name('app.sub.inner.Hidden') == 'app.sub.inner.Hidden'
+        resolver = self._resolver('app', 'app.sub')
+        assert resolver.name('inner.Hidden') == 'inner.Hidden'
+
+    def test_unknown(self):
+        _define_module('app', 'import wiking')
+        resolver = self._resolver('app')
+        for name in ('Unknown', 'app.Unknown', 'nonexistent.Module', 'app.wiking'):
+            with pytest.raises(pytis.util.ResolverError):
+                resolver.name(name)
+
+    def test_instances(self):
+        _define_module('app', '''
+import wiking
+class Products(wiking.Module):
+    pass
+''')
+        app = sys.modules['app']
+        resolver = self._resolver('app')
+        products = resolver.module('Products')
+        assert resolver.module('app.Products') is products
+        assert resolver.module(app.Products) is products
+        assert resolver.module_class(app.Products) is app.Products
+        assert resolver.name(app.Products) == 'Products'
+        resolver.clear()
+        assert resolver.module('Products') is not products
+
+    def test_override_chain(self):
+        _define_module('base', '''
+import wiking
+class Users(wiking.Module):
+    pass
+''')
+        _define_module('ext', '''
+import wiking, base
+@wiking.overrides(base.Users)
+class Users(base.Users):
+    pass
+''')
+        _define_module('app', '''
+import wiking, ext
+@wiking.overrides(ext.Users)
+class AppUsers(wiking.Module):
+    pass
+''')
+        app = sys.modules['app']
+        for search in (('base', 'ext', 'app'), ('app', 'ext', 'base')):
+            resolver = self._resolver(*search)
+            assert resolver.module_class('Users') is app.AppUsers
+            assert resolver.module_class('base.Users') is app.AppUsers
+            assert resolver.module_class('ext.Users') is app.AppUsers
+            assert app.AppUsers.name() == 'Users'
+            assert sys.modules['base'].Users.name() == 'Users'
+        # The replacement doesn't take effect when its package is not searched.
+        resolver = self._resolver('base', 'ext')
+        assert resolver.module_class('Users') is sys.modules['ext'].Users
+
+    def test_override_errors(self):
+        _define_module('base', '''
+import wiking
+class Users(wiking.Module):
+    pass
+''')
+        _define_module('one', '''
+import wiking, base
+@wiking.overrides(base.Users)
+class Users(base.Users):
+    pass
+''')
+        _define_module('two', '''
+import wiking, base
+@wiking.overrides(base.Users)
+class Users(base.Users):
+    pass
+''')
+        # Two independent replacements of the same module.
+        with pytest.raises(pytis.util.ResolverError):
+            self._resolver('base', 'one', 'two').name('Users')
+        # The replaced module is not available.
+        with pytest.raises(pytis.util.ResolverError):
+            self._resolver('one').name('Users')
+        # Deriving without the decorator replaces nothing.
+        _define_module('three', '''
+import base
+class Users(base.Users):
+    pass
+''')
+        resolver = self._resolver('base', 'three')
+        for name in ('Users', 'base.Users', 'three.Users'):
+            with pytest.raises(pytis.util.ResolverError):
+                resolver.name(name)
+
+    def test_specifications(self):
+        _define_module('specs', '')
+        _define_module('specs.billing', '''
+import pytis.presentation
+class Invoices(pytis.presentation.Specification):
+    title = 'Invoices'
+class Customers(pytis.presentation.Specification):
+    title = 'Customers'
+''')
+        _define_module('web', '''
+import wiking, specs.billing
+@wiking.overrides(wiking.DefaultModule)
+class DefaultModule(wiking.DefaultModule):
+    pass
+@wiking.overrides(specs.billing.Customers)
+class Customers(DefaultModule):
+    class Spec(wiking.Specification, specs.billing.Customers):
+        pass
+''')
+        web = sys.modules['web']
+        resolver = self._resolver('wiking', 'specs', 'web')
+        invoices = resolver.module_class('billing.Invoices')
+        assert issubclass(invoices, web.DefaultModule)
+        assert issubclass(invoices.Spec, sys.modules['specs.billing'].Invoices)
+        assert invoices.name() == 'billing.Invoices'
+        assert resolver.module_class('specs.billing.Invoices') is invoices
+        assert resolver.module_class('billing.Customers') is web.Customers
+        assert web.Customers.name() == 'billing.Customers'
+        # Specifications outside 'search_modules' are not published.
+        resolver = self._resolver('wiking')
+        with pytest.raises(pytis.util.ResolverError):
+            resolver.name('specs.billing.Invoices')
+
+    def test_modules(self):
+        _define_module('one', '''
+import wiking
+class Products(wiking.Module):
+    pass
+class Orders(wiking.Module):
+    pass
+''')
+        _define_module('two', '''
+import wiking
+class Products(wiking.Module):
+    pass
+''')
+        resolver = self._resolver('one', 'two')
+        assert resolver.modules() == [sys.modules['one'].Orders]

@@ -15,6 +15,32 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ### Development
 - Requires the next release of Pytis (`WebContent.inline()`).
+- **Incompatible:** The configuration option `modules` is renamed to
+  `search_modules` (the old name still works, but it is deprecated).  The
+  order of the packages no longer decides which module is used under a name.
+  A module replacing a module of Wiking CMS (or of another package), including
+  `Application`, must be declared by the new decorator
+  [`wiking.overrides`](wiking/util.py), otherwise the two modules of the same
+  name are reported as a conflict.  See the new chapter "Module Names" of the
+  developer documentation.
+- Modules are named according to their location within the packages of
+  `search_modules`, so the classes available only in a module of the package
+  are available as well, such as `billing.Invoices`.  The name is the identity
+  of the module ([`Module.name()`](wiking/modules.py)) and the full Python name
+  of the class (such as `wiking.cms.Users`) leads to the same module, including
+  its replacement ([`WikingResolver`](wiking/util.py)).
+- Pytis specifications in the packages of `search_modules` are published as
+  Wiking modules automatically, so the specifications of wx applications work
+  on the web without changes ([`DefaultModule`](wiking/db.py)).
+- **Incompatible:** The methods of [`WikingResolver`](wiking/util.py) are
+  renamed: `wiking_module()` to `module()` (without constructor arguments),
+  `wiking_module_cls()` to `module_class()` and `available_modules()` to
+  `modules()`.  The new method `name()` returns the name of the module given
+  by any reference.
+- **Incompatible:** `wiking.module('wiking.cms.Users')` leads to the
+  replacement of `Users` defined by the application.  Use the new module
+  [`CMSUsers`](wiking/cms/users.py) to work with the global users table of
+  Wiking CMS.
 - **Incompatible:** The `table` of specifications of Wiking modules is no
   longer derived from the module name, it must be defined explicitly
   ([`Specification`](wiking/util.py)).

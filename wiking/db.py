@@ -1352,7 +1352,7 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
             redirect = self._view.redirect()
             if redirect:
                 modname = redirect(req, record)
-                if modname is not None and modname != self.name():
+                if modname is not None and wiking.module(modname) is not self:
                     # Set the unresolved_path back to let the redirected module
                     # do request resolution again.
                     for fw in reversed(req.forwards()):
@@ -2117,7 +2117,8 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
                     if req.param('set_binding_id') == binding.id():
                         active = section_id
                     if (active is None and binding.name() is not None and
-                            req.param('form_name') == binding.name()):
+                            req.param('form_name') ==
+                            wiking.cfg.resolver.name(binding.name())):
                         # Form name may not be unique, so always give a higher precedence to
                         # binding_id if present...
                         active = section_id
@@ -2753,6 +2754,47 @@ class RssModule:
                         pubdate=date)
         writer.finish()
         return wiking.Response(buff.getvalue(), content_type='application/xml')
+
+
+class DefaultModule(PytisModule):
+    """Base class of the modules created automatically for Pytis specifications.
+
+    The resolver (see `WikingResolver`) creates a Wiking module for each Pytis
+    specification found within `search_modules` which has no Wiking module
+    of its own.  This way Wiking provides a web interface for the
+    specifications of Pytis wx applications.  The specification is referred
+    to by its name, such as 'billing.Invoices' for the specification
+    `Invoices` in the module `eshop.defs.billing` when `eshop.defs` is named
+    in `search_modules`, from the URI mapping of the application or from the
+    codebooks and bindings of other specifications.  The created module is
+    equivalent to the following definition:
+
+        class Invoices(DefaultModule):
+            class Spec(wiking.Specification, eshop.defs.billing.Invoices):
+                pass
+
+    This class allows reading (the actions `_READ_ACTIONS`) to anyone and
+    writing to no one.  The modules are not accessible on the web until they
+    are mapped to a URI by the application or referred to by the bindings of
+    the accessible modules.
+
+    An application may change the behavior of all these modules by replacing
+    this class (see `wiking.overrides`):
+
+        @wiking.overrides(wiking.DefaultModule)
+        class DefaultModule(wiking.DefaultModule):
+            def _authorized(self, req, action, **kwargs):
+                return req.check_roles(wiking.Roles.AUTHENTICATED)
+
+    Single modules may be customized by replacing the specification (see
+    `wiking.overrides` too).
+
+    """
+    _READ_ACTIONS: tuple[str, ...] = ('list', 'view', 'export', 'print_field', 'download')
+    """The actions allowed to anyone by `_authorized`."""
+
+    def _authorized(self, req: wiking.Request, action: str, **kwargs) -> bool:
+        return action in self._READ_ACTIONS
 
 
 class PytisRssModule(PytisModule):

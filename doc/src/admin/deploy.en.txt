@@ -57,20 +57,25 @@ This example sets only the most important options.  See
 
 == Application modules == modules
 
-The [config#modules modules] option determines what the site actually runs.  It
-is a sequence of Python module names, searched in the given order for Wiking
-module definitions.  There are three typical cases:
+The [config#search_modules search_modules] option determines what the site
+actually runs.  It is a sequence of names of Python packages providing the
+Wiking modules of the application.  There are three typical cases:
 
- * *Wiking CMS* -- leave =modules= unset.  It defaults to =('wiking.cms',)=,
-   giving you the bare content management system.
+ * *Wiking CMS* -- leave =search_modules= unset.  It defaults to
+   =('wiking.cms',)=, giving you the bare content management system.
 
- * *A standalone Wiking application* (not based on the CMS) -- set =modules= to
-   your application's own modules, such as =('myapp.web',)=.
+ * *A standalone Wiking application* (not based on the CMS) -- set
+   =search_modules= to your application's own packages, such as
+   =('eshop.web',)=.
 
- * *Wiking CMS with custom extensions* -- combine your extension modules with
-   ='wiking.cms'=, such as =('myapp.extension', 'wiking.cms')=.  The order
-   matters: modules listed earlier are searched first, so your extensions may
-   override CMS modules of the same name.
+ * *Wiking CMS with custom extensions* -- combine your extension packages with
+   ='wiking.cms'=, such as =('eshop.web', 'wiking.cms')=.  The order
+   doesn't matter for the modules (the extensions replace the modules of the
+   CMS explicitly), it only determines the precedence of the resources and
+   translations of the packages.
+
+The older name of the option, =modules=, is still accepted, but it is
+deprecated.
 
 == Setting up the database ==
 

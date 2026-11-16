@@ -64,7 +64,7 @@ class Handler:
             name = option.name()
             value = req.option(name)
             if value and name != 'config_file':
-                if name in ('translation_path', 'resource_path', 'modules'):
+                if name in ('translation_path', 'resource_path', 'search_modules', 'modules'):
                     separator = value.find(':') != -1 and ':' or ','
                     value = tuple([d.strip() for d in value.split(separator)])
                     if name == 'translation_path':
@@ -109,7 +109,10 @@ class Handler:
         if wiking.cfg.dbname is None:
             wiking.cfg.dbname = server_hostname
         if wiking.cfg.resolver is None:
-            wiking.cfg.resolver = wiking.WikingResolver(wiking.cfg.modules)
+            if wiking.cfg.modules is not None:
+                wiking.log(wiking.OPR, "The configuration option 'modules' is deprecated, "
+                           "use 'search_modules'.")
+            wiking.cfg.resolver = wiking.WikingResolver(wiking.cfg.search_modules)
         # Modify pytis configuration.
         pytis.config.dblisten = False
         pytis.config.log_exclude = [pytis.util.ACTION, pytis.util.EVENT, pytis.util.DEBUG]

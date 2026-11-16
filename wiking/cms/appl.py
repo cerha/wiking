@@ -281,8 +281,8 @@ class Application(wiking.Application):
                         # the parent, as parentship is initialized on
                         # CMSExtension module for all its child
                         # CMSExtensionModule submodules.
-                        for modname_, modcls in wiking.cfg.resolver.walk(CMSExtension):
-                            wiking.module(modname_)
+                        for modcls in wiking.cfg.resolver.modules(CMSExtension):
+                            wiking.module(modcls.name())
                         parent = mod.parent()  # It's hopefully not None now...
                     if parent is not None:
                         uri = parent.submodule_uri(req, modname)
@@ -328,7 +328,7 @@ class Application(wiking.Application):
             # application sharing the same database).  Here we test if
             # that's the case and handle the situation in the login_hook()
             # below.
-            u = wiking.module('wiking.cms.Users').user(req, login)
+            u = wiking.module.CMSUsers.user(req, login)
             if u and u.state() not in (Users.AccountState.NEW, Users.AccountState.REJECTED):
                 user = u
         if user:
@@ -342,7 +342,7 @@ class Application(wiking.Application):
         import wiking.cms.texts
         if not wiking.module.Users.user(req, user.login()):
             # This account needs re-registration.  See 'user()' for comments.
-            regcode = wiking.module('wiking.cms.Users').regenerate_registration_code(user)
+            regcode = wiking.module.CMSUsers.regenerate_registration_code(user)
             req.message(_("User %s is already registered for another site. "
                           "Please, confirm the account for this site.", user.login()))
             raise wiking.Redirect(req.module_uri('Registration'),

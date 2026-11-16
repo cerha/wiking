@@ -22,6 +22,7 @@ import types
 import datetime
 
 import pytis
+import pytis.util
 import pytis.web
 import lcg
 import wiking
@@ -1076,7 +1077,8 @@ class Request(ServerInterface):
     def module_uri(self, modname):
         """Return the base URI of given Wiking module (relative to server root).
 
-        The argument 'modname' is the Wiking module name as a string.
+        The argument 'modname' is the name of a Wiking module or the full Python
+        name of its class (see 'WikingResolver').
 
         If the module has no definite global path within the application, None
         may be returned.
@@ -1097,8 +1099,12 @@ class Request(ServerInterface):
         try:
             uri = self._module_uri[modname]
         except KeyError:
+            try:
+                name = wiking.cfg.resolver.name(modname)
+            except pytis.util.ResolverError:
+                name = modname
             application = wiking.module.Application
-            uri = self._module_uri[modname] = application.module_uri(self, modname)
+            uri = self._module_uri[modname] = application.module_uri(self, name)
         return uri
 
     def message(self, message, type=None, formatted=False):

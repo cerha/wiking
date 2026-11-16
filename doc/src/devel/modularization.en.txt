@@ -57,17 +57,19 @@ and statements typically represented by a Python source file.  Wiking module
 classes are defined within Python modules.
 
 Wiking always looks for its modules by their name.  To locate the module
-'Application' Wiking searches for the definition of a class named 'Application'
-in the "search path".  This search path consists of a list of Python modules
-which are searched in the defined order.  The search path is defined by the
-configuration option '=modules='.
+'Application' Wiking looks for the class with this name within the Python
+packages named by the configuration option '=search_modules='.  The modules
+are named according to their location within these packages, such as
+'Application' or 'billing.Invoices', and an application replaces a module of Wiking
+CMS explicitly by the decorator 'wiking.overrides'.  See [names] for the full
+explanation.
 
 This technique makes it possible to configure each virtual host to use custom
 set of modules (see [config] for more information).
 
-The default search path consist of just one module -- =wiking.cms=.  So if you
-don't override '=modules=' in your configuration, the site will run the Wiking
-CMS application.
+The default value consist of just one package -- =wiking.cms=.  So if you
+don't set '=search_modules=' in your configuration, the site will run the
+Wiking CMS application.
 
 
 == Adding Custom Modules to Wiking CMS ==
@@ -85,11 +87,11 @@ class UserAgentInfo(wiking.Module, wiking.cms.Embeddable):
         return [lcg.TextContent(_("Your browser is:") +' '+ agent)]
 -----
 
-Install this module within your Python path as 'uainfo' and set '=modules=' as
-follows:
+Install this module within your Python path as 'uainfo' and set
+'=search_modules=' as follows:
 
 -----
-modules = ('wiking.cms', 'uainfo')
+search_modules = ('wiking.cms', 'uainfo')
 -----
 
 The module "User Agent Info" should now automatically become available in Wiking

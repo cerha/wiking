@@ -134,7 +134,7 @@ def _modtitle(name, default=None):
         title = ''
     else:
         try:
-            cls = wiking.cfg.resolver.wiking_module_cls(name)
+            cls = wiking.cfg.resolver.module_class(name)
         except Exception:
             title = default or lcg.concat(name, ' (', _("unknown"), ')')
         else:
@@ -323,7 +323,7 @@ class CMSModule(wiking.PytisModule, wiking.RssModule):
     def _embed_binding(self, modname):
         """Helper method to get a binding instance if given module is EmbeddableCMSModule."""
         try:
-            cls = wiking.cfg.resolver.wiking_module_cls(modname)
+            cls = wiking.cfg.resolver.module_class(modname)
         except Exception:
             cls = None
         if cls and issubclass(cls, EmbeddableCMSModule):
@@ -1393,7 +1393,7 @@ class Pages(SiteSpecificContentModule, wiking.CachingPytisModule):
             # Translators: "Module" is an independent reusable part of a computer program
             # (here a module of Wiking CMS).
             field('modname', label=_("Module"), not_null=False,
-                  enumerator=enum([_m.name() for _m in wiking.cfg.resolver.available_modules()
+                  enumerator=enum([_m.name() for _m in wiking.cfg.resolver.modules()
                                    if (issubclass(_m, Embeddable) and
                                        _m not in (EmbeddableCMSModule, CMSExtension))]),
                   selection_type=CHOICE, display=_modtitle, prefer_display=True,

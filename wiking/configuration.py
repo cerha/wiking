@@ -52,7 +52,7 @@ pc = pytis.util.Configuration
 
 # Components (Python packages) providing runtime data (resources, translations,
 # documentation) are the framework baseline plus the packages containing the
-# application modules configured in the 'modules' option (including their
+# application modules configured in the 'search_modules' option (including their
 # extension subpackages).
 _FRAMEWORK_COMPONENTS = ('wiking', 'lcg', 'pytis')
 
@@ -163,7 +163,7 @@ class Configuration(pytis.util.Configuration):
       SetEnv wiking.dbport 5433
       # NGINX configuration file (inside the server {} block):
       uwsgi_param wiking.maintenance True;
-      uwsgi_param wiking.modules 'biblio, wiking.cms'
+      uwsgi_param wiking.search_modules 'biblio, wiking.cms'
       # uWSGI INI file:
       route-run = addvar:wiking.translation_path=/some/path:/other/path
       route-run = addvar:wiking.resource_path=/var/www/myapp/resources
@@ -194,12 +194,26 @@ class Configuration(pytis.util.Configuration):
                 filename = filename[:-1]
             return filename
 
+    class _Option_search_modules(pc.Option):
+        _DESCR = "Packages providing Wiking modules"
+        _DOC = ("A sequence of names of Python packages (as strings) providing the Wiking "
+                "modules of the application and the Pytis specifications published as Wiking "
+                "modules.  The packages are scanned together with their submodules and each "
+                "module class gets a name according to its location within the package, such "
+                "as 'Users' or 'billing.Invoices'.  The order of the packages doesn't matter for "
+                "the modules (two classes with the same name are an error unless one "
+                "explicitly replaces the other by 'wiking.overrides()'), but it determines the "
+                "precedence of the resources and translations derived from the packages (see "
+                "'resource_path').  See the chapter \"Module names\" of the developer "
+                "documentation for details.")
+
+        def default(self):
+            return self._configuration.modules or ('wiking.cms',)
+
     class _Option_modules(pc.Option):
-        _DESCR = "Wiking module search order"
-        _DOC = ("A sequence of names of Python modules (as strings) used to search for Wiking "
-                "module class definitions.  The named Python modules will be searched in given "
-                "order and they must be available through Python path.")
-        _DEFAULT = ('wiking.cms', )
+        _DESCR = "Deprecated name of 'search_modules'"
+        _DOC = "Use 'search_modules' instead.  The value is used when 'search_modules' is not set."
+        _DEFAULT = None
 
     class _Option_dbname(pc.StringOption):
         _DESCR = "Database name"
@@ -422,14 +436,14 @@ class Configuration(pytis.util.Configuration):
                 "directory should contain a subdirectory 'lang/LC_MESSAGES' with a file "
                 "'domain.mo', where lang is the language code and domain is the translation "
                 "domain name.  Derived automatically from the 'assets/translations' "
-                "subdirectories of the application components (see the 'modules' option) prefixed "
+                "subdirectories of the application components (see the 'search_modules' option) prefixed "
                 "by 'extra_translation_path'.  To add directories, prefer 'extra_translation_path'; "
                 "set this option explicitly only to override the derivation for a non-standard "
                 "installation layout.")
 
         def default(self):
             return tuple(self._configuration.extra_translation_path) + tuple(
-                d for c, d in _component_dirs(self._configuration.modules, 'assets/translations'))
+                d for c, d in _component_dirs(self._configuration.search_modules, 'assets/translations'))
 
     class _Option_extra_resource_path(pc.Option):
         _DESCR = "Additional resource search path"
@@ -452,13 +466,13 @@ class Configuration(pytis.util.Configuration):
                 "to locate it.  Beware that all files located within the named directories will "
                 "be directly exposed to the Internet!  Derived automatically from the "
                 "'assets/resources' subdirectories of the application components (see the "
-                "'modules' option) prefixed by 'extra_resource_path'.  To add directories, prefer "
+                "'search_modules' option) prefixed by 'extra_resource_path'.  To add directories, prefer "
                 "'extra_resource_path'; set this option explicitly only to override the derivation "
                 "for a non-standard installation layout.")
 
         def default(self):
             return tuple(self._configuration.extra_resource_path) + tuple(
-                d for c, d in _component_dirs(self._configuration.modules, 'assets/resources'))
+                d for c, d in _component_dirs(self._configuration.search_modules, 'assets/resources'))
 
     class _Option_extra_doc_dirs(pc.Option):
         _DESCR = "Additional documentation directories"
@@ -475,12 +489,12 @@ class Configuration(pytis.util.Configuration):
         _DOC = ("A dictionary of documentation source directories keyed by component name "
                 "(the full package name, such as 'biblio' or 'biblio.catalog').  Derived "
                 "automatically from the 'assets/doc' subdirectories of the application components "
-                "(see the 'modules' option) merged with 'extra_doc_dirs'.  To add directories, "
+                "(see the 'search_modules' option) merged with 'extra_doc_dirs'.  To add directories, "
                 "prefer 'extra_doc_dirs'; set this option explicitly only to override the "
                 "derivation for a non-standard installation layout.")
 
         def default(self):
-            return {**{c: d for c, d in _component_dirs(self._configuration.modules, 'assets/doc')},
+            return {**{c: d for c, d in _component_dirs(self._configuration.search_modules, 'assets/doc')},
                     **self._configuration.extra_doc_dirs}
 
     class _Option_server_hostname(pc.StringOption):
@@ -609,8 +623,8 @@ class Configuration(pytis.util.Configuration):
         _DOC = ("Module resolver is used to locate available Wiking modules.  The value must be "
                 "a 'WikingResolver' instance.  If not set, the default instance will be created "
                 "by Wiking handler in the initialization phase, passing it the value of "
-                "the configuration option 'modules' defined above.  If you supply your own "
-                "instance, the configured value of 'modules' will have no effect.")
+                "the configuration option 'search_modules' defined above.  If you supply your "
+                "own instance, the configured value of 'search_modules' will have no effect.")
 
     class _Option_exporter(pc.Option):
         _DESCR = "Page exporter class"

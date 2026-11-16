@@ -39,9 +39,27 @@ class Module:
     _DESCR = None
 
     @classmethod
-    def name(cls):
-        """Return module name as a string."""
-        return cls.__name__
+    def name(cls) -> str:
+        """Return the name of the module (its identity within the application).
+
+        The name is assigned by the resolver (see `WikingResolver`): the path
+        of the module class relative to the package named in
+        `search_modules` where it is defined, such as 'Users' or
+        'billing.Invoices'.  A module replacing another module (see
+        `wiking.overrides`) has the name of the replaced module.  The modules
+        outside `search_modules` are named by the full Python names of their
+        classes.  The name is used in the URI mapping of the application,
+        as the form name in requests etc.
+
+        Outside of a configured application (when there is no resolver), the
+        name of the class is returned.
+
+        """
+        resolver = wiking.cfg.resolver
+        if resolver is None:
+            return cls.__name__
+        else:
+            return resolver.name(cls)
 
     @classmethod
     def title(cls):
@@ -53,19 +71,14 @@ class Module:
         """Return brief module description as a string or 'lcg.LocalizableText'."""
         return cls._DESCR
 
-    def __init__(self, name):
+    def __init__(self, name: str) -> None:
         """Initialize the instance.
 
         Arguments:
-
-          name -- the real name which was resolved to this module by the
-            resolver.  The resolved name may contain a full class name including
-            the names of python modules where the class is defined.  The name
-            returned by the method 'name()', on the other hand, is just the
-            name of the class itself.
+          name: The name of the module (see `name`) passed by the resolver,
+            which creates the instances (see `wiking.module`).
 
         """
-        self._resolved_name = name
         # log(OPR, 'New module instance: %s[%x]' % (name, lcg.positive_id(self)))
         super().__init__()
 

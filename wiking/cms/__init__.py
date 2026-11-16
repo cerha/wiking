@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 #
 # Copyright (C) 2006-2012 OUI Technology Ltd.
-# Copyright (C) 2019-2020, 2022 Tomáš Cerha <cerha@truecode.cz>
+# Copyright (C) 2019-2026 Tomáš Cerha <cerha@truecode.cz>
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -32,7 +32,7 @@ from .cms import (  # noqa: F401
 )
 
 from .users import (  # noqa: F401
-    ActivationForm, ActiveUsers, ApplicationRoles, ContainingRoles, Registration,
+    ActivationForm, ActiveUsers, ApplicationRoles, CMSUsers, ContainingRoles, Registration,
     Role, RoleMembers, RoleSets, Session, UserGroups, UserRoles, Users, LoginFailures,
     SessionHistory,
 )
@@ -42,6 +42,8 @@ from .crypto import CryptoKeys, CryptoNames  # noqa: F401
 from .configuration import CMSConfiguration  # noqa: F401
 from . import texts  # noqa: F401
 
-from wiking import CachedTables, Documentation, SiteIcon, Robots  # noqa: F401
+from wiking import (  # noqa: F401
+    CachedTables, DefaultModule, Documentation, SiteIcon, Robots,
+)
 
 cfg = CMSConfiguration()
