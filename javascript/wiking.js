@@ -160,15 +160,12 @@ wiking.Handler = class extends lcg.KeyHandler {
     }
 
     _cmd_menu(event, element) {
-        // Move focus to the menu (the current menu item).
-        let submenu = $('#submenu')
-        if (submenu.length && submenu.css('display') !== 'none') {
-            lcg.widget_instance(submenu.find('.foldable-tree-widget')).focus()
-        } else {
-            let menu = $('#main-menu')
-            if (menu.length) {
-                lcg.widget_instance(menu).focus()
-            }
+        // Move focus to the current item of the main menu.  Not to the submenu,
+        // which is hidden from assistive technologies (it only duplicates the
+        // dropdown of the current main menu item).
+        let menu = $('#menu .foldable-tree-widget')
+        if (menu.length) {
+            lcg.widget_instance(menu).focus()
         }
     }
 
@@ -264,34 +261,63 @@ wiking.MainMenu = class extends lcg.FoldableTree {
     }
 
     _on_toggle_main_menu(event) {
-        let menu = this.element
-        if (!menu.hasClass('expanded')) {
-            menu.css({display: 'none'})
-            menu.addClass('expanded')
-            menu.slideDown({
-                duration: 300,
-                complete: () => {
-                    this._menu_button.attr('aria-expanded', 'true')
-                    this._set_focus(lcg.widget_instance(menu).items[0])
-                }
-            })
+        if (!this.element.hasClass('expanded')) {
+            this._open_main_menu(this.items[0])
         } else {
-            menu.slideUp({
-                duration: 300,
-                complete: () => {
-                    menu.removeClass('expanded')
-                    menu.attr('style', null)
-                    this._menu_button.attr('aria-expanded', 'false')
-                },
-            })
+            this._close_main_menu()
         }
+    }
+
+    _open_main_menu(item) {
+        // Open the menu hidden behind the menu button and focus given item.
+        let menu = this.element
+        menu.css({display: 'none'})
+        menu.addClass('expanded')
+        menu.slideDown({
+            duration: 300,
+            complete: () => {
+                this._menu_button.attr('aria-expanded', 'true')
+                this._set_focus(item)
+            }
+        })
+    }
+
+    _close_main_menu() {
+        let menu = this.element
+        menu.slideUp({
+            duration: 300,
+            complete: () => {
+                menu.removeClass('expanded')
+                menu.attr('style', null)
+                this._menu_button.attr('aria-expanded', 'false')
+            },
+        })
+    }
+
+    _collapsed_to_button() {
+        // Return true if the menu is hidden behind the menu button (narrow screen).
+        return this._menu_button.css('display') !== 'none'
     }
 
     _horizontal(item) {
         /* Return true if given item is a top level item and the menu is currently
          * in the horizontal menu bar mode (see class documentation for details). */
-        return (item.closest('ul').hasClass('level-1') &&
-                this._menu_button.css('display') === 'none')
+        return item.closest('ul').hasClass('level-1') && !this._collapsed_to_button()
+    }
+
+    focus() {
+        // Expand the path to the current item, including the dropdown of its top
+        // level item (wide screen) or the whole menu (narrow screen) and move the
+        // focus to it.  The focus is moved after the menu finishes opening.
+        let item = this._selected_item()
+        if (item) {
+            this._expand_item(item)
+            if (this._collapsed_to_button() && !this.element.hasClass('expanded')) {
+                this._open_main_menu(item)
+            } else {
+                this._set_focus(item)
+            }
+        }
     }
 
     _on_item_click(event, item) {
@@ -393,7 +419,17 @@ wiking.MainMenu = class extends lcg.FoldableTree {
     }
 
     _cmd_quit(event, item) {
-        // Leave the menu to the main content of the page.
+        // Leave the menu to the main content of the page.  Collapse the expanded
+        // top level items (the dropdowns on a wide screen) and close the menu on
+        // a narrow screen, so that it appears as before entering it.
+        this.items.forEach(x => {
+            if (x.closest('li').hasClass('expanded')) {
+                this._collapse_item(x)
+            }
+        })
+        if (this._collapsed_to_button() && this.element.hasClass('expanded')) {
+            this._close_main_menu()
+        }
         this._set_focus($('#main-heading'))
     }
 

@@ -13,8 +13,15 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   preferred by the user is supported by the application.  The values were
   validated in a different format than they were displayed in.
 
+#### Accessibility
+- Ctrl+Shift+M moves the focus to the current item of the main menu, opening
+  the menu (narrow screen) or the dropdown of the section (wide screen) and
+  expanding the path to the item.  The focus went to the submenu, which is
+  hidden from screen readers, or nowhere (LCG).  Escape in the main menu
+  collapses the open dropdown or closes the menu (narrow screen).
+
 ### Development
-- Requires the next release of Pytis (`WebContent.inline()`).
+- Requires LCG 0.9.4 and the next release of Pytis (`WebContent.inline()`).
 - **Incompatible:** The configuration option `modules` is renamed to
   `search_modules` (the old name still works, but it is deprecated).  The
   order of the packages no longer decides which module is used under a name.
