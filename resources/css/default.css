@@ -322,7 +322,7 @@ body .dropdown-widget.expanded > .dropdown-panel {
     outline-offset: 2px;
 }
 .initial-focus:focus-visible {
-    /* The element was focused on page load by lcg.initial_focus(), such as the
+    /* The element was focused on page load by lcg.Landing, such as the
      * main heading to get the screen reader users directly to the content (see
      * wiking.js).  The class is removed as soon as the user interacts with the
      * page, so the indication appears normally when the user navigates by

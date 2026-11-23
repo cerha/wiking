@@ -310,11 +310,11 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
     def _messages(self, context):
         messages = context.req().messages()
         if messages:
-            # The roles make screen readers announce the message regardless of
-            # where the focus is moved on page load.
-            return [wiking.Message(message, kind=kind, formatted=formatted,
-                                   role='alert' if kind == wiking.Message.ERROR else 'status',
-                                   ).export(context)
+            # The messages are announced to screen reader users by wiking.js
+            # (through lcg.Landing).  They have no ARIA roles, as some screen
+            # readers announce alerts present on page load on their own and
+            # the message would be announced twice.
+            return [wiking.Message(message, kind=kind, formatted=formatted).export(context)
                     for message, kind, formatted in messages]
         else:
             return None

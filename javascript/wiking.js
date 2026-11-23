@@ -54,47 +54,26 @@ wiking.Handler = class extends lcg.KeyHandler {
         let winter_offset = -winter_date.getTimezoneOffset()
         lcg.cookies.set('wiking_tz_offsets', summer_offset + ';' + winter_offset)
 
-        // Move the focus to the main heading, so that screen reader users start at
-        // the page content instead of having to pass the parts repeated on every
-        // page (see the Navigation chapter of the user documentation).  Messages
-        // follow right after the heading, so they are not skipped by this.  Don't
-        // do it when the URL points to an anchor within the page or when the page
-        // wants to focus another element itself (such as a form control which
-        // reloaded the page, see lcg.initial_focus()).
-        //
-        // Neither is it done when the browser restored a scroll position (on
-        // reload or when returning back to the page), because the user continues
-        // where they left off rather than starting to read the page.
-        //
-        // The heading doesn't appear focused until the user starts navigating by
-        // keyboard (see lcg.initial_focus()).
-        //
-        // The page may designate the element to be focused by the 'autofocus'
-        // attribute instead of the heading, such as the login name field of the
-        // login dialog or the confirmation button of a confirmation dialog.  The
-        // browser focuses it already when loading the page, so it is focused once
-        // more (unless the user moved the focus meanwhile) for the screen reader
-        // to announce it (see below).
-        //
-        // The focus is moved with a delay, because VoiceOver in Safari ignores
-        // the focus moved before it finishes processing the loaded page and
-        // starts at the beginning of the page.  The conditions are evaluated
-        // after the delay, as the focus may have been moved meanwhile.
-        setTimeout(() => {
-            let autofocus = document.querySelector('[autofocus]')
-            let heading = document.getElementById('main-heading')
-            let unfocused = !document.activeElement || document.activeElement === document.body
-            if (autofocus) {
-                if (document.activeElement === autofocus) {
-                    autofocus.blur()
-                    lcg.initial_focus(autofocus)
-                } else if (unfocused) {
-                    lcg.initial_focus(autofocus)
-                }
-            } else if (heading && window.scrollY === 0 && !self.location.hash && unfocused) {
-                lcg.initial_focus(heading)
-            }
-        }, 500)
+        // The page lands on the main heading by default, so that screen reader
+        // users start at the page content instead of having to pass the parts
+        // repeated on every page (see the Navigation chapter of the user
+        // documentation).  The elements wanting the focus more (the 'autofocus'
+        // element, such as the login name field of the login dialog, or a form
+        // control which reloaded the page) have a higher priority (see
+        // lcg.Landing).  The heading is not focused when the URL points to an
+        // anchor within the page or when the browser restored a scroll position
+        // (on reload or when returning back to the page), because the user
+        // continues where they left off rather than starting to read the page.
+        // The condition is evaluated on landing, when the scroll position is
+        // restored.
+        lcg.landing.focus(() => (window.scrollY === 0 && !self.location.hash
+                                 ? document.getElementById('main-heading') : null))
+
+        // The messages (errors, warnings, confirmations) are announced together
+        // with the element the page lands on, errors first.
+        for (let message of document.querySelectorAll('#messages > .message')) {
+            lcg.landing.announce(message, message.classList.contains('error'))
+        }
 
         // Use smooth scrolling for in-page links.
         $('a[href*="#"]').each((i, element) => {

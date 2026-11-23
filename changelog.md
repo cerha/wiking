@@ -19,9 +19,16 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   expanding the path to the item.  The focus went to the submenu, which is
   hidden from screen readers, or nowhere (LCG).  Escape in the main menu
   collapses the open dropdown or closes the menu (narrow screen).
+- The messages (errors, warnings, confirmations) are announced together with
+  the element focused on page load (the main heading, the field with
+  `autofocus` or the form control which reloaded the page), errors first, so
+  VoiceOver in Safari announces them also without reading the page
+  automatically.  They no longer have the roles `alert` and `status`, which
+  some screen readers announce on page load on their own (LCG).
 
 ### Development
-- Requires LCG 0.9.4 and the next release of Pytis (`WebContent.inline()`).
+- Requires the next release of LCG (`lcg.landing`) and the next release of
+  Pytis (`WebContent.inline()`).
 - **Incompatible:** The configuration option `modules` is renamed to
   `search_modules` (the old name still works, but it is deprecated).  The
   order of the packages no longer decides which module is used under a name.
