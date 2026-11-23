@@ -184,8 +184,7 @@ wiking.Handler = class extends lcg.KeyHandler {
         // Move focus to the first Notebook widget on the page.
         let nb = $('div.notebook-widget').first()
         if (nb.length) {
-            let item = $('#' + nb.attr('aria-activedescendant'))
-            this._set_focus(item)
+            this._set_focus(nb.find('.notebook-switcher a[aria-selected="true"]'))
         }
     }
 
