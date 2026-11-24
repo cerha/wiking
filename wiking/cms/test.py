@@ -229,8 +229,17 @@ class TestLogin(_SiteTest):
 
     def test_invalid_password(self):
         response = self._login(self.LOGIN, 'invalid password')
+        assert response.status_int == 401
         assert not self._logged_in(response)
-        assert 'Invalid login!' in response
+        # The message has no ARIA role, as some screen readers announce alerts
+        # present on page load on their own.  It is announced together with
+        # the login field, which is focused (see lcg.Landing in JavaScript).
+        message = response.html.select_one('#messages .message')
+        assert message.get_text(strip=True) == 'Invalid login!'
+        assert 'error' in message['class']
+        assert not response.html.select('#messages [role]')
+        login, = _inputs(self, response, 'login')
+        assert self._attribute(login, 'autofocus') is not None
 
     def test_logout(self):
         self._login(self.LOGIN, self.PASSWORD)
@@ -313,6 +322,30 @@ class TestRegistration(_SiteTest):
 
     def _state(self):
         return self.query("select state from users where login = %s", (self.NEW_LOGIN,))[0][0]
+
+    def test_validation_errors(self):
+        form = self._find_form(self._get_follow('/_registration?action=insert'),
+                               fields=('firstname', 'surname', 'email', 'login'))
+        response = self._submit_form(form, status='*')
+        html = response.html
+        # The summary of errors has no ARIA role (see 'test_invalid_password'),
+        # it is announced together with the focused element.
+        summary = html.select_one('.errors')
+        assert summary.get('data-lcg-announce') == 'alert'
+        assert summary.get('role') is None
+        errors = summary.select('a')
+        assert errors
+        for link in errors:
+            # Each error is one link with the field label and the message, so
+            # that screen readers read it as one item.
+            assert link.get_text().startswith(link.strong.get_text() + ': ')
+            message = link.select_one('span[id]')
+            # The invalid field is described by the error message.
+            field = html.find(id=link['href'][1:])
+            assert field.get('aria-invalid') == 'true'
+            assert field.get('aria-describedby').split()[0] == message['id']
+        messages = [link.select_one('span[id]').get_text() for link in errors]
+        assert 'Empty value (this field is mandatory)' in messages
 
     def test_registration(self):
         uri = self._register()
