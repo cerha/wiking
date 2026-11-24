@@ -397,18 +397,25 @@ wiking.MainMenu = class extends lcg.FoldableTree {
     }
 
     _cmd_quit(event, item) {
-        // Leave the menu to the main content of the page.  Collapse the expanded
-        // top level items (the dropdowns on a wide screen) and close the menu on
-        // a narrow screen, so that it appears as before entering it.
+        // Leave the menu.  Collapse the expanded top level items (the dropdowns
+        // on a wide screen) and close the menu on a narrow screen, so that it
+        // appears as before entering it.  On a narrow screen, the focus returns
+        // to the menu button, which opened the menu, as usual for a menu
+        // button.  On a wide screen, the menu bar is a part of the page, so the
+        // focus moves on to the main content of the page.
         this.items.forEach(x => {
             if (x.closest('li').hasClass('expanded')) {
                 this._collapse_item(x)
             }
         })
-        if (this._collapsed_to_button() && this.element.hasClass('expanded')) {
-            this._close_main_menu()
+        if (this._collapsed_to_button()) {
+            if (this.element.hasClass('expanded')) {
+                this._close_main_menu()
+            }
+            this._set_focus(this._menu_button)
+        } else {
+            this._set_focus($('#main-heading'))
         }
-        this._set_focus($('#main-heading'))
     }
 
 }

@@ -25,6 +25,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   VoiceOver in Safari announces them also without reading the page
   automatically.  They no longer have the roles `alert` and `status`, which
   some screen readers announce on page load on their own (LCG).
+- Escape in the main menu on a narrow screen closes the menu and returns the
+  focus to the menu button, which opened it (it went to the main heading).
 
 ### Development
 - Requires the next release of LCG (`lcg.landing`) and the next release of

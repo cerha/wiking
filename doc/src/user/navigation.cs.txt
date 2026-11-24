@@ -135,7 +135,8 @@ Kompletní přehled funkce kláves v nabídce:
   * *Shift + šipka nahoru* - Přejdi na předchozí viditelnou položku na stejné
     úrovni (nezanořuj se do podpoložek i když jsou rozbalené).
   * *Enter* - Potvrdit přepnutí do odpovídající části aplikace.
-  * *Escape* - Vyskočit z nabídky na hlavní obsah stránky.
+  * *Escape* - Vyskočit z nabídky na hlavní obsah stránky.  Na úzké obrazovce
+    nabídku zavřít a vrátit se na tlačítko, kterým byla otevřena.
 
 /Poznámka pro uživatele VoiceOveru:/ V odečítači VoiceOver funguje popsané
 ovládání klávesami správně pouze pokud je vypnut režim rychlé navigace.  Rychlá

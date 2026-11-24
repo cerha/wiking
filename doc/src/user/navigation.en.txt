@@ -141,7 +141,8 @@ Complete overview of menu keyboard shortcuts:
   * *Shift + arrow up* - Move to the previous item of the same level
     (don't dive to submenus even if unfolded).
   * *Enter* - Invoke the current item.
-  * *Escape* - Jump out of the menu to the main content of the page.
+  * *Escape* - Jump out of the menu to the main content of the page.  On a
+    narrow screen, close the menu and return to the button which opened it.
 
 /Note for VoiceOver users:/ These shortcuts work correctly in VoiceOver only
 when the quick navigation mode is off.  Quick navigation can be switched on and
