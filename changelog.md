@@ -16,6 +16,8 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   record (such as `?action=view` without the key) results in "Item Not Found"
   (404) instead of an internal server error.  The page title of error pages
   names the error instead of the menu item of the requested URI.
+- The forgotten password form submitted empty reports an error instead of
+  just being displayed again.
 
 #### Accessibility
 - Ctrl+Shift+M moves the focus to the current item of the main menu, opening
@@ -31,6 +33,9 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   some screen readers announce on page load on their own (LCG).
 - Escape in the main menu on a narrow screen closes the menu and returns the
   focus to the menu button, which opened it (it went to the main heading).
+- The field of the forgotten password form is focused and marked as invalid
+  when the submitted query is empty or doesn't match any account, so that
+  screen readers announce it together with the error message.
 
 ### Development
 - Requires the next release of LCG (`lcg.landing`) and the next release of

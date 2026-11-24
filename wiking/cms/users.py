@@ -1320,6 +1320,9 @@ class Users(UserManagementModule, CachingPytisModule):
                                            "within %d minutes to be able reset your password.",
                                            expiry_minutes)))
         uid, query = req.param('uid'), req.param('query')
+        # The query field is marked as invalid and focused (to be announced together
+        # with the error message) when the submitted query is empty or doesn't match.
+        invalid = False
         if uid or query:
             if uid:
                 try:
@@ -1405,6 +1408,10 @@ class Users(UserManagementModule, CachingPytisModule):
                         raise wiking.Redirect(req.uri(), action='reset_password', sent='1')
             else:
                 req.message(_("No user account for your query."), req.ERROR)
+                invalid = True
+        elif req.has_param('query'):
+            req.message(_("Enter your login name or e-mail address."), req.ERROR)
+            invalid = True
 
         class PasswordResetForm(lcg.Content):
 
@@ -1417,7 +1424,8 @@ class Users(UserManagementModule, CachingPytisModule):
                                      ids.query)),
                     g.div((
                         g.input(name='query', value=req.param('query') or req.param('login'),
-                                id=ids.query, tabindex=0, size=60, autocomplete='username'),
+                                id=ids.query, tabindex=0, size=60, autocomplete='username',
+                                aria_invalid='true' if invalid else None, autofocus=invalid),
                         g.noescape('&nbsp;'),
                         # Translators: Button name. Computer terminology. Use an appropriate
                         # term common for submitting forms in a computer application.

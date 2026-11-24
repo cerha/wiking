@@ -417,6 +417,24 @@ class TestPasswordReset(_SiteTest):
         assert not self._logged_in(self._login(self.LOGIN, self.PASSWORD))
         assert self._logged_in(self._login(self.LOGIN, self.NEW_PASSWORD))
 
+    @pytest.mark.parametrize(('query', 'message'), (
+        ('', 'Enter your login name or e-mail address.'),
+        ('wiking-test-nonexistent', 'No user account for your query.'),
+    ))
+    def test_invalid_query(self, query, message):
+        response = self._get_follow('/_registration?action=reset_password')
+        query_field, = _inputs(self, response, 'query')
+        assert self._attribute(query_field, 'aria-invalid') is None
+        form = self._find_form(response, fields=('query',))
+        self._set_field(form, 'query', query)
+        response = self._submit_form(form)
+        assert message in response
+        assert not self.mail
+        # The field is focused to be announced together with the message.
+        query_field, = _inputs(self, response, 'query')
+        assert self._attribute(query_field, 'aria-invalid') == 'true'
+        assert self._attribute(query_field, 'autofocus') is not None
+
 
 class TestAuthorization(_SiteTest):
     """Test that the state of the account controls the access to the site."""

@@ -3588,6 +3588,10 @@ msgstr ""
 msgid "No user account for your query."
 msgstr "Žádný uživatelský účet neodpovídá zadání"
 
+#: ../wiking/cms/users.py:1413
+msgid "Enter your login name or e-mail address."
+msgstr "Zadejte přihlašovací jméno nebo e-mailovou adresu."
+
 #: ../wiking/cms/users.py:1387
 msgid "Enter your login name or e-mail address"
 msgstr "Zadejte své přihlašovací jméno, nebo e-mailovou adresu"
