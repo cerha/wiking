@@ -213,12 +213,19 @@ class Handler:
         return node
 
     def _serve_document(self, req, document, status_code=200):
-        """Serve a document using the Wiking exporter."""
+        """Serve a document using the Wiking exporter.
+
+        The page title of an error document (as indicated by 'status_code') is
+        the document title, which names the error, rather than the title of
+        the menu item of the requested URI (see '_build()').
+
+        """
         lang = document.lang() or req.preferred_language(raise_error=False) or 'en'
         layout = document.layout() or self._exporter.Layout.DEFAULT
         node = self._build(req, document, lang)
         context = self._exporter.context(node, lang, sec_lang=document.sec_lang(),
-                                         req=req, layout=layout)
+                                         req=req, layout=layout,
+                                         title=document.title() if status_code >= 400 else None)
         exported = self._exporter.export(context)
         # exported, t1, t2 = timeit(self._exporter.export, context)
         # log(OPERATIONAL, "Document exported in %.1f ms (%.1f ms CPU):" %

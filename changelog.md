@@ -12,6 +12,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 - Fixed validation of dates and numbers in forms when none of the languages
   preferred by the user is supported by the application.  The values were
   validated in a different format than they were displayed in.
+- An action working with a record requested without referring to an existing
+  record (such as `?action=view` without the key) results in "Item Not Found"
+  (404) instead of an internal server error.  The page title of error pages
+  names the error instead of the menu item of the requested URI.
 
 #### Accessibility
 - Ctrl+Shift+M moves the focus to the current item of the main menu, opening

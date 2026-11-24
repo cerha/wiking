@@ -63,13 +63,14 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
 
     class Context(lcg.HtmlExporter.Context):
 
-        def _init_kwargs(self, req=None, layout='default', **kwargs):
+        def _init_kwargs(self, req=None, layout='default', title=None, **kwargs):
             super()._init_kwargs(
                 timezone=req.timezone(), default_timezone=wiking.cfg.default_timezone, **kwargs
             )
             assert layout in pytis.util.public_attr_values(self._exporter.Layout), layout
             self._req = req
             self._layout = layout
+            self._title = title
             node = top_node = self.node()
             root = node.root()
             while top_node and top_node.parent() and top_node.parent() is not root:
@@ -108,6 +109,16 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
         def layout(self):
             """Return the current export layout as one of 'Exporter.Layout' constants."""
             return self._layout
+
+        def title(self):
+            """Return the page title overriding the node title or None.
+
+            The page title is normally the title of the current node (the title
+            of the corresponding menu item), but it may be overridden by the
+            constructor argument 'title' (such as for error pages).
+
+            """
+            return self._title
 
     class Layout:
         """Enumeration of output document layout styles."""
@@ -266,7 +277,8 @@ class Exporter(lcg.StyledHtmlExporter, lcg.HtmlExporter):
         return content
 
     def _title(self, context):
-        return context.node().title() + ' - ' + context.application.site_title(context.req())
+        return ((context.title() or context.node().title()) + ' - ' +
+                context.application.site_title(context.req()))
 
     def _top_content(self, context):
         content = context.application.top_content(context.req())

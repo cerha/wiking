@@ -19,6 +19,7 @@
 """Definition of the basic Wiking module classes."""
 
 import datetime
+import inspect
 import os
 import re
 import types
@@ -169,9 +170,10 @@ class ActionHandler(RequestHandler):
     it may also require additional arguments.  The dictionary of additional
     arguments is constructed by the method '_action_args()' depending on the
     request.  When the request doesn't provide the information needed to
-    construct all the arguments for the action, the action call will
-    automatically fail.  This approach may be legally used to make sure that
-    the request contains all the necessary information for calling the action.
+    construct all the arguments for the action, 'NotFound' is raised (such as
+    when an action working with a record is requested without referring to an
+    existing record).  This approach may be legally used to make sure that the
+    request contains all the necessary information for calling the action.
 
     If the request parameter 'action' is not defined, the method
     '_default_action()' will be used to find out which action should be used.
@@ -196,9 +198,21 @@ class ActionHandler(RequestHandler):
         return False
 
     def _handle(self, req, action, **kwargs):
-        """Perform action authorization and call the action method."""
+        """Perform action authorization and call the action method.
+
+        Raise 'NotFound' if the arguments don't match the action method's
+        signature (see the class docstring).  This is checked before
+        authorization, so that the authorization methods may rely on the
+        presence of the arguments required by the action.
+
+        """
+        method = getattr(self, 'action_' + action, None)
+        if method is not None:
+            try:
+                inspect.signature(method).bind(req, **kwargs)
+            except TypeError:
+                raise NotFound()
         self._authorize(req, action=action, **kwargs)
-        method = getattr(self, 'action_' + action)
         return method(req, **kwargs)
 
     def handle(self, req):

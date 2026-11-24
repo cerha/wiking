@@ -370,6 +370,14 @@ class TestUserRoles(_SiteTest):
                           (self.uid, self.ASSIGNED_ROLE)) == [(self.ASSIGNED_ROLE,)]
         assert self.ASSIGNED_ROLE in self._get_follow(uri)
 
+    def test_missing_record(self):
+        # An action working with a record requested without referring to a
+        # record is not an internal error, but a missing page.  The page title
+        # names the error, not the menu item of the requested URI.
+        assert self._logged_in(self._login(self.LOGIN, self.PASSWORD))
+        response = self._get('/_wmi/users/Users?action=view&id=-1', status=404)
+        assert self._search(response, r'<title>Item Not Found - ')
+
 
 class TestPasswordReset(_SiteTest):
     """Test the reset of a forgotten password."""
