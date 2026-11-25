@@ -22,7 +22,7 @@ import sqlalchemy
 
 import pytis.data.gensqlalchemy as sql
 import pytis.data as pd
-from pytis.data.dbdefs import and_, or_, coalesce, func, ival, null, select, stype, sval
+from pytis.data.dbdefs import and_, or_, coalesce, func, ival, null, stype, sval
 from .wiking_db import Base_CachingTable, CommonAccesRights
 
 current_timestamp_0 = sqlalchemy.sql.functions.Function('current_timestamp', ival(0))
@@ -284,12 +284,12 @@ class cms_v_role_members(CommonAccesRights, SQLView):
         m = sql.t.role_members.alias('m')
         r = sql.t.roles.alias('r')
         u = sql.t.users.alias('u')
-        return select([
+        return sql.select(
             m,
             r.c.name.label('role_name'),
             u.c.user_.label('user_name'),
             u.c.login.label('user_login'),
-        ]).select_from(
+        ).select_from(
             m
             .join(r, r.c.role_id == m.c.role_id)
             .join(u, m.c.uid == u.c.uid)
@@ -408,12 +408,13 @@ class cms_v_session_history(CommonAccesRights, SQLView):
     def query(cls):
         h = sql.t.cms_session_history.alias('h')
         u = sql.t.users.alias('u')
-        return select(list(h.c) + [
+        return sql.select(
+            h,
             u.c.login,
             u.c.user_.label('user'),
             sqlalchemy.cast(h.c.end_time == null, sqlalchemy.Boolean()).label('active'),
             (coalesce(h.c.end_time, func.now()) - h.c.start_time).label('duration'),
-        ]).select_from(
+        ).select_from(
             h.outerjoin(u, u.c.uid == h.c.uid)
         )
 
@@ -517,7 +518,7 @@ class cms_v_pages(CommonAccesRights, SQLView):
         t = sql.t.cms_page_texts.alias('t')
         cu = sql.t.users.alias('cu')
         ou = sql.t.users.alias('ou')
-        return select([
+        return sql.select(
             (stype(p.c.page_id) + sval('.') + lang.c.lang).label('page_key'),
             p.c.site, p.c.kind, lang.c.lang,
             p.c.page_id, p.c.identifier, p.c.parent, p.c.modname,
@@ -534,7 +535,7 @@ class cms_v_pages(CommonAccesRights, SQLView):
             cu.c.user_.label('creator_name'),
             ou.c.login.label('owner_login'),
             ou.c.user_.label('owner_name'),
-        ]).select_from(
+        ).select_from(
             p
             .join(lang, ival(1) == 1)  # cross join
             .outerjoin(t, and_(t.c.page_id == p.c.page_id,
@@ -557,7 +558,7 @@ class cms_v_pages(CommonAccesRights, SQLView):
             ),
             texts.insert().from_select(
                 texts.c,
-                select(*[
+                sql.select(*[
                     pages.c.page_id if c.name == 'page_id' else
                     # The application doesn't pass 'parents_published' (it is a
                     # read only field), so it must be derived from the parent
@@ -587,7 +588,7 @@ class cms_v_pages(CommonAccesRights, SQLView):
         texts = sql.t.cms_page_texts
         new = self._reference('new')
         old = self._reference('old')
-        published = select(
+        published = sql.select(
             pages.c.page_id, texts.c.lang,
             func.cms_page_tree_published(pages.c.parent, texts.c.lang).label('parents_published')
         ).select_from(pages.join(texts, texts.c.page_id == pages.c.page_id)).alias('published')
@@ -624,10 +625,13 @@ class cms_v_pages(CommonAccesRights, SQLView):
             # Insert texts if they didn't exist for given page in given lang.
             texts.insert().from_select(
                 texts.c,
-                select(*[
+                sql.select(*[
                     getattr(old if c.name == 'page_id' else new, c.name) for c in texts.c
                 ]).where(and_(
-                    new.lang.not_in(select(texts.c.lang).select_from(texts).where(texts.c.page_id==old.page_id)),
+                    new.lang.not_in(
+                        sql.select(texts.c.lang).select_from(texts)
+                        .where(texts.c.page_id == old.page_id)
+                    ),
                     func.coalesce(new.title, new.description, new.content,
                                   new._title, new._description, new._content) != null,
                 ))
@@ -671,7 +675,7 @@ class cms_v_page_history(CommonAccesRights, SQLView):
     def query(cls):
         h = sql.t.cms_page_history.alias('h')
         u = sql.t.users.alias('u')
-        return select([
+        return sql.select(
             h,
             u.c.user_.label('user'),
             u.c.login,
@@ -679,7 +683,7 @@ class cms_v_page_history(CommonAccesRights, SQLView):
             (stype(h.c.inserted_lines) + sval(' / ') +
              stype(h.c.changed_lines) + sval(' / ') +
              stype(h.c.deleted_lines)).label('changes'),
-        ]).select_from(
+        ).select_from(
             h.join(u, h.c.uid == u.c.uid)
         )
     insert_order = (cms_page_history,)
@@ -760,7 +764,7 @@ class cms_v_page_attachments(CommonAccesRights, SQLView):
         a = sql.t.cms_page_attachments.alias('a')
         lang = sql.t.cms_languages.alias('l')
         t = sql.t.cms_page_attachment_texts.alias('t')
-        return select([
+        return sql.select(
             (stype(a.c.attachment_id) + sval('.') + lang.c.lang).label('attachment_key'),
             lang.c.lang,
             a.c.attachment_id, a.c.page_id, t.c.title, t.c.description,
@@ -769,7 +773,7 @@ class cms_v_page_attachments(CommonAccesRights, SQLView):
             a.c.thumbnail, a.c.thumbnail_size, a.c.thumbnail_width, a.c.thumbnail_height,
             a.c.in_gallery, a.c.listed, a.c.author, a.c.location, a.c.width, a.c.height,
             a.c.created, a.c.last_modified,
-        ]).select_from(
+        ).select_from(
             a
             .join(lang, ival(1) == 1)  # cross join
             .outerjoin(t, and_(a.c.attachment_id == t.c.attachment_id,
@@ -905,10 +909,11 @@ class cms_v_publications(CommonAccesRights, SQLView):
         pages = sql.t.cms_v_pages.alias('pages')
         publications = sql.t.cms_publications.alias('publications')
         attachments = sql.t.cms_page_attachments.alias('attachments')
-        return select(
-            cls._exclude(pages, pages.c.page_id) +
-            cls._exclude(publications) +
-            [attachments.c.filename.label('cover_image_filename')]
+        return sql.select(
+            pages,
+            publications,
+            attachments.c.filename.label('cover_image_filename'),
+            exclude=(pages.c.page_id,),
         ).select_from(
             pages
             .join(publications, publications.c.page_id == pages.c.page_id)
@@ -927,7 +932,7 @@ class cms_v_publications(CommonAccesRights, SQLView):
             }),
             publications.insert().from_select(
                 publications.c,
-                select([
+                sql.select(*[
                     c if hasattr(vpages.c, c.name) else getattr(new, c.name) for c in publications.c
                 ]).select_from(
                     pages
@@ -938,7 +943,7 @@ class cms_v_publications(CommonAccesRights, SQLView):
                 )),
             ).returning(*[
                 (stype(publications.c.page_id) + sval('.') +
-                 select(func.min(texts.c.lang)).select_from(texts).where(
+                 sql.select(func.min(texts.c.lang)).select_from(texts).where(
                      texts.c.page_id == publications.c.page_id
                  ).as_scalar()).label(c.name)
                 if c.name == 'page_key' else
@@ -1004,9 +1009,9 @@ class cms_v_publication_exports(CommonAccesRights, SQLView):
     @classmethod
     def query(cls):
         exports = sql.t.cms_publication_exports.alias('e')
-        return select(
-            list(exports.c) +
-            [(stype(exports.c.page_id) + sval('.') + exports.c.lang).label('page_key')],
+        return sql.select(
+            exports,
+            (stype(exports.c.page_id) + sval('.') + exports.c.lang).label('page_key'),
         ).select_from(
             exports
         )
@@ -1039,11 +1044,11 @@ class cms_v_news(CommonAccesRights, SQLView):
     def query(cls):
         n = sql.t.cms_news.alias('n')
         u = sql.t.users.alias('u')
-        return select([
+        return sql.select(
             n,
             u.c.user_.label('author_name'),
             u.c.login.label('author_login'),
-        ]).select_from(
+        ).select_from(
             n.join(u, n.c.author == u.c.uid)
         )
     insert_order = (cms_news,)
@@ -1096,11 +1101,11 @@ class cms_v_planner(CommonAccesRights, SQLView):
     def query(cls):
         p = sql.t.cms_planner.alias('p')
         u = sql.t.users.alias('u')
-        return select([
+        return sql.select(
             p,
             u.c.user_.label('author_name'),
             u.c.login.label('author_login'),
-        ]).select_from(
+        ).select_from(
             p.join(u, p.c.author == u.c.uid)
         )
     insert_order = (cms_planner,)
@@ -1166,11 +1171,12 @@ class cms_v_newsletter_subscription(CommonAccesRights, SQLView):
     def query(cls):
         s = sql.t.cms_newsletter_subscription.alias('s')
         u = sql.t.users.alias('u')
-        return select(
-            cls._exclude(s, s.c.email) +
-            [coalesce(s.c.email, u.c.email).label('email'),
-             u.c.user_.label('user_name'),
-             u.c.login.label('user_login')],
+        return sql.select(
+            s,
+            coalesce(s.c.email, u.c.email).label('email'),
+            u.c.user_.label('user_name'),
+            u.c.login.label('user_login'),
+            exclude=(s.c.email,),
         ).select_from(
             s.outerjoin(u, s.c.uid == u.c.uid)
         )
@@ -1267,9 +1273,9 @@ class cms_v_panels(CommonAccesRights, SQLView):
     def query(cls):
         cms_panels = sql.t.cms_panels
         cms_pages = sql.t.cms_pages
-        return select([
+        return sql.select(
             cms_panels, cms_pages.c.modname, cms_pages.c.read_role_id,
-        ]).select_from(
+        ).select_from(
             cms_panels.outerjoin(cms_pages, cms_panels.c.page_id == cms_pages.c.page_id)
         )
     insert_order = (cms_panels,)
@@ -1399,9 +1405,9 @@ class cms_v_system_text_labels(CommonAccesRights, SQLView):
     def query(cls):
         labels = sql.t.cms_system_text_labels
         languages = sql.t.cms_languages
-        return select([
+        return sql.select(
             labels.c.label, labels.c.site, languages.c.lang,
-        ]).select_from(
+        ).select_from(
             labels, languages
         )
 
@@ -1413,11 +1419,11 @@ class cms_v_system_texts(CommonAccesRights, SQLView):
     def query(cls):
         labels = sql.t.cms_v_system_text_labels
         texts = sql.t.cms_system_texts
-        return select([
+        return sql.select(
             (labels.c.label + sval(':') + labels.c.site + sval(':') + labels.c.lang)
             .label('text_id'),
             labels.c.label, labels.c.site, labels.c.lang, texts.c.description, texts.c.content,
-        ]).select_from(
+        ).select_from(
             labels.outerjoin(texts, and_(labels.c.lang == texts.c.lang,
                                          labels.c.label == texts.c.label,
                                          labels.c.site == texts.c.site))
@@ -1477,10 +1483,10 @@ class cms_v_emails(CommonAccesRights, SQLView):
         el = sql.c.cms_email_labels
         lang = sql.c.cms_languages
         e = sql.c.cms_emails
-        return select([
+        return sql.select(
             (el.label + sval(':') + lang.lang).label('text_id'),
             el.label, lang.lang, e.description, e.subject, e.cc, e.content,
-        ]).select_from(
+        ).select_from(
             sql.t.cms_email_labels,
             sql.t.cms_languages.outerjoin(sql.t.cms_emails)
         ).where(
