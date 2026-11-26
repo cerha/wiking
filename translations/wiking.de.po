@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 0.4\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-05 17:08+0100\n"
+"POT-Creation-Date: 2026-11-26 22:32+0100\n"
 "PO-Revision-Date: 2019-09-20 11:28+0200\n"
 "Last-Translator: Pavel Vohnout <vohnout@officehouse.cz>\n"
 "Language-Team: German <wiking@lists.freebsoft.org>\n"
@@ -42,47 +42,47 @@ msgstr ""
 
 #. Website idiom. This is followed by information on the underlying software
 #. tools.  Means: This website runs on [...this and that software...].
-#: ../wiking/application.py:508
+#: ../wiking/application.py:519
 msgid "Powered by"
 msgstr "Betrieben in"
 
-#: ../wiking/application.py:524
+#: ../wiking/application.py:535
 msgid "Accessibility Statement"
 msgstr "Zugriffserklärung"
 
 #. Heading of webpage left side hierarchical navigation
 #. menu containing a list of links to pages in this web section
-#: ../wiking/application.py:533
+#: ../wiking/application.py:544
 msgid "In this section:"
 msgstr "In dieser Sektion:"
 
-#: ../wiking/application.py:537
+#: ../wiking/application.py:548
 msgid "Local navigation"
 msgstr "Navigation dieser Sektion"
 
-#: ../wiking/application.py:573
+#: ../wiking/application.py:584
 msgid "Privacy policy"
 msgstr ""
 
-#: ../wiking/application.py:582
+#: ../wiking/application.py:593
 msgid "Contact:"
 msgstr "Kontakt:"
 
-#: ../wiking/configuration.py:353
+#: ../wiking/configuration.py:367
 msgid "Webmaster's e-mail address"
 msgstr ""
 
-#: ../wiking/configuration.py:364
+#: ../wiking/configuration.py:378
 msgid "Default sender address"
 msgstr ""
 
 #. ``Force'' means ,,do not allow otherwise'',
 #. sentence in imperative followed by a checkbox.
-#: ../wiking/configuration.py:382
+#: ../wiking/configuration.py:396
 msgid "Force HTTPS login"
 msgstr ""
 
-#: ../wiking/configuration.py:383
+#: ../wiking/configuration.py:397
 msgid ""
 "If enabled, the login form will always be redirected to an HTTPS address to "
 "ensure the security of the submitted credentials.  This, however, requires "
@@ -90,16 +90,16 @@ msgid ""
 "and pass them to Wiking."
 msgstr ""
 
-#: ../wiking/configuration.py:390 ../wiking/configuration.py:395
+#: ../wiking/configuration.py:404 ../wiking/configuration.py:409
 msgid "Allow HTTP authentication"
 msgstr ""
 
 #. Site means a webpage or web application.
-#: ../wiking/configuration.py:502
+#: ../wiking/configuration.py:516
 msgid "Site title"
 msgstr ""
 
-#: ../wiking/configuration.py:503
+#: ../wiking/configuration.py:517
 msgid ""
 "Site title is a short and (hopefully) unique title of the whole website. It "
 "will appear at the top of every page."
@@ -107,11 +107,11 @@ msgstr ""
 
 #. Site means a webpage or web application.
 #. Subtitle as in ,,title -- subtitle''.
-#: ../wiking/configuration.py:510
+#: ../wiking/configuration.py:524
 msgid "Site subtitle"
 msgstr ""
 
-#: ../wiking/configuration.py:511
+#: ../wiking/configuration.py:525
 msgid ""
 "Site subtitle is an optional more descriptive title of the website.  It will "
 "appear at the top of every page together with site title, but where brevity "
@@ -119,18 +119,18 @@ msgid ""
 msgstr ""
 
 #. Web page or web application specific image.
-#: ../wiking/configuration.py:518
+#: ../wiking/configuration.py:532
 msgid "Site icon"
 msgstr ""
 
-#: ../wiking/configuration.py:547
+#: ../wiking/configuration.py:561
 msgid "Default language"
 msgstr ""
 
 #. Language negotiation means the process where the server is trying
 #. to find a language that matches with what the users internet browser asks
 #. for.
-#: ../wiking/configuration.py:550
+#: ../wiking/configuration.py:564
 msgid ""
 "Defines the language (lowercase ISO 639-1 Alpha-2 code) to be used when "
 "content language negotiation fails. If not set (which is the default), the "
@@ -148,200 +148,200 @@ msgstr ""
 
 #. Yes/No configuration option label.  Should the "Log in"
 #. button be displayed?
-#: ../wiking/configuration.py:713
+#: ../wiking/configuration.py:728
 msgid "Show login control"
 msgstr ""
 
-#: ../wiking/configuration.py:724
+#: ../wiking/configuration.py:739
 msgid "Show submenu side bar"
 msgstr ""
 
-#: ../wiking/db.py:111
+#: ../wiking/db.py:112
 msgid "Row with this key already exists."
 msgstr ""
 
-#: ../wiking/db.py:113
+#: ../wiking/db.py:114
 msgid "This value already exists.  Enter a unique value."
 msgstr ""
 "Dieser Wert wird bereits verwendet. Geben Sie einen einzigartigen Wert ein."
 
 #. This is about an empty (not filled in) value in a web form. Field means a
 #. form field.
-#: ../wiking/db.py:117
+#: ../wiking/db.py:118
 msgid "Empty value.  This field is mandatory."
 msgstr "Wert hinzufügen. Pflichtposten"
 
 #. This is delete action failure message in a web page.
-#: ../wiking/db.py:120
+#: ../wiking/db.py:121
 msgid "Record couldn't be deleted because other records refer to it."
 msgstr ""
 
 #. Button label for new database record creation (computer terminology).
-#: ../wiking/db.py:176
+#: ../wiking/db.py:177
 msgid "New record"
 msgstr "Neuer Eintrag"
 
 #. Tooltip of new database record creation button (computer terminology).
-#: ../wiking/db.py:178
+#: ../wiking/db.py:179
 msgid "Create a new record"
 msgstr "Neuen Eintrag erstellen"
 
 #. Button label for database record modification (verb in imperative,
 #. computer terminology).
-#: ../wiking/db.py:181
+#: ../wiking/db.py:182
 msgid "Edit"
 msgstr "Korrektur "
 
 #. Tooltip of database record modification button (computer terminology)
-#: ../wiking/db.py:183
+#: ../wiking/db.py:184
 msgid "Modify the record"
 msgstr "Eintrag ändern"
 
 #. Button label for database record display (verb in imperative).
-#: ../wiking/db.py:185
+#: ../wiking/db.py:186
 msgid "View"
 msgstr ""
 
 #. Tooltip of database record display button (computer terminology)
-#: ../wiking/db.py:187
+#: ../wiking/db.py:188
 #, fuzzy
 msgid "Display the record"
 msgstr "Eintrag ändern"
 
 #. Button label for database record deletion (verb in imperative,
 #. computer terminology).
-#: ../wiking/db.py:190
+#: ../wiking/db.py:191
 msgid "Remove"
 msgstr "Löschen"
 
 #. Tooltip of database record deletion button (computer terminology).
-#: ../wiking/db.py:192
+#: ../wiking/db.py:193
 msgid "Remove the record permanently"
 msgstr "Eintrag endgültig entfernen"
 
 #. Prompt before database record deletion (computer terminology).
-#: ../wiking/db.py:194
+#: ../wiking/db.py:195
 msgid "Please, confirm removing the record permanently."
 msgstr "Bestätigen Sie bitte, dass der Eintrag endgültig gelöscht werden soll."
 
 #. Button label for database record copying (verb in imperative,
 #. computer terminology).
-#: ../wiking/db.py:197
+#: ../wiking/db.py:198
 msgid "Copy"
 msgstr ""
 
 #. Tooltip of database record copy button (computer terminology).
-#: ../wiking/db.py:199
+#: ../wiking/db.py:200
 msgid "Create new record initialized by values of this record"
 msgstr ""
 
 #. Button label for returning from a single record view to the listing of all
 #. database records (computer terminology).
-#: ../wiking/db.py:202
+#: ../wiking/db.py:203
 msgid "Back to list"
 msgstr ""
 
 #. Tooltip of a button for returning from a single record view to the
 #. listing of all records (computer terminology).
-#: ../wiking/db.py:205
+#: ../wiking/db.py:206
 msgid "Back to the list of all records"
 msgstr "Zurück zum Auszug aller Einträge "
 
 #. Button label (verb in imperative, computer terminology).
-#: ../wiking/db.py:207
+#: ../wiking/db.py:208
 msgid "Export"
 msgstr ""
 
 #. Button tooltip.  Don't translate `CSV', it is an
 #. internationally recognized computer abbreviation.
-#: ../wiking/db.py:210
+#: ../wiking/db.py:211
 msgid "Export the listing into a CSV format"
 msgstr ""
 
 #. Message displayed after new database record creation (computer terminology).
-#: ../wiking/db.py:212
+#: ../wiking/db.py:213
 msgid "New record was successfully inserted."
 msgstr "Der neue Eintrag wurde erfolgreich angelegt"
 
 #. Message displayed after a database record modification (computer
 #. terminology).
-#: ../wiking/db.py:214
+#: ../wiking/db.py:215
 msgid "The record was successfully updated."
 msgstr "Eintrag wurde erfolgreich aktualisiert."
 
 #. Message displayed after a database record deletion (computer terminology).
-#: ../wiking/db.py:216
+#: ../wiking/db.py:217
 msgid "The record was deleted."
 msgstr "Eintrag wurde gelöscht."
 
-#: ../wiking/db.py:494
+#: ../wiking/db.py:498
 msgid "Unable to perform a database operation:"
 msgstr ""
 
 #. RSS channel is a computer idiom, see Wikipedia.
-#: ../wiking/db.py:2528 ../wiking/db.py:2686
+#: ../wiking/db.py:2661 ../wiking/db.py:2860
 msgid "An RSS channel is available for this section:"
 msgstr "Für diese Sektion steht auch der RSS-Kanal zur Verfügung:"
 
 #. RSS channel is a computer idiom, see Wikipedia.  Don't translateg 'RSS'.
-#: ../wiking/db.py:2532 ../wiking/db.py:2684
+#: ../wiking/db.py:2665 ../wiking/db.py:2858
 msgid "more about RSS"
 msgstr "Mehr über RSS"
 
-#: ../wiking/db.py:2679
+#: ../wiking/db.py:2853
 #, python-format
 msgid "RSS channel \"%s\""
 msgstr ""
 
-#: ../wiking/db.py:2689
+#: ../wiking/db.py:2863
 #, fuzzy
 msgid "RSS channels are available for this section"
 msgstr "Für diese Sektion steht auch der RSS-Kanal zur Verfügung:"
 
-#: ../wiking/export.py:137
+#: ../wiking/export.py:148
 msgid "Page heading"
 msgstr ""
 
-#: ../wiking/export.py:144
+#: ../wiking/export.py:155
 msgid "Main navigation"
 msgstr "Hauptnavigation"
 
-#: ../wiking/export.py:157
+#: ../wiking/export.py:168
 #, fuzzy
 msgid "Main content"
 msgstr "Inhalt"
 
-#: ../wiking/export.py:170
+#: ../wiking/export.py:181
 msgid "Page footer"
 msgstr ""
 
 #. A label followed by location information in webpage navigation
-#: ../wiking/export.py:284
+#: ../wiking/export.py:296
 msgid "You are here:"
 msgstr "Sie befinden sich hier:"
 
-#: ../wiking/export.py:289
+#: ../wiking/export.py:301
 msgid "Menu"
 msgstr ""
 
-#: ../wiking/export.py:297
+#: ../wiking/export.py:309
 #, fuzzy, python-format
 msgid "Local navigation: %s"
 msgstr "Navigation dieser Sektion"
 
-#: ../wiking/export.py:298
+#: ../wiking/export.py:310
 msgid "Expand/collapse complete menu hierarchy"
 msgstr ""
 
 #. ``RSS channel'' is terminology idiom, see Wikipedia.
 #. The placeholder %s is replaced by channel title.
-#: ../wiking/export.py:350
+#: ../wiking/export.py:362
 #, python-format
 msgid "RSS channel %s"
 msgstr ""
 
 #. Information about last change of a webpage (when and who)
-#: ../wiking/export.py:370
+#: ../wiking/export.py:382
 #, python-format
 msgid "Last change: %(date)s, %(user)s"
 msgstr "Letze Änderung: %(date)s, %(user)s"
@@ -349,96 +349,96 @@ msgstr "Letze Änderung: %(date)s, %(user)s"
 #. Meaning that the system (webpage) does not work now
 #. because we are updating/fixing something but will work again after
 #. the maintaince is finished.
-#: ../wiking/handler.py:254
+#: ../wiking/handler.py:264
 #, fuzzy
 msgid "Maintenance Mode"
 msgstr "Systemwartung "
 
-#: ../wiking/handler.py:255
+#: ../wiking/handler.py:265
 msgid "The system is temporarily down for maintenance."
 msgstr "Es verläuft die Systemwartung"
 
-#: ../wiking/handler.py:309
+#: ../wiking/handler.py:319
 msgid "This URI does not belong to server API."
 msgstr ""
 
-#: ../wiking/handler.py:323
+#: ../wiking/handler.py:333
 #, fuzzy
 msgid "Your password expired."
 msgstr "Gültigkeit des Passworts läuft ab %(date)s."
 
-#: ../wiking/handler.py:324
+#: ../wiking/handler.py:334
 msgid ""
 "Access to the application is now restricted until you change your password."
 msgstr ""
 
-#: ../wiking/modules.py:563
+#: ../wiking/modules.py:590
 msgid "The following modules were successfully reloaded:"
 msgstr "Folgende Module wurden erfolgreich eingelesen:"
 
-#: ../wiking/modules.py:565
+#: ../wiking/modules.py:592
 msgid "Reload"
 msgstr "Einlesen"
 
 #. Short description of a user group purpose.
-#: ../wiking/request.py:1381
+#: ../wiking/request.py:1389
 msgid "Anyone"
 msgstr ""
 
 #. Short description of a user group purpose.
-#: ../wiking/request.py:1384
+#: ../wiking/request.py:1392
 #, fuzzy
 msgid "Any authenticated user"
 msgstr "Aktion erfordert Anmeldung"
 
 #. An error page title
-#: ../wiking/util.py:256
+#: ../wiking/util.py:261
 msgid "Invalid Request"
 msgstr ""
 
-#: ../wiking/util.py:259
+#: ../wiking/util.py:264
 msgid "Invalid request arguments."
 msgstr ""
 
-#: ../wiking/util.py:260
+#: ../wiking/util.py:265
 msgid ""
 "Please, contact the administrator if you got this response after a "
 "legitimate action."
 msgstr ""
 
 #. This is a warning on a webpage which is only accessible for logged in users
-#: ../wiking/util.py:269
+#: ../wiking/util.py:274
 msgid "Authentication required"
 msgstr "Aktion erfordert Anmeldung"
 
 #. Login dialog page title (use a noun).
-#: ../wiking/util.py:318
+#: ../wiking/util.py:323
 msgid "Login"
 msgstr "Anmeldung"
 
 #. An error page title
-#: ../wiking/util.py:333
+#: ../wiking/util.py:338
 msgid "Access Denied"
 msgstr ""
 
-#: ../wiking/util.py:336
+#: ../wiking/util.py:341
 #, python-format
 msgid "The item '%s' is not available."
 msgstr "Posten '%s' nicht verfügbar."
 
-#: ../wiking/util.py:337
+#: ../wiking/util.py:342
 #, fuzzy
 msgid "The item exists on the server, but can not be accessed."
 msgstr ""
 "Der gewünschte Posten existiert auf dem Server, ist aber nicht "
 "veröffentlicht."
 
-#: ../wiking/util.py:356
+#: ../wiking/util.py:361
 #, fuzzy
 msgid "You don't have sufficient privileges for this action."
 msgstr "Sie haben für diese Aktion keine ausreichende Befugnis."
 
-#: ../wiking/util.py:357
+#: ../wiking/util.py:362
 #, fuzzy, python-format
 msgid ""
 "If you are sure that you are logged in under the right account and you "
@@ -450,21 +450,21 @@ msgstr ""
 "E-Mail."
 
 #. Error page title when requesting URI which does not exist on server.
-#: ../wiking/util.py:370
+#: ../wiking/util.py:375
 msgid "Item Not Found"
 msgstr ""
 
 #. The word 'item' is intentionaly very generic,
 #. since it may mean a page, image, streaming video, RSS channel
 #. or anything else.
-#: ../wiking/util.py:378
+#: ../wiking/util.py:383
 #, python-format
 msgid "The item '%s' does not exist on this server or cannot be served."
 msgstr ""
 "Der gewünschte Posten '%s' existiert nicht auf diesem Server und kann nicht "
 "bedient werden."
 
-#: ../wiking/util.py:379
+#: ../wiking/util.py:384
 #, fuzzy, python-format
 msgid ""
 "If you are sure the web address is correct, but are encountering this error, "
@@ -475,27 +475,27 @@ msgstr ""
 "E-Mail."
 
 #. Title of a dialog on a webpage
-#: ../wiking/util.py:392
+#: ../wiking/util.py:397
 msgid "Language selection"
 msgstr "Sprachauswahl"
 
-#: ../wiking/util.py:407
+#: ../wiking/util.py:412
 #, python-format
 msgid ""
 "The resource '%s' is not available in either of the requested languages."
 msgstr ""
 "Der gewünschte Posten '%s' ist in keiner der gewünschten Sprachen verfügbar."
 
-#: ../wiking/util.py:415
+#: ../wiking/util.py:420
 msgid "The available variants are:"
 msgstr "Verfügbare Varianten sind:"
 
-#: ../wiking/util.py:422
+#: ../wiking/util.py:427
 msgid "Your browser is configured to accept only the following languages:"
 msgstr ""
 "Ihre Browser ist so eingestellt, dass er die folgenden Sprachen akzeptiert:"
 
-#: ../wiking/util.py:424
+#: ../wiking/util.py:429
 msgid ""
 "If you want to accept other languages permanently, setup the language "
 "preferences in your browser or contact your system administrator."
@@ -504,121 +504,121 @@ msgstr ""
 "ermöglichen wollen, ändern Sie bitte die Spracheinstellung in Ihrem Browser "
 "oder wenden Sie sich an Ihren Systemverwalter.systému."
 
-#: ../wiking/util.py:439
+#: ../wiking/util.py:444
 msgid "Internal Server Error"
 msgstr ""
 
-#: ../wiking/util.py:511
+#: ../wiking/util.py:516
 msgid ""
 "The server was unable to complete your request due to a technical problem."
 msgstr ""
 
-#: ../wiking/util.py:513
+#: ../wiking/util.py:518
 msgid "We apologize."
 msgstr ""
 
-#: ../wiking/util.py:514
+#: ../wiking/util.py:519
 msgid "The issue has been recorded and we are working towards fixing it."
 msgstr ""
 
-#: ../wiking/util.py:516
+#: ../wiking/util.py:521
 #, python-format
 msgid "Contact the server administrator, %s if you need assistance."
 msgstr ""
 
-#: ../wiking/util.py:531
+#: ../wiking/util.py:536
 msgid "Service Unavailable"
 msgstr ""
 
-#: ../wiking/util.py:535
+#: ../wiking/util.py:540
 msgid ""
 "The requested function is currently unavailable. Try repeating your request "
 "later."
 msgstr ""
 
-#: ../wiking/util.py:540
+#: ../wiking/util.py:545
 #, python-format
 msgid "Please inform the server administrator, %s if the problem persists."
 msgstr ""
 
-#: ../wiking/util.py:1573 ../wiking/util.py:1621
+#: ../wiking/util.py:1578 ../wiking/util.py:1626
 msgid "Invalid login!"
 msgstr ""
 "Der eingegebene Suchbegriff enthält nichts, wonach die Suche möglich ist. "
 
-#: ../wiking/util.py:1615
+#: ../wiking/util.py:1620
 msgid "Enter your login name, please!"
 msgstr "Geben Sie bitte Ihren Benutzernamen ein!"
 
-#: ../wiking/util.py:1618
+#: ../wiking/util.py:1623
 msgid "Enter your password, please!"
 msgstr "Geben Sie bitte Ihr Passwort ein!"
 
-#: ../wiking/util.py:1825
+#: ../wiking/util.py:1830
 #, fuzzy
 msgid "User actions"
 msgstr "Aktion:"
 
-#: ../wiking/util.py:1827
+#: ../wiking/util.py:1832
 #, fuzzy
 msgid "Login and registration"
 msgstr "Registrierung eines neuen Benutzers"
 
 #. Menu item label to display a page with
 #. details of user's account and related actions.
-#: ../wiking/util.py:1842
+#: ../wiking/util.py:1847
 #, fuzzy
 msgid "My user profile"
 msgstr "Gehe zu Ihrem Profil"
 
 #. Menu item label.
-#: ../wiking/util.py:1848
+#: ../wiking/util.py:1853
 #, fuzzy
 msgid "Change my password"
 msgstr "Änderung des Passworts"
 
 #. Menu item label (verb in imperative).
-#: ../wiking/util.py:1851
+#: ../wiking/util.py:1856
 #, fuzzy
 msgid "Log out"
 msgstr "Abmelden"
 
 #. Login button label (verb in imperative).
 #. Login button label - verb in imperative.
-#: ../wiking/util.py:1857 ../wiking/util.py:1909 ../wiking/util.py:2038
+#: ../wiking/util.py:1862 ../wiking/util.py:1914 ../wiking/util.py:2043
 msgid "Log in"
 msgstr "Anmelden"
 
-#: ../wiking/util.py:1857
+#: ../wiking/util.py:1862
 msgid "Log in to an existing user account"
 msgstr ""
 
 #. Link/menu item to create a new
 #. user account to access the website/application.
-#: ../wiking/util.py:1861 ../wiking/util.py:2046
+#: ../wiking/util.py:1866 ../wiking/util.py:2051
 msgid "Register a new user account"
 msgstr ""
 
 #. Link/menu item to restore a forgotten password.
-#: ../wiking/util.py:1864 ../wiking/util.py:2047
+#: ../wiking/util.py:1869 ../wiking/util.py:2052
 #, fuzzy
 msgid "Restore forgotten password"
 msgstr "Haben sie Ihr paswswort vergessen?"
 
 #. Login status info.
-#: ../wiking/util.py:1876
+#: ../wiking/util.py:1881
 msgid "Logged in user:"
 msgstr ""
 
 #. Login panel info. '%(date)s'
 #. is replaced by a concrete date.
-#: ../wiking/util.py:1898
+#: ../wiking/util.py:1903
 #, python-format
 msgid "Your password expires on %(date)s"
 msgstr "Gültigkeit des Passworts läuft ab %(date)s"
 
 #. Login status info.
-#: ../wiking/util.py:1912
+#: ../wiking/util.py:1917
 #, fuzzy
 msgid "User not logged in"
 msgstr "abgemeldet"
@@ -626,61 +626,61 @@ msgstr "abgemeldet"
 #. Label for language selection followed by the
 #. current language name with a selection of other available
 #. language variants.
-#: ../wiking/util.py:1931
+#: ../wiking/util.py:1936
 msgid "Language:"
 msgstr "Sprache:"
 
-#: ../wiking/util.py:1934
+#: ../wiking/util.py:1939
 msgid "Switch the language"
 msgstr ""
 
-#: ../wiking/util.py:1975
+#: ../wiking/util.py:1980
 msgid "Exit the maximized mode."
 msgstr ""
 
-#: ../wiking/util.py:1979
+#: ../wiking/util.py:1984
 msgid "Maximize the main content to the full size of the browser window."
 msgstr ""
 
-#: ../wiking/util.py:2012
+#: ../wiking/util.py:2017
 #, fuzzy
 msgid "Your e-mail address"
 msgstr ""
 "Der eingegebene Suchbegriff enthält nichts, wonach die Suche möglich ist. "
 
-#: ../wiking/util.py:2015
+#: ../wiking/util.py:2020
 msgid "Login name"
 msgstr "Kennwort"
 
-#: ../wiking/util.py:2027
+#: ../wiking/util.py:2032
 msgid "Password"
 msgstr "Passwort"
 
 #. Web form label and message
-#: ../wiking/util.py:2077
+#: ../wiking/util.py:2082
 #, python-format
 msgid "Decryption password for '%s'"
 msgstr ""
 
 #. Web form button.
-#: ../wiking/util.py:2084
+#: ../wiking/util.py:2089
 #, fuzzy
 msgid "Send password"
 msgstr "Passwort"
 
 #. Abbreviation of Central European Summer Time (time zone name
 #. displayed after the time, such as "12:38 CEST").
-#: ../wiking/util.py:2548
+#: ../wiking/util.py:2901
 msgid "CEST"
 msgstr ""
 
 #. Abbreviation of Central European Time (time
 #. zone name displayed after the time, such as "12:38 CET").
-#: ../wiking/util.py:2551
+#: ../wiking/util.py:2904
 msgid "CET"
 msgstr ""
 
-#: ../wiking/util.py:2964
+#: ../wiking/util.py:3317
 #, fuzzy
 msgid "Invalid e-mail address format."
 msgstr ""
@@ -688,24 +688,24 @@ msgstr ""
 
 #. Computer terminology. `gmail.com' is a domain name in email address
 #. `joe@gmail.com'.
-#: ../wiking/util.py:2972 ../wiking/util.py:2980
+#: ../wiking/util.py:3325 ../wiking/util.py:3333
 #, fuzzy
 msgid "Domain not found."
 msgstr "Kein Ergebnis."
 
 #. Computer terminology.  Don't translate the acronym `DNS'.
-#: ../wiking/util.py:2975 ../wiking/util.py:2983
+#: ../wiking/util.py:3328 ../wiking/util.py:3336
 #, python-format
 msgid "Unable to retrieve DNS records: %s"
 msgstr ""
 
-#: ../wiking/util.py:3011
+#: ../wiking/util.py:3364
 #, fuzzy, python-format
 msgid "Invalid e-mail address: %s"
 msgstr ""
 "Der eingegebene Suchbegriff enthält nichts, wonach die Suche möglich ist. "
 
-#: ../wiking/util.py:3013
+#: ../wiking/util.py:3366
 #, python-format
 msgid ""
 "Unable to verify e-mail address: Mail servers for '%s' are temporarily "

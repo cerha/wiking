@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-19 23:58+0200\n"
+"POT-Creation-Date: 2026-11-26 22:32+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Petr Topiarz <topiarz@post.cz>\n"
 "Language-Team: \n"
@@ -15,15 +15,15 @@ msgstr ""
 msgid "Export started..."
 msgstr ""
 
-#: ../javascript/wiking-cms.js:77 ../wiking/cms/cms.py:3147
+#: ../javascript/wiking-cms.js:77 ../wiking/cms/cms.py:3163
 msgid "Warning"
 msgstr ""
 
-#: ../javascript/wiking-cms.js:78 ../wiking/cms/cms.py:3148
+#: ../javascript/wiking-cms.js:78 ../wiking/cms/cms.py:3164
 msgid "Error"
 msgstr ""
 
-#: ../javascript/wiking-cms.js:92 ../wiking/cms/cms.py:3157
+#: ../javascript/wiking-cms.js:92 ../wiking/cms/cms.py:3173
 #, fuzzy
 msgid "Summary"
 msgstr "Mudar palavra-passe"
@@ -33,90 +33,105 @@ msgstr "Mudar palavra-passe"
 msgid "Export finished."
 msgstr "Opções"
 
-#: ../wiking/cms/appl.py:41
+#: ../wiking/cms/appl.py:46
 #, fuzzy
 msgid "Website Administration"
 msgstr "Administrador"
 
-#: ../wiking/cms/appl.py:43
+#: ../wiking/cms/appl.py:48
 #, fuzzy
 msgid "Content Management"
 msgstr "Administração dos utentes"
 
-#: ../wiking/cms/appl.py:50
+#: ../wiking/cms/appl.py:55
 #, fuzzy
 msgid "Enter the Management Interface"
 msgstr "Entra na administração do site"
 
-#: ../wiking/cms/appl.py:53
+#: ../wiking/cms/appl.py:58
 msgid "Leave the Management Interface"
 msgstr "Deixa a administração do site"
 
-#: ../wiking/cms/appl.py:65
+#: ../wiking/cms/appl.py:70
 #, fuzzy
 msgid "Switch to Production Mode"
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/appl.py:67
+#: ../wiking/cms/appl.py:72
 #, fuzzy
 msgid "Switch to Preview Mode"
 msgstr "Anterior"
 
-#: ../wiking/cms/appl.py:73
+#: ../wiking/cms/appl.py:78
 msgid "Edit the Current Page"
 msgstr ""
 
-#: ../wiking/cms/appl.py:77
+#: ../wiking/cms/appl.py:82
 #, fuzzy
 msgid "Create a New Page"
 msgstr "Nova página"
 
-#: ../wiking/cms/appl.py:80
+#: ../wiking/cms/appl.py:85
 #, fuzzy
 msgid "Log in for site administration"
 msgstr "Administrador"
 
-#: ../wiking/cms/appl.py:133
+#: ../wiking/cms/appl.py:138
 #, fuzzy
 msgid "Switching to preview mode"
 msgstr "Anterior"
 
-#: ../wiking/cms/appl.py:135
+#: ../wiking/cms/appl.py:140
 #, fuzzy
 msgid "Switching to production mode"
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/appl.py:186
+#: ../wiking/cms/appl.py:193
 msgid "Welcome to Wiking CMS"
 msgstr ""
 
-#: ../wiking/cms/appl.py:189 ../wiking/cms/cms.py:1548
+#: ../wiking/cms/appl.py:196 ../wiking/cms/cms.py:1558
 #, fuzzy
 msgid "Create a new page"
 msgstr "Nova página"
 
-#: ../wiking/cms/appl.py:192
+#: ../wiking/cms/appl.py:199
 msgid ""
 "There are no published pages. You need to switch to the Preview mode to be "
 "able to access the unpublished pages."
 msgstr ""
 
-#: ../wiking/cms/appl.py:288
+#: ../wiking/cms/appl.py:295
 #, fuzzy
 msgid "Management Interface"
 msgstr "Administração do site"
 
-#: ../wiking/cms/appl.py:335 ../wiking/cms/users.py:1027
+#: ../wiking/cms/appl.py:347 ../wiking/cms/users.py:1052
 #, python-format
 msgid ""
 "User %s is already registered for another site. Please, confirm the account "
 "for this site."
 msgstr ""
 
-#: ../wiking/cms/appl.py:385
+#: ../wiking/cms/appl.py:396
 #, fuzzy
 msgid "New Panel"
 msgstr "Nova página"
+
+#: ../wiking/cms/bulkmailer.py:94
+#, fuzzy, python-format
+msgid "%d e-mails sent."
+msgstr "Modifica os textos de email."
+
+#: ../wiking/cms/bulkmailer.py:96
+#, fuzzy
+msgid "Failures:"
+msgstr "Nome utente"
+
+#: ../wiking/cms/bulkmailer.py:98
+#, fuzzy, python-format
+msgid "Bulk mail report: %s"
+msgstr "Email colectivo"
 
 #: ../wiking/cms/cms.py:94
 #, fuzzy
@@ -131,96 +146,96 @@ msgstr ""
 msgid "Error processing document content."
 msgstr ""
 
-#: ../wiking/cms/cms.py:136
+#: ../wiking/cms/cms.py:139
 msgid "unknown"
 msgstr "desconhecido"
 
 #. Heading and menu title.
-#: ../wiking/cms/cms.py:151
+#: ../wiking/cms/cms.py:154
 msgid "Users"
 msgstr "Utentes"
 
-#: ../wiking/cms/cms.py:152
+#: ../wiking/cms/cms.py:155
 msgid "Manage user accounts, privileges and perform other user related tasks."
 msgstr "Gestir contas de utente, direitos e deveres perante os outros utentes."
 
 #. Heading and menu title. Computer idiom meaning configuration of appearance
 #. (colors, sizes, positions, graphical presentation...).
-#: ../wiking/cms/cms.py:157
+#: ../wiking/cms/cms.py:160
 #, fuzzy
 msgid "Look & Feel"
 msgstr "Aspecto"
 
-#: ../wiking/cms/cms.py:158
+#: ../wiking/cms/cms.py:161
 msgid "Customize the appearance of your site."
 msgstr "Personaliza o aspecto do site."
 
 #. Heading and menu title for configuration.
-#: ../wiking/cms/cms.py:161
+#: ../wiking/cms/cms.py:164
 msgid "Setup"
 msgstr "Configuração"
 
-#: ../wiking/cms/cms.py:162
+#: ../wiking/cms/cms.py:165
 msgid "Edit global properties of your web site."
 msgstr "Modifica a configuração geral do site."
 
 #. Name of a special purpose user group.
-#: ../wiking/cms/cms.py:238
+#: ../wiking/cms/cms.py:241
 msgid "Authenticated approved user"
 msgstr ""
 
 #. Name of a special purpose user group.
-#: ../wiking/cms/cms.py:246
+#: ../wiking/cms/cms.py:249
 msgid "Successfully registered user"
 msgstr ""
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:259
+#: ../wiking/cms/cms.py:262
 #, fuzzy
 msgid "User administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:262
+#: ../wiking/cms/cms.py:265
 #, fuzzy
 msgid "Crypto administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:265
+#: ../wiking/cms/cms.py:268
 #, fuzzy
 msgid "Content administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:268
+#: ../wiking/cms/cms.py:271
 #, fuzzy
 msgid "Settings administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:271
+#: ../wiking/cms/cms.py:274
 #, fuzzy
 msgid "Mail administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:274
+#: ../wiking/cms/cms.py:277
 #, fuzzy
 msgid "Style administrator"
 msgstr "Administrador"
 
 #. Name of a predefined user group.
-#: ../wiking/cms/cms.py:277
+#: ../wiking/cms/cms.py:280
 msgid "Administrator"
 msgstr "Administrador"
 
-#: ../wiking/cms/cms.py:356
+#: ../wiking/cms/cms.py:363
 msgid "Attempting to Access Encrypted Area"
 msgstr ""
 
 #. Record as in `database record'.
-#: ../wiking/cms/cms.py:404
+#: ../wiking/cms/cms.py:411
 msgid "No records."
 msgstr ""
 
@@ -232,7 +247,7 @@ msgstr ""
 msgid "unchecked"
 msgstr ""
 
-#: ../wiking/cms/cms.py:664 ../wiking/cms/cms.py:5509
+#: ../wiking/cms/cms.py:664 ../wiking/cms/cms.py:5514
 msgid "empty value"
 msgstr ""
 
@@ -242,15 +257,15 @@ msgid "The default setting is %s."
 msgstr "O valor de referência é %s."
 
 #. Website heading and menu item
-#: ../wiking/cms/cms.py:676 ../wiking/cms/cms.py:704
+#: ../wiking/cms/cms.py:669 ../wiking/cms/cms.py:698
 msgid "Basic Configuration"
 msgstr "Configurações básicas"
 
-#: ../wiking/cms/cms.py:677
+#: ../wiking/cms/cms.py:670
 msgid "Edit site configuration."
 msgstr "Editar as configurações do site."
 
-#: ../wiking/cms/cms.py:688
+#: ../wiking/cms/cms.py:682
 msgid ""
 "This address is used as public contact address for your site. It is "
 "displayed at the bottom of each page, in error messages, RSS feeds and so "
@@ -262,7 +277,7 @@ msgstr ""
 "erro, nos canais RSS e afins. Por favor, controle a validade do seu endereço "
 "(as mensagens enviadas são entregues às pessoas competentes)."
 
-#: ../wiking/cms/cms.py:693
+#: ../wiking/cms/cms.py:687
 msgid ""
 "E-mail messages sent by the system, such as automatic notifications, "
 "password reminders, bug-reports etc. will use this sender address. Please "
@@ -275,7 +290,7 @@ msgstr ""
 "responder às mensagens no caso de terem problemas."
 
 #. Label in page order selection.
-#: ../wiking/cms/cms.py:888 ../wiking/cms/cms.py:908
+#: ../wiking/cms/cms.py:897 ../wiking/cms/cms.py:917
 #, fuzzy
 msgid "First"
 msgstr "Nome"
@@ -283,13 +298,13 @@ msgstr "Nome"
 #. Label in page order selection.  %s is replaced by a page
 #. title.  Selecting this item will put the current page in
 #. advance of the named page in the sequential order.
-#: ../wiking/cms/cms.py:893
+#: ../wiking/cms/cms.py:902
 #, python-format
 msgid "Prior to \"%s\""
 msgstr ""
 
 #. Label in page order selection.
-#: ../wiking/cms/cms.py:906
+#: ../wiking/cms/cms.py:915
 msgid "Last"
 msgstr ""
 
@@ -299,53 +314,53 @@ msgstr ""
 #. webpage.  To avoid confusion, we should avoid terms such as "windows",
 #. "frames"
 #. etc. which all have their specific meaning in computer terminology.
-#: ../wiking/cms/cms.py:923
+#: ../wiking/cms/cms.py:932
 msgid "Panels"
 msgstr "Paineis"
 
-#: ../wiking/cms/cms.py:930 ../wiking/cms/cms.py:1374 ../wiking/cms/cms.py:3456
-#: ../wiking/cms/cms.py:4120 ../wiking/cms/cms.py:4316
+#: ../wiking/cms/cms.py:939 ../wiking/cms/cms.py:1386 ../wiking/cms/cms.py:3469
+#: ../wiking/cms/cms.py:4137 ../wiking/cms/cms.py:4329
 msgid "Language"
 msgstr "Lingua"
 
 #. Title in the meaning of a heading
-#: ../wiking/cms/cms.py:933 ../wiking/cms/cms.py:1376 ../wiking/cms/cms.py:1377
-#: ../wiking/cms/cms.py:2340 ../wiking/cms/cms.py:3480
-#: ../wiking/cms/cms.py:4123 ../wiking/cms/cms.py:4315
-#: ../wiking/cms/cms.py:4820 ../wiking/cms/cms.py:5425
+#: ../wiking/cms/cms.py:942 ../wiking/cms/cms.py:1388 ../wiking/cms/cms.py:1389
+#: ../wiking/cms/cms.py:2359 ../wiking/cms/cms.py:3476
+#: ../wiking/cms/cms.py:4140 ../wiking/cms/cms.py:4328
+#: ../wiking/cms/cms.py:4831 ../wiking/cms/cms.py:5431
 msgid "Title"
 msgstr "Título"
 
 #. Stylesheet is a computer term (CSS), make sure you use the usual
 #. translation.
 #. Form field label.
-#: ../wiking/cms/cms.py:936 ../wiking/cms/cms.py:1366
-#: ../wiking/cms/users.py:346
+#: ../wiking/cms/cms.py:945 ../wiking/cms/cms.py:1378
+#: ../wiking/cms/users.py:344
 msgid "Identifier"
 msgstr "Identificador"
 
-#: ../wiking/cms/cms.py:939
+#: ../wiking/cms/cms.py:948
 msgid ""
 "Assign an optional unique panel identifier if you need to refer to this "
 "panel in the stylesheet."
 msgstr ""
 
 #. Order in the meaning of sequence. A noun, not verb.
-#: ../wiking/cms/cms.py:942 ../wiking/cms/cms.py:4821 ../wiking/cms/cms.py:5166
+#: ../wiking/cms/cms.py:951 ../wiking/cms/cms.py:4832 ../wiking/cms/cms.py:5174
 msgid "Order"
 msgstr "Ordem"
 
-#: ../wiking/cms/cms.py:943
+#: ../wiking/cms/cms.py:952
 msgid "Number denoting the order of the panel on the page."
 msgstr "Número que indica a ordem do painel na página."
 
 #. List items can be news, webpages, names of users.
 #. Intentionally general.
-#: ../wiking/cms/cms.py:946
+#: ../wiking/cms/cms.py:955
 msgid "List items"
 msgstr "Lista de itens"
 
-#: ../wiking/cms/cms.py:949
+#: ../wiking/cms/cms.py:958
 msgid ""
 "The items of the extension module used by the selected page will be shown by "
 "the panel.  Leave blank for a text content panel."
@@ -353,150 +368,149 @@ msgstr ""
 "O painel visualizará o módulo de extensão para a página seleccionada. Deixe "
 "vazio se deseja inserir somente o conteúdo do teste."
 
-#. Computer term for a part of application.
-#. "Module" is an independent reusable part of a computer program
-#. (here a module of Wiking CMS).
-#: ../wiking/cms/cms.py:954 ../wiking/cms/cms.py:1388
-msgid "Module"
-msgstr "Módulo"
-
 #. As number of items in a table.
-#: ../wiking/cms/cms.py:957
+#: ../wiking/cms/cms.py:961
 msgid "Items count"
 msgstr "Conta de itens"
 
-#: ../wiking/cms/cms.py:958
+#: ../wiking/cms/cms.py:962
 msgid ""
 "Number of items from the selected module, which will be shown by the panel."
 msgstr "Número de itens do módulo pedido, serão visualizados no painel."
-
-#. Content of a page (text or something else)
-#: ../wiking/cms/cms.py:961 ../wiking/cms/cms.py:1381 ../wiking/cms/cms.py:2344
-#: ../wiking/cms/cms.py:4824 ../wiking/cms/cms.py:5170
-msgid "Content"
-msgstr "Conteúdo"
-
-#: ../wiking/cms/cms.py:962
-msgid "Additional text content displayed on the panel."
-msgstr "Posteriores conteúdos do teste serão visualizados no painel."
 
 #. Yes/no option whether the item is publicly
 #. visible. Followed by a checkbox.
 #. Configuration option determining whether the page is publicly
 #. visible or not (passive form of publish).  The label may be followed by
 #. a checkbox.
-#: ../wiking/cms/cms.py:965 ../wiking/cms/cms.py:1437
+#: ../wiking/cms/cms.py:966 ../wiking/cms/cms.py:1442
 msgid "Published"
 msgstr "Publicado"
 
-#: ../wiking/cms/cms.py:966
+#: ../wiking/cms/cms.py:967
 msgid "Controls whether the panel is actually displayed."
 msgstr "Vê se o painel é mesmo visualizado."
 
-#: ../wiking/cms/cms.py:972
+#: ../wiking/cms/cms.py:970 ../wiking/cms/cms.py:1477 ../wiking/cms/cms.py:2362
+#: ../wiking/cms/cms.py:4835 ../wiking/cms/cms.py:5178
+msgid "Content"
+msgstr "Conteúdo"
+
+#: ../wiking/cms/cms.py:971
+msgid "Additional text content displayed on the panel."
+msgstr "Posteriores conteúdos do teste serão visualizados no painel."
+
+#. Computer term for a part of application.
+#. "Module" is an independent reusable part of a computer program
+#. (here a module of Wiking CMS).
+#: ../wiking/cms/cms.py:974 ../wiking/cms/cms.py:1395
+msgid "Module"
+msgstr "Módulo"
+
+#: ../wiking/cms/cms.py:980
 msgid "Publish"
 msgstr "Publicar"
 
-#: ../wiking/cms/cms.py:974
+#: ../wiking/cms/cms.py:982
 #, fuzzy
 msgid "Make the panel visible in production mode"
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:975
+#: ../wiking/cms/cms.py:983
 msgid "Unpublish"
 msgstr "Não publicado"
 
-#: ../wiking/cms/cms.py:977
+#: ../wiking/cms/cms.py:985
 #, fuzzy
 msgid "Make the panel invisible in production mode"
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1060
+#: ../wiking/cms/cms.py:1068
 msgid "Popup the menu of actions for this panel"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1075
+#: ../wiking/cms/cms.py:1083
 #, fuzzy
 msgid "The panel was published."
 msgstr "A página não foi publicada."
 
-#: ../wiking/cms/cms.py:1077
+#: ../wiking/cms/cms.py:1085
 #, fuzzy
 msgid "The panel was unpublished."
 msgstr "A página não foi publicada."
 
 #. Heading and menu item for language configuration section.
-#: ../wiking/cms/cms.py:1094
+#: ../wiking/cms/cms.py:1102
 msgid "Languages"
 msgstr "Línguas"
 
-#: ../wiking/cms/cms.py:1095
+#: ../wiking/cms/cms.py:1103
 msgid "Manage available languages."
 msgstr "Gere as línguas disponíveis."
 
 #. Language code, e.g. 'cs', 'sk' etc.
-#: ../wiking/cms/cms.py:1100 ../wiking/cms/cms.py:1141
+#: ../wiking/cms/cms.py:1110 ../wiking/cms/cms.py:1152
 msgid "Code"
 msgstr "Código"
 
-#: ../wiking/cms/cms.py:1101
+#: ../wiking/cms/cms.py:1111
 msgid "Lower case alphanumeric ISO 639-1 two letter language code."
 msgstr ""
 
 #. Language name: e.g. Czech, Slovak etc.
 #. Form field label, noun.
-#: ../wiking/cms/cms.py:1104 ../wiking/cms/cms.py:1145
-#: ../wiking/cms/cms.py:1235 ../wiking/cms/cms.py:5067
-#: ../wiking/cms/crypto.py:45 ../wiking/cms/crypto.py:88
-#: ../wiking/cms/users.py:348 ../wiking/cms/users.py:349
+#: ../wiking/cms/cms.py:1114 ../wiking/cms/cms.py:1156
+#: ../wiking/cms/cms.py:1245 ../wiking/cms/cms.py:5075
+#: ../wiking/cms/crypto.py:46 ../wiking/cms/crypto.py:89
+#: ../wiking/cms/users.py:346 ../wiking/cms/users.py:352
 msgid "Name"
 msgstr "Nome"
 
 #. Do not translate this.
-#: ../wiking/cms/cms.py:1113 ../wiking/cms/cms.py:1154
+#: ../wiking/cms/cms.py:1122 ../wiking/cms/cms.py:1164
 #, python-format
 msgid "%(name)s"
 msgstr "%(name)s"
 
 #. Heading and menu item for language configuration section.
-#: ../wiking/cms/cms.py:1136
+#: ../wiking/cms/cms.py:1145
 #, fuzzy
 msgid "Countries"
 msgstr "Contribuidos"
 
-#: ../wiking/cms/cms.py:1142
+#: ../wiking/cms/cms.py:1153
 msgid "Upper case alphanumeric ISO 3166-1 two letter country code."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1167
+#: ../wiking/cms/cms.py:1177
 msgid "Normal page colors"
 msgstr "Página a cores normal"
 
-#: ../wiking/cms/cms.py:1168 ../wiking/cms/cms.py:1183
-#: ../wiking/cms/cms.py:1191 ../wiking/cms/cms.py:1198
-#: ../wiking/cms/cms.py:1207 ../wiking/cms/cms.py:1211
-#: ../wiking/cms/cms.py:1215 ../wiking/cms/cms.py:4335
-#: ../wiking/cms/cms.py:4339 ../wiking/cms/cms.py:4342
-#: ../wiking/cms/cms.py:5282 ../wiking/cms/cms.py:5283
-#: ../wiking/cms/cms.py:5285 ../wiking/cms/cms.py:5287
-#: ../wiking/cms/cms.py:5820
+#: ../wiking/cms/cms.py:1178 ../wiking/cms/cms.py:1193
+#: ../wiking/cms/cms.py:1201 ../wiking/cms/cms.py:1208
+#: ../wiking/cms/cms.py:1217 ../wiking/cms/cms.py:1221
+#: ../wiking/cms/cms.py:1225 ../wiking/cms/cms.py:4348
+#: ../wiking/cms/cms.py:4352 ../wiking/cms/cms.py:4355
+#: ../wiking/cms/cms.py:5285 ../wiking/cms/cms.py:5289
+#: ../wiking/cms/cms.py:5291 ../wiking/cms/cms.py:5293
+#: ../wiking/cms/cms.py:5825
 msgid "Text"
 msgstr "Texto"
 
 #. Website background (e.g. color)
-#: ../wiking/cms/cms.py:1170 ../wiking/cms/cms.py:1184
-#: ../wiking/cms/cms.py:1192 ../wiking/cms/cms.py:1199
-#: ../wiking/cms/cms.py:1208 ../wiking/cms/cms.py:1212
-#: ../wiking/cms/cms.py:1216 ../wiking/cms/cms.py:4338
-#: ../wiking/cms/cms.py:4341 ../wiking/cms/cms.py:4344
+#: ../wiking/cms/cms.py:1180 ../wiking/cms/cms.py:1194
+#: ../wiking/cms/cms.py:1202 ../wiking/cms/cms.py:1209
+#: ../wiking/cms/cms.py:1218 ../wiking/cms/cms.py:1222
+#: ../wiking/cms/cms.py:1226 ../wiking/cms/cms.py:4351
+#: ../wiking/cms/cms.py:4354 ../wiking/cms/cms.py:4357
 msgid "Background"
 msgstr "Fundo"
 
-#: ../wiking/cms/cms.py:1171
+#: ../wiking/cms/cms.py:1181
 msgid "Highlight background"
 msgstr "Fundo ilumindado "
 
-#: ../wiking/cms/cms.py:1172
+#: ../wiking/cms/cms.py:1182
 #, fuzzy
 msgid ""
 "Background color used for highlighting, such as the record found by search "
@@ -505,21 +519,21 @@ msgstr ""
 "A iluminação através da cor de fundo, pode ser usada por exemplo para "
 "visualizar a língua actual, etc."
 
-#: ../wiking/cms/cms.py:1174
+#: ../wiking/cms/cms.py:1184
 msgid "Link"
 msgstr "Link"
 
-#: ../wiking/cms/cms.py:1175
+#: ../wiking/cms/cms.py:1185
 msgid "Visited link"
 msgstr "Links visitados"
 
 #. Computer terminology. Term for how a website hyperlink changes when
 #. you move mouse cursor over it.
-#: ../wiking/cms/cms.py:1178
+#: ../wiking/cms/cms.py:1188
 msgid "Hover link"
 msgstr "Link iluminado"
 
-#: ../wiking/cms/cms.py:1179
+#: ../wiking/cms/cms.py:1189
 msgid ""
 "Used for changing the link color when the user moves the mouse pointer over "
 "it."
@@ -527,19 +541,19 @@ msgstr ""
 "Usado para mudar a cor do link no momento em qual o utente muda o cursor do "
 "mesmo."
 
-#: ../wiking/cms/cms.py:1181
+#: ../wiking/cms/cms.py:1191
 msgid "Borders"
 msgstr "Cantos"
 
-#: ../wiking/cms/cms.py:1182
+#: ../wiking/cms/cms.py:1192
 msgid "Heading colors"
 msgstr "Cores dos títulos"
 
-#: ../wiking/cms/cms.py:1185
+#: ../wiking/cms/cms.py:1195
 msgid "Underline"
 msgstr "Sublinhado"
 
-#: ../wiking/cms/cms.py:1186
+#: ../wiking/cms/cms.py:1196
 #, fuzzy
 msgid ""
 "Heading colors are used for section headings, panel headings and other "
@@ -548,16 +562,16 @@ msgid ""
 "underlined."
 msgstr "As cores dos títulos são usadas para as core."
 
-#: ../wiking/cms/cms.py:1190
+#: ../wiking/cms/cms.py:1200
 msgid "Frames"
 msgstr "Lados"
 
-#: ../wiking/cms/cms.py:1193 ../wiking/cms/cms.py:1200
-#: ../wiking/cms/cms.py:1209 ../wiking/cms/cms.py:1213
+#: ../wiking/cms/cms.py:1203 ../wiking/cms/cms.py:1210
+#: ../wiking/cms/cms.py:1219 ../wiking/cms/cms.py:1223
 msgid "Border"
 msgstr "Canto"
 
-#: ../wiking/cms/cms.py:1194
+#: ../wiking/cms/cms.py:1204
 msgid ""
 "Frames are generally used for distinguishing separate areas of the page, "
 "such as forms, tables of contents, etc.  The usage may vary by stylesheet."
@@ -566,11 +580,11 @@ msgstr ""
 "distinguir, p.ex., os módulos, as tabelas de conteúdos. A sua utilização "
 "pode variar de estilos."
 
-#: ../wiking/cms/cms.py:1197
+#: ../wiking/cms/cms.py:1207
 msgid "Page surrounding colors"
 msgstr "Cor da zona da página"
 
-#: ../wiking/cms/cms.py:1201
+#: ../wiking/cms/cms.py:1211
 msgid ""
 "What is 'page surrounding' depends from the stylesheet. In general it is the "
 "part of the page, which does not include the actual contents. Most often it "
@@ -582,19 +596,19 @@ msgstr ""
 "encontra-se no início ou no fim da página, e aparecem sempre em todas as "
 "páginas."
 
-#: ../wiking/cms/cms.py:1206
+#: ../wiking/cms/cms.py:1216
 msgid "Error messages"
 msgstr "Mensagem de erro"
 
-#: ../wiking/cms/cms.py:1210
+#: ../wiking/cms/cms.py:1220
 msgid "Informational messages"
 msgstr "Mensagem de notificação"
 
-#: ../wiking/cms/cms.py:1214
+#: ../wiking/cms/cms.py:1224
 msgid "Record meta data"
 msgstr "Dados de registo"
 
-#: ../wiking/cms/cms.py:1217
+#: ../wiking/cms/cms.py:1227
 msgid ""
 "These colors are used for additional items printed listings, such as date "
 "and author of a message in news, etc."
@@ -602,23 +616,23 @@ msgstr ""
 "Estas cores são usada em outros temas de anúncios impressos, como a data e o "
 "autor de uma mensagem nas novidades, etc."
 
-#: ../wiking/cms/cms.py:1219
+#: ../wiking/cms/cms.py:1229
 msgid "Misc"
 msgstr "Vário"
 
-#: ../wiking/cms/cms.py:1220
+#: ../wiking/cms/cms.py:1230
 msgid "Table cell"
 msgstr "Quadro da tabela"
 
-#: ../wiking/cms/cms.py:1221
+#: ../wiking/cms/cms.py:1231
 msgid "Shaded table cell"
 msgstr "Quadro "
 
-#: ../wiking/cms/cms.py:1222
+#: ../wiking/cms/cms.py:1232
 msgid "Form help text"
 msgstr "texto de modelo de ajuda"
 
-#: ../wiking/cms/cms.py:1223
+#: ../wiking/cms/cms.py:1233
 msgid "Inactive folder"
 msgstr "Pasta inactiva"
 
@@ -626,48 +640,48 @@ msgstr "Pasta inactiva"
 #. used for changing the visual appearance of a web page/application.  Similar
 #. to color
 #. styles.
-#: ../wiking/cms/cms.py:1228
+#: ../wiking/cms/cms.py:1238
 msgid "Color Themes"
 msgstr "Tema das cores"
 
 #. Describes more precisely the meaing of "Color Themes" section.
-#: ../wiking/cms/cms.py:1230
+#: ../wiking/cms/cms.py:1240
 msgid "Manage available color themes."
 msgstr "Gere os motivos de cores disponíveis."
 
-#: ../wiking/cms/cms.py:1248
+#: ../wiking/cms/cms.py:1258
 #, fuzzy
 msgid "active"
 msgstr "Activo"
 
 #. Button label
-#: ../wiking/cms/cms.py:1274
+#: ../wiking/cms/cms.py:1289
 msgid "Activate"
 msgstr "Activar"
 
-#: ../wiking/cms/cms.py:1275
+#: ../wiking/cms/cms.py:1290
 msgid "Activate this color theme"
 msgstr "Activar o tema das cores"
 
 #. Button label
-#: ../wiking/cms/cms.py:1278
+#: ../wiking/cms/cms.py:1293
 msgid "Activate default"
 msgstr "Activa pagina principal"
 
-#: ../wiking/cms/cms.py:1280
+#: ../wiking/cms/cms.py:1295
 msgid "Activate the default color theme"
 msgstr "Activa modo de cores inicial"
 
-#: ../wiking/cms/cms.py:1307 ../wiking/cms/cms.py:5412
+#: ../wiking/cms/cms.py:1322 ../wiking/cms/cms.py:5418
 msgid "Default"
 msgstr "Principal"
 
-#: ../wiking/cms/cms.py:1310
+#: ../wiking/cms/cms.py:1325
 #, python-format
 msgid "The color theme \"%s\" has been activated."
 msgstr "O tema da cor \"%s\" foi activado."
 
-#: ../wiking/cms/cms.py:1313
+#: ../wiking/cms/cms.py:1328
 #, python-format
 msgid ""
 "The server is configured to let clients cache resource files for %d seconds. "
@@ -677,30 +691,30 @@ msgid ""
 "'resource_client_cache_max_age'."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1347
+#: ../wiking/cms/cms.py:1361
 msgid "Always visible"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1348
+#: ../wiking/cms/cms.py:1362
 msgid "Visible only to authorized users"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1349
+#: ../wiking/cms/cms.py:1363
 msgid "Always hidden"
 msgstr ""
 
 #. Heading and menu item. Meaning web pages.
-#: ../wiking/cms/cms.py:1355
+#: ../wiking/cms/cms.py:1369
 msgid "Pages"
 msgstr "Páginas"
 
-#: ../wiking/cms/cms.py:1356
+#: ../wiking/cms/cms.py:1370
 msgid ""
 "Note: Please, reload the page if the list has just one item (temporary "
 "workaround for a known issue)."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1369
+#: ../wiking/cms/cms.py:1381
 #, fuzzy
 msgid ""
 "The identifier may be used to refer to this page from outside and also from "
@@ -712,13 +726,13 @@ msgstr ""
 "identificadorválido pode conter cartar, números, e simbolos e underscores. "
 "Tem que começar por uma letra."
 
-#: ../wiking/cms/cms.py:1378 ../wiking/cms/cms.py:3483
-#: ../wiking/cms/cms.py:4318 ../wiking/cms/cms.py:5152
-#: ../wiking/cms/crypto.py:46
+#: ../wiking/cms/cms.py:1390 ../wiking/cms/cms.py:3479
+#: ../wiking/cms/cms.py:4331 ../wiking/cms/cms.py:5160
+#: ../wiking/cms/crypto.py:47
 msgid "Description"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:1379
+#: ../wiking/cms/cms.py:1391
 #, fuzzy
 msgid ""
 "Brief description shown as a tooltip on links (such as menu items) and in "
@@ -727,16 +741,7 @@ msgstr ""
 "Breve descrição da página (a descriçao será visualizada em formato de toolip "
 "e no mapa do site)."
 
-#: ../wiking/cms/cms.py:1384 ../wiking/cms/cms.py:3303
-#, fuzzy
-msgid "Comment"
-msgstr "O teu comentário"
-
-#: ../wiking/cms/cms.py:1385
-msgid "Describe briefly the changes you made."
-msgstr ""
-
-#: ../wiking/cms/cms.py:1393
+#: ../wiking/cms/cms.py:1400
 msgid ""
 "Select the extension module to embed into the page.  Leave blank for an "
 "ordinary text page."
@@ -747,11 +752,11 @@ msgstr ""
 #. "Parent item" has the meaning of hierarchical position.  More precise
 #. term might be "Superordinate item" but doesn't sound that nice in English.
 #. The term "item" represents a page, but also a menu item.
-#: ../wiking/cms/cms.py:1398
+#: ../wiking/cms/cms.py:1405
 msgid "Parent item"
 msgstr "Item superior"
 
-#: ../wiking/cms/cms.py:1401
+#: ../wiking/cms/cms.py:1408
 msgid ""
 "Select the superordinate item in page hierarchy.  Leave blank for a top-"
 "level page."
@@ -762,20 +767,20 @@ msgstr ""
 #. Page configuration option followed by a selection
 #. input field.  Determines the position in the sense of order in a
 #. sequence.  What is first and what next.
-#: ../wiking/cms/cms.py:1406
+#: ../wiking/cms/cms.py:1413
 #, fuzzy
 msgid "Position"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:1412
+#: ../wiking/cms/cms.py:1419
 msgid "Select the position within the items of the same level."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1413
+#: ../wiking/cms/cms.py:1420
 msgid "Visibility in menu"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1415
+#: ../wiking/cms/cms.py:1429
 #, python-format
 msgid ""
 "When \"%(always)s\" is selected, unauthorized users see the menu item, but "
@@ -785,30 +790,30 @@ msgid ""
 "logs in, which may be confusing (the expected item is not there)."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1423
+#: ../wiking/cms/cms.py:1430
 #, fuzzy
 msgid "Foldable"
 msgstr "permitido"
 
-#: ../wiking/cms/cms.py:1425
+#: ../wiking/cms/cms.py:1432
 msgid ""
 "Check if you want the relevant menu item to be foldable (only makes sense "
 "for pages, which have subordinate items in the menu)."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1428 ../wiking/cms/cms.py:4564
+#: ../wiking/cms/cms.py:1435 ../wiking/cms/cms.py:4577
 msgid "Creator"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1433 ../wiking/cms/cms.py:2761
-#: ../wiking/cms/cms.py:3084 ../wiking/cms/cms.py:3486
-#: ../wiking/cms/cms.py:4565
+#: ../wiking/cms/cms.py:1438 ../wiking/cms/cms.py:2777
+#: ../wiking/cms/cms.py:3102 ../wiking/cms/cms.py:3482
+#: ../wiking/cms/cms.py:4578
 msgid "Created"
 msgstr ""
 
 #. Item is a generic term to refer to a web page,
 #. publication, article or another kind of content.
-#: ../wiking/cms/cms.py:1440
+#: ../wiking/cms/cms.py:1445
 msgid ""
 "Check to make the item visible in production mode. Otherwise it is only "
 "visible in preview mode. Allows content development before publishing it. "
@@ -818,176 +823,194 @@ msgid ""
 "published itself as well as all its parent items to be actually available."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1449
+#: ../wiking/cms/cms.py:1454
 #, fuzzy
 msgid "Available since"
 msgstr "Publicado"
 
-#: ../wiking/cms/cms.py:1451
-msgid "Status"
-msgstr "Status"
-
 #. Label of a selector of a group allowed to access the page read only.
-#: ../wiking/cms/cms.py:1456 ../wiking/cms/cms.py:4326
+#: ../wiking/cms/cms.py:1458 ../wiking/cms/cms.py:4339
 msgid "Read only access"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1460
+#: ../wiking/cms/cms.py:1462
 msgid "Select the role allowed to view the page contents."
 msgstr ""
 
 #. Label of a selector of a group allowed to edit the page.
-#: ../wiking/cms/cms.py:1462 ../wiking/cms/cms.py:4331
+#: ../wiking/cms/cms.py:1464 ../wiking/cms/cms.py:4344
 msgid "Read/write access"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1467
+#: ../wiking/cms/cms.py:1469
 msgid "Select the role allowed to edit the page contents."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1468
+#: ../wiking/cms/cms.py:1470
 msgid "Owner"
 msgstr "Proprietário"
 
-#: ../wiking/cms/cms.py:1472
+#: ../wiking/cms/cms.py:1474
 msgid ""
 "The owner has full read/write access regardless of roles settings above."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1480
+#: ../wiking/cms/cms.py:1482 ../wiking/cms/cms.py:3316
+#, fuzzy
+msgid "Comment"
+msgstr "O teu comentário"
+
+#: ../wiking/cms/cms.py:1483
+msgid "Describe briefly the changes you made."
+msgstr ""
+
+#: ../wiking/cms/cms.py:1484
+msgid "Status"
+msgstr "Status"
+
+#: ../wiking/cms/cms.py:1490
 msgid "OK"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1482 ../wiking/cms/cms.py:3311
+#: ../wiking/cms/cms.py:1492 ../wiking/cms/cms.py:3324
 msgid "Changed"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:1522
+#: ../wiking/cms/cms.py:1532
 msgid "A page can not be its own parent."
 msgstr ""
 
 #. Button label. Page configuration options.
-#: ../wiking/cms/cms.py:1533
+#: ../wiking/cms/cms.py:1543
 msgid "Options"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:1534
+#: ../wiking/cms/cms.py:1544
 msgid ""
 "Edit global options, such as visibility, menu position and access rights."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1536
+#: ../wiking/cms/cms.py:1546
 #, fuzzy
 msgid "Commit"
 msgstr "O teu comentário"
 
-#: ../wiking/cms/cms.py:1537
+#: ../wiking/cms/cms.py:1547
 #, fuzzy
 msgid "Publish the current concept in production mode."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1540
+#: ../wiking/cms/cms.py:1550
 msgid "Revert"
 msgstr "Altera as modificações"
 
-#: ../wiking/cms/cms.py:1541
+#: ../wiking/cms/cms.py:1551
 #, fuzzy
 msgid "Replace the current concept with the production version."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1547
+#: ../wiking/cms/cms.py:1554 ../wiking/cms/cms.py:2129
+msgid "Translate"
+msgstr "Traduzir"
+
+#: ../wiking/cms/cms.py:1555
+#, fuzzy
+msgid "Create the content by translating another language variant"
+msgstr "Opções Globais (para a língua actual)"
+
+#: ../wiking/cms/cms.py:1557
 #, fuzzy
 msgid "New Page"
 msgstr "Nova página"
 
 #. Section title. Attachments as in email attachments.
-#: ../wiking/cms/cms.py:1561 ../wiking/cms/cms.py:1562
-#: ../wiking/cms/cms.py:2019 ../wiking/cms/cms.py:2967
-#: ../wiking/cms/cms.py:3440
+#: ../wiking/cms/cms.py:1571 ../wiking/cms/cms.py:1572
+#: ../wiking/cms/cms.py:2034 ../wiking/cms/cms.py:2983
+#: ../wiking/cms/cms.py:3453
 msgid "Attachments"
 msgstr "Anexos"
 
-#: ../wiking/cms/cms.py:1563
+#: ../wiking/cms/cms.py:1573
 #, fuzzy
 msgid "History"
 msgstr "Historial de acessos"
 
-#: ../wiking/cms/cms.py:1569
+#: ../wiking/cms/cms.py:1579
 msgid "The page already exists in given language."
 msgstr "Esta página já existe na língua seleccionada."
 
-#: ../wiking/cms/cms.py:1571
+#: ../wiking/cms/cms.py:1581
 msgid "Duplicate menu order at this level of hierarchy."
 msgstr "Duplicado da ordem do menu e dos seus niveis hierárquicos."
 
-#: ../wiking/cms/cms.py:1574
+#: ../wiking/cms/cms.py:1584
 msgid "New page"
 msgstr "Nova página"
 
-#: ../wiking/cms/cms.py:1575
+#: ../wiking/cms/cms.py:1585
 msgid "Edit Text"
 msgstr "Editar texto"
 
-#: ../wiking/cms/cms.py:1576
+#: ../wiking/cms/cms.py:1586
 msgid "Edit title, description and content for the current language"
 msgstr "Editar título, descrição e conteúdo para a seguinte língua"
 
-#: ../wiking/cms/cms.py:1577
+#: ../wiking/cms/cms.py:1587
 msgid "List all pages"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1578
+#: ../wiking/cms/cms.py:1588
 #, fuzzy
 msgid "New page was successfully created."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:1579
+#: ../wiking/cms/cms.py:1589
 #, fuzzy
 msgid "The page was successfully updated."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:1646
+#: ../wiking/cms/cms.py:1656
 msgid ""
 "The page is not visible in production mode. You need to switch to the "
 "preview mode to be able to access it."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1664 ../wiking/cms/cms.py:2584
+#: ../wiking/cms/cms.py:1674 ../wiking/cms/cms.py:2600
 #, fuzzy
 msgid "Basic Options"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:1665
+#: ../wiking/cms/cms.py:1675
 #, fuzzy
 msgid "Menu position"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:1666 ../wiking/cms/cms.py:2592
+#: ../wiking/cms/cms.py:1676 ../wiking/cms/cms.py:2608
 #, fuzzy
 msgid "Access Rights"
 msgstr "Direitos de acesso"
 
-#: ../wiking/cms/cms.py:1669
+#: ../wiking/cms/cms.py:1679
 msgid "Page Text (for the current language)"
 msgstr "Opções Globais (para a língua actual)"
 
-#: ../wiking/cms/cms.py:1766
+#: ../wiking/cms/cms.py:1781
 msgid "Save"
 msgstr "Guardar"
 
-#: ../wiking/cms/cms.py:1769 ../wiking/cms/cms.py:1771
+#: ../wiking/cms/cms.py:1784 ../wiking/cms/cms.py:1786
 msgid "Save as Concept"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1772
+#: ../wiking/cms/cms.py:1787
 msgid "Save as Production Version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:1804
+#: ../wiking/cms/cms.py:1819
 msgid "Can't publish untitled page."
 msgstr "Não se pode publicar página sem título."
 
-#: ../wiking/cms/cms.py:1825
+#: ../wiking/cms/cms.py:1840
 #, fuzzy
 msgid ""
 "It is now only visible in preview mode. Set as \"Published\" to appear in "
@@ -998,7 +1021,7 @@ msgstr ""
 
 #. "It" refers to a page, publication or another kind of content
 #. mentioned in a previous sentence.  The formulation shoud work for all cases.
-#: ../wiking/cms/cms.py:1830
+#: ../wiking/cms/cms.py:1845
 #, fuzzy
 msgid ""
 "It is now only visible in preview mode because of unpublished parent items. "
@@ -1007,17 +1030,17 @@ msgstr ""
 "A página foi alterada, e essas alterações não serão publicadas. Não se "
 "esqueça de publicar as alterações quando acabar."
 
-#: ../wiking/cms/cms.py:1834
+#: ../wiking/cms/cms.py:1849
 #, fuzzy
 msgid "It is now visible in production mode."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1844
+#: ../wiking/cms/cms.py:1859
 #, fuzzy
 msgid "It will be visible in production mode from now on."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1846
+#: ../wiking/cms/cms.py:1861
 #, fuzzy
 msgid ""
 "It will remain only visible in preview mode for now due to unpublished "
@@ -1027,18 +1050,18 @@ msgstr ""
 "A página foi alterada, e essas alterações não serão publicadas. Não se "
 "esqueça de publicar as alterações quando acabar."
 
-#: ../wiking/cms/cms.py:1851
+#: ../wiking/cms/cms.py:1866
 #, fuzzy
 msgid "It will be only visible in preview mode from now on."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:1853
+#: ../wiking/cms/cms.py:1868
 msgid ""
 "It will not become visible in production mode even if parents are published "
 "until you set it as published explicitly."
 msgstr ""
 
-#: ../wiking/cms/cms.py:1860
+#: ../wiking/cms/cms.py:1875
 #, fuzzy
 msgid ""
 "The content was modified, however the changes are only visible in preview "
@@ -1047,306 +1070,302 @@ msgstr ""
 "A página foi alterada, e essas alterações não serão publicadas. Não se "
 "esqueça de publicar as alterações quando acabar."
 
-#: ../wiking/cms/cms.py:1944
+#: ../wiking/cms/cms.py:1959
 msgid "Registration"
 msgstr "Registrar"
 
 #. Label for section with user manuals, help pages etc.
-#: ../wiking/cms/cms.py:1946
+#: ../wiking/cms/cms.py:1961
 msgid "Documentation"
 msgstr "Documentação"
 
-#: ../wiking/cms/cms.py:1987
+#: ../wiking/cms/cms.py:2002
 #, fuzzy, python-format
 msgid "Unknown module: %s"
 msgstr "desconhecido"
 
-#: ../wiking/cms/cms.py:2054
+#: ../wiking/cms/cms.py:2069
 msgid ""
 "This page has no content. Users will be redirected to the first visible "
 "subpage in production mode."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2076
+#: ../wiking/cms/cms.py:2091
 #, fuzzy
 msgid "There are unpublished changes which are not visible in production mode."
 msgstr "Torna a página invisível ao exterior. "
 
-#: ../wiking/cms/cms.py:2097
+#: ../wiking/cms/cms.py:2112
 msgid "Content for this page already exists!"
 msgstr "O conteúdo desta página já existe. "
 
-#: ../wiking/cms/cms.py:2104
+#: ../wiking/cms/cms.py:2119
 msgid "Content for this page does not exist in any language."
 msgstr "A página não existe em nenhuma das línguas."
 
-#: ../wiking/cms/cms.py:2107
+#: ../wiking/cms/cms.py:2122
 msgid "Choose source language"
 msgstr "Escolha língua"
 
-#: ../wiking/cms/cms.py:2111
-msgid "Translate"
-msgstr "Traduzir"
-
-#: ../wiking/cms/cms.py:2125
+#: ../wiking/cms/cms.py:2142
 msgid "The changes were published."
 msgstr "As alterações foram publicadas."
 
-#: ../wiking/cms/cms.py:2134
+#: ../wiking/cms/cms.py:2151
 #, fuzzy
 msgid "The content was reverted to its previous state."
 msgstr "O conteúdo da página voltou ao seu estado anterior."
 
 #. Label of a link in sequential navigation.
-#: ../wiking/cms/cms.py:2163
+#: ../wiking/cms/cms.py:2180
 #, fuzzy
 msgid "Previous Chapter"
 msgstr "Anterior"
 
 #. Label of a link in sequential navigation.
-#: ../wiking/cms/cms.py:2165
+#: ../wiking/cms/cms.py:2182
 #, fuzzy
 msgid "Next Chapter"
 msgstr "Nova página"
 
 #. Label of a link to the start page of a publication.
-#: ../wiking/cms/cms.py:2167
+#: ../wiking/cms/cms.py:2184
 msgid "Top"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2184
+#: ../wiking/cms/cms.py:2201
 msgid "None"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2234
+#: ../wiking/cms/cms.py:2251
 #, fuzzy
 msgid "Printer"
 msgstr "Imprimir"
 
-#: ../wiking/cms/cms.py:2238
+#: ../wiking/cms/cms.py:2255
 msgid "Characters per line"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2240
+#: ../wiking/cms/cms.py:2257
 #, fuzzy
 msgid "Page lines"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:2242
+#: ../wiking/cms/cms.py:2259
 msgid "Inner margin"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2244
+#: ../wiking/cms/cms.py:2261
 msgid "Outer margin (v2: Left margin)"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2246
+#: ../wiking/cms/cms.py:2263
 msgid "Top margin"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2248
+#: ../wiking/cms/cms.py:2265
 msgid "Bottom margin"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2252
+#: ../wiking/cms/cms.py:2269
 #, fuzzy
 msgid "Braille Export Options"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:2255
+#: ../wiking/cms/cms.py:2272
 msgid "Margins"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2296
+#: ../wiking/cms/cms.py:2313
 msgid "Zoom"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2299
+#: ../wiking/cms/cms.py:2316
 #, fuzzy
 msgid "PDF Export Options"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:2335 ../wiking/cms/cms.py:2973
+#: ../wiking/cms/cms.py:2352 ../wiking/cms/cms.py:2990
 #, fuzzy
 msgid "Excerpts"
 msgstr "Título do site"
 
-#: ../wiking/cms/cms.py:2339 ../wiking/cms/crypto.py:87
+#: ../wiking/cms/cms.py:2358 ../wiking/cms/crypto.py:88
 msgid "Id"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2341 ../wiking/cms/cms.py:3449
-#: ../wiking/cms/cms.py:4116
+#: ../wiking/cms/cms.py:2360 ../wiking/cms/cms.py:3462
+#: ../wiking/cms/cms.py:4133
 msgid "Page"
 msgstr "Página"
 
-#: ../wiking/cms/cms.py:2365 ../wiking/cms/cms.py:2684
+#: ../wiking/cms/cms.py:2382 ../wiking/cms/cms.py:2700
 msgid "Export"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2370
+#: ../wiking/cms/cms.py:2387
 msgid "Export to Braille"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2408
+#: ../wiking/cms/cms.py:2425
 #, fuzzy
 msgid "Publications"
 msgstr "Publicar"
 
-#: ../wiking/cms/cms.py:2414
+#: ../wiking/cms/cms.py:2431
 #, fuzzy
 msgid "Subtitle"
 msgstr "Site legendado"
 
-#: ../wiking/cms/cms.py:2421
+#: ../wiking/cms/cms.py:2439
 msgid "Select the role allowed to view the publication."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2423
+#: ../wiking/cms/cms.py:2441
 msgid "Select the role allowed to edit the publication."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2426 ../wiking/cms/cms.py:4126
+#: ../wiking/cms/cms.py:2442 ../wiking/cms/cms.py:4142
 msgid "Author"
 msgstr "Autor"
 
-#: ../wiking/cms/cms.py:2427
+#: ../wiking/cms/cms.py:2443
 msgid ""
 "Full name(s) of the creator(s) of the publication or the original work, if "
 "the publication is a derived work. One name per line."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2430
+#: ../wiking/cms/cms.py:2446
 #, fuzzy
 msgid "Illustrations"
 msgstr "Duração"
 
-#: ../wiking/cms/cms.py:2431
+#: ../wiking/cms/cms.py:2447
 msgid ""
 "Full name(s) of the author(s) of illustrations used in the publication. One "
 "name per line."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2433
+#: ../wiking/cms/cms.py:2449
 #, fuzzy
 msgid "Contributors"
 msgstr "Conteúdo"
 
-#: ../wiking/cms/cms.py:2434
+#: ../wiking/cms/cms.py:2450
 msgid ""
 "Creators of the publication with a less significant role than the author(s). "
 "One name per line."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2436
+#: ../wiking/cms/cms.py:2452
 msgid "Original ISBN"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2437
+#: ../wiking/cms/cms.py:2453
 msgid ""
 "ISBN identifier of the original work if the publication is a digitized book "
 "or another kind of derived work."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2439
+#: ../wiking/cms/cms.py:2455
 msgid "ISBN"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2440
+#: ../wiking/cms/cms.py:2456
 msgid "ISBN identifier of this publication if it has one assigned."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2441
+#: ../wiking/cms/cms.py:2457
 msgid "UUID"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2442
+#: ../wiking/cms/cms.py:2458
 msgid ""
 "Universally unique identifier of this publication. Used when ISBN is not "
 "defined."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2445
+#: ../wiking/cms/cms.py:2461
 #, fuzzy
 msgid "Adapted by"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:2446
+#: ../wiking/cms/cms.py:2462
 msgid ""
 "Name(s) of person(s) or organization(s), who created this digital "
 "publication.  These are typically not the authors of the content itself, but "
 "authors of its digital version. One name per line."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2450
+#: ../wiking/cms/cms.py:2466
 #, fuzzy
 msgid "Adapted for"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:2451
+#: ../wiking/cms/cms.py:2467
 msgid ""
 "Name of the organization or project, for which this adaptation has been "
 "done.  This field is for a digitized adaptation an analogy of the Publisher "
 "field for the original work."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2454
+#: ../wiking/cms/cms.py:2471
 msgid "Cover Image"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2460
+#: ../wiking/cms/cms.py:2478
 msgid "Insert the image as an attachment and select it from the list here."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2463 ../wiking/cms/cms.py:2477
+#: ../wiking/cms/cms.py:2480 ../wiking/cms/cms.py:2507
 #, fuzzy
 msgid "Publisher"
 msgstr "Publicado"
 
-#: ../wiking/cms/cms.py:2464
+#: ../wiking/cms/cms.py:2481
 msgid "Name of the organization which published the original work."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2466
+#: ../wiking/cms/cms.py:2483
 #, fuzzy
 msgid "Year Published"
 msgstr "Publicado"
 
-#: ../wiking/cms/cms.py:2467
+#: ../wiking/cms/cms.py:2484
 #, fuzzy
 msgid "Year when the original work was published."
 msgstr "A página não foi publicada."
 
-#: ../wiking/cms/cms.py:2468
+#: ../wiking/cms/cms.py:2485
 #, fuzzy
 msgid "Edition"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:2469
+#: ../wiking/cms/cms.py:2486
 #, fuzzy
 msgid "Numeric order of the original work's edition."
 msgstr "A página não foi publicada."
 
-#: ../wiking/cms/cms.py:2470
+#: ../wiking/cms/cms.py:2487
 msgid "Copyright Notice"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2473 ../wiking/cms/cms.py:2775
-#: ../wiking/cms/cms.py:3090
+#: ../wiking/cms/cms.py:2490 ../wiking/cms/cms.py:2791
+#: ../wiking/cms/cms.py:3108
 msgid "Notes"
 msgstr "Notas"
 
-#: ../wiking/cms/cms.py:2474
+#: ../wiking/cms/cms.py:2491
 msgid ""
 "Any other additional information about the publication, such as names of "
 "translators, reviewers etc."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2479
+#: ../wiking/cms/cms.py:2494
 msgid "Download access"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2482
+#: ../wiking/cms/cms.py:2497
 msgid ""
 "Select the role allowed to download the publication for offline use in one "
 "of the available download formats. Users with read/write access are always "
@@ -1358,205 +1377,205 @@ msgid ""
 "access\"."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2526
+#: ../wiking/cms/cms.py:2542
 #, fuzzy, python-format
 msgid "%d. edition"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:2536
+#: ../wiking/cms/cms.py:2552
 #, fuzzy
 msgid "Chapters"
 msgstr "Nova página"
 
-#: ../wiking/cms/cms.py:2537
+#: ../wiking/cms/cms.py:2553
 #, fuzzy
 msgid "Exported Versions"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:2540 ../wiking/cms/cms.py:2982
+#: ../wiking/cms/cms.py:2556 ../wiking/cms/cms.py:2999
 #, fuzzy
 msgid "New Chapter"
 msgstr "Nova página"
 
-#: ../wiking/cms/cms.py:2541
+#: ../wiking/cms/cms.py:2557
 msgid "Create a new chapter in this publication."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2545
+#: ../wiking/cms/cms.py:2561
 #, fuzzy
 msgid "New Publication"
 msgstr "Publicar"
 
-#: ../wiking/cms/cms.py:2546 ../wiking/cms/cms.py:2596
+#: ../wiking/cms/cms.py:2562 ../wiking/cms/cms.py:2612
 #, fuzzy
 msgid "Title Page Text"
 msgstr "Título"
 
-#: ../wiking/cms/cms.py:2547
+#: ../wiking/cms/cms.py:2563
 #, fuzzy
 msgid "Edit the text displayed on the title page."
 msgstr "Posteriores conteúdos do teste serão visualizados no painel."
 
-#: ../wiking/cms/cms.py:2549
+#: ../wiking/cms/cms.py:2565
 #, fuzzy
 msgid "New publication was successfully created."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:2550
+#: ../wiking/cms/cms.py:2566
 #, fuzzy
 msgid "The publication was successfully updated."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:2553
+#: ../wiking/cms/cms.py:2569
 #, fuzzy
 msgid "EPUB Export Options"
 msgstr "Opções"
 
-#: ../wiking/cms/cms.py:2560
+#: ../wiking/cms/cms.py:2576
 msgid "Allow interactivity"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2562
+#: ../wiking/cms/cms.py:2578
 msgid ""
 "Interactive features (exercises) currently don't work in iBooks, so it is "
 "safer to leave this option unchecked. The exercises will remain in the "
 "publication, but they will not support interaction."
 msgstr ""
 
-#: ../wiking/cms/cms.py:2587
+#: ../wiking/cms/cms.py:2603
 #, fuzzy
 msgid "Bibliographic Information"
 msgstr "Login informação"
 
-#: ../wiking/cms/cms.py:2660 ../wiking/cms/cms.py:3066
+#: ../wiking/cms/cms.py:2676 ../wiking/cms/cms.py:3084
 msgid "Format"
 msgstr ""
 
 #. "Export" in the sense of generating an output
 #. presentation of a document an the "log" here is a sequence
 #. of messages recorded during the export.
-#: ../wiking/cms/cms.py:2676 ../wiking/cms/cms.py:3135
+#: ../wiking/cms/cms.py:2692 ../wiking/cms/cms.py:3151
 msgid "Export Progress Log"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2685 ../wiking/cms/cms.py:3101
+#: ../wiking/cms/cms.py:2701 ../wiking/cms/cms.py:3117
 msgid "Download"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2690
+#: ../wiking/cms/cms.py:2706
 msgid "Current Version Testing Export"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2716 ../wiking/cms/cms.py:2812
+#: ../wiking/cms/cms.py:2732 ../wiking/cms/cms.py:2828
 #, fuzzy
 msgid "Table of Contents"
 msgstr "Título"
 
-#: ../wiking/cms/cms.py:2729
+#: ../wiking/cms/cms.py:2745
 msgid "Yes"
 msgstr "Sim"
 
-#: ../wiking/cms/cms.py:2729
+#: ../wiking/cms/cms.py:2745
 #, fuzzy
 msgid "No"
 msgstr "Nota"
 
-#: ../wiking/cms/cms.py:2771
+#: ../wiking/cms/cms.py:2787
 #, fuzzy
 msgid "Information about this adaptation of the work:"
 msgstr "Registos não aprovados (pendentes da decisao do administrador)"
 
-#: ../wiking/cms/cms.py:2781
+#: ../wiking/cms/cms.py:2797
 msgid "Authorization for this copy:"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2782
+#: ../wiking/cms/cms.py:2798
 msgid "Authorized Person"
 msgstr ""
 
 #. E-mail address. Registration form field.
-#: ../wiking/cms/cms.py:2783 ../wiking/cms/cms.py:4444
-#: ../wiking/cms/cms.py:4465 ../wiking/cms/cms.py:5069
-#: ../wiking/cms/users.py:628
+#: ../wiking/cms/cms.py:2799 ../wiking/cms/cms.py:4458
+#: ../wiking/cms/cms.py:4477 ../wiking/cms/cms.py:5077
+#: ../wiking/cms/users.py:623
 msgid "E-mail"
 msgstr "Email"
 
-#: ../wiking/cms/cms.py:2784 ../wiking/cms/cms.py:3302
-#: ../wiking/cms/cms.py:4122 ../wiking/cms/cms.py:4131
-#: ../wiking/cms/cms.py:4259 ../wiking/cms/cms.py:5821
+#: ../wiking/cms/cms.py:2800 ../wiking/cms/cms.py:3315
+#: ../wiking/cms/cms.py:4139 ../wiking/cms/cms.py:4147
+#: ../wiking/cms/cms.py:4273 ../wiking/cms/cms.py:5822
 msgid "Date"
 msgstr "Data"
 
-#: ../wiking/cms/cms.py:2899 ../wiking/cms/cms.py:3158
+#: ../wiking/cms/cms.py:2915 ../wiking/cms/cms.py:3174
 #, python-format
 msgid "%d error"
 msgid_plural "%d errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../wiking/cms/cms.py:2900 ../wiking/cms/cms.py:3159
+#: ../wiking/cms/cms.py:2916 ../wiking/cms/cms.py:3175
 #, python-format
 msgid "%d warning"
 msgid_plural "%d warnings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../wiking/cms/cms.py:2931
+#: ../wiking/cms/cms.py:2949
 #, fuzzy
 msgid "Select the superordinate chapter in hierarchy."
 msgstr ""
 "Selecione a página superior de forma hierárquica. Deixe vazio para a página "
 "número 1."
 
-#: ../wiking/cms/cms.py:2935
+#: ../wiking/cms/cms.py:2952
 #, fuzzy
 msgid "Excerpt title"
 msgstr "Título do site"
 
-#: ../wiking/cms/cms.py:2937
+#: ../wiking/cms/cms.py:2954
 #, fuzzy
 msgid "Excerpt"
 msgstr "Título do site"
 
-#: ../wiking/cms/cms.py:2979
+#: ../wiking/cms/cms.py:2996
 msgid "Store Excerpt"
 msgstr ""
 
-#: ../wiking/cms/cms.py:2983
+#: ../wiking/cms/cms.py:3000
 #, fuzzy
 msgid "New chapter was successfully created."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:2984
+#: ../wiking/cms/cms.py:3001
 #, fuzzy
 msgid "The chapter was successfully updated."
 msgstr "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:3006
+#: ../wiking/cms/cms.py:3023
 msgid "Store"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3051
+#: ../wiking/cms/cms.py:3068
 msgid "EPUB"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3052
+#: ../wiking/cms/cms.py:3069
 msgid "Braille"
 msgstr "Braile"
 
-#: ../wiking/cms/cms.py:3053
+#: ../wiking/cms/cms.py:3070
 msgid "PDF"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3060
+#: ../wiking/cms/cms.py:3077
 msgid "Exported Publication Versions"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3067
+#: ../wiking/cms/cms.py:3085
 msgid "Version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3069
+#: ../wiking/cms/cms.py:3087
 msgid ""
 "Version number and optional variant identifiers.  The whole string is used "
 "as a part of the output file name, so it should only contain digits, "
@@ -1573,129 +1592,129 @@ msgid ""
 "throughout your publications."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3085
+#: ../wiking/cms/cms.py:3103
 #, fuzzy
 msgid "Public"
 msgstr "Publicar"
 
-#: ../wiking/cms/cms.py:3086
+#: ../wiking/cms/cms.py:3104
 msgid ""
 "If checked, this export will be available to anyone having access to the "
 "publication, otherwise only editors (with read/write access) will see it."
 msgstr ""
 
 #. Size of a file, in number of bytes, kilobytes etc.
-#: ../wiking/cms/cms.py:3089 ../wiking/cms/cms.py:3491
+#: ../wiking/cms/cms.py:3107 ../wiking/cms/cms.py:3486
 msgid "Size"
 msgstr "Tamanho"
 
-#: ../wiking/cms/cms.py:3091
+#: ../wiking/cms/cms.py:3109
 msgid ""
 "Short text describing this exported version and/or variant. Leave empty if "
 "there is nothing important to note."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3184
+#: ../wiking/cms/cms.py:3200
 #, python-format
 msgid "Unpublished chapter: %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3258
+#: ../wiking/cms/cms.py:3274
 msgid "PDF download not yet supported."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3267
+#: ../wiking/cms/cms.py:3283
 msgid "Available Download Versions"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3268
+#: ../wiking/cms/cms.py:3286
 #, python-format
 msgid "%(format)s version %(version)s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3301
+#: ../wiking/cms/cms.py:3314
 #, fuzzy
 msgid "Changed by"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:3305
+#: ../wiking/cms/cms.py:3317
 #, fuzzy
 msgid "Inserted lines"
 msgstr "Links visitados"
 
-#: ../wiking/cms/cms.py:3306
+#: ../wiking/cms/cms.py:3318
 #, fuzzy
 msgid "Changed lines"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:3307
+#: ../wiking/cms/cms.py:3319
 #, fuzzy
 msgid "Deleted lines"
 msgstr "Principal"
 
-#: ../wiking/cms/cms.py:3308
+#: ../wiking/cms/cms.py:3320
 msgid "Inserted / Changed / Deleted Lines"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3309
+#: ../wiking/cms/cms.py:3322
 #, fuzzy
 msgid "Inserted"
 msgstr "Links visitados"
 
-#: ../wiking/cms/cms.py:3310
+#: ../wiking/cms/cms.py:3323
 #, fuzzy
 msgid "Green"
 msgstr "Ecrã"
 
-#: ../wiking/cms/cms.py:3312
+#: ../wiking/cms/cms.py:3325
 msgid "Yellow"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3313
+#: ../wiking/cms/cms.py:3326
 #, fuzzy
 msgid "Deleted"
 msgstr "Principal"
 
-#: ../wiking/cms/cms.py:3314
+#: ../wiking/cms/cms.py:3327
 msgid "Red"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3334
+#: ../wiking/cms/cms.py:3347
 #, fuzzy, python-format
 msgid "Changed on %s"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:3343
+#: ../wiking/cms/cms.py:3356
 #, fuzzy
 msgid "Change Summary"
 msgstr "Mudar palavra-passe"
 
-#: ../wiking/cms/cms.py:3345 ../wiking/cms/cms.py:4363
+#: ../wiking/cms/cms.py:3358 ../wiking/cms/cms.py:4374
 #, fuzzy
 msgid "Colors"
 msgstr "Tema das cores"
 
-#: ../wiking/cms/cms.py:3362
+#: ../wiking/cms/cms.py:3375
 msgid "No differences against previous version."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3364
+#: ../wiking/cms/cms.py:3377
 msgid "Original version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3366
+#: ../wiking/cms/cms.py:3379
 msgid "Modified version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3377
+#: ../wiking/cms/cms.py:3390
 msgid "Previous version empty (no differences available)."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3407
+#: ../wiking/cms/cms.py:3420
 msgid "Initial version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3453
+#: ../wiking/cms/cms.py:3466
 msgid ""
 "Select the page where you want to move this attachment.  Don't forget to "
 "update all explicit links to this attachment within page text(s)."
@@ -1703,12 +1722,76 @@ msgstr ""
 "Seleciona a página onde queres pôr o anexo. Não te esquelas de actualizar "
 "todos os links e texto(s) no anexo."
 
+#: ../wiking/cms/cms.py:3471
+msgid "Filename"
+msgstr "Nome do ficheiro"
+
+#: ../wiking/cms/cms.py:3474
+msgid "MIME type"
+msgstr ""
+
+#: ../wiking/cms/cms.py:3477
+msgid ""
+"The name of the attachment (e.g. the full name of the document). If empty, "
+"the file name will be used instead."
+msgstr ""
+"Nome do ficheiro (p.ex. nome completo do documento). Se não inserir, será "
+"visualizado o nome do ficheiro."
+
+#: ../wiking/cms/cms.py:3480
+msgid "Optional description used for the listing of attachments (see below)."
+msgstr "Descrição opcional usada pela lista de anexos (ver abaixo)."
+
+#: ../wiking/cms/cms.py:3483
+msgid "Last Modified"
+msgstr ""
+
+#. Thumbnail is a small image preview in computer terminology.
+#: ../wiking/cms/cms.py:3491
+#, fuzzy
+msgid "Preview size"
+msgstr "Anterior"
+
+#: ../wiking/cms/cms.py:3494
+msgid "Full size (don't resize)"
+msgstr ""
+
+#: ../wiking/cms/cms.py:3496
+msgid ""
+"Only relevant for images.  When set, the image will not be displayed in full "
+"size, but as a small clickable preview."
+msgstr ""
+
+#: ../wiking/cms/cms.py:3510
+#, fuzzy
+msgid "In Gallery"
+msgstr "Na galeria"
+
+#: ../wiking/cms/cms.py:3514
+#, fuzzy
+msgid ""
+"Check if you want the image to appear in an image Gallery below the page "
+"text."
+msgstr ""
+"Confrme se deseja visualizar este anexo na lista de anexos no fim da páginal."
+
+#: ../wiking/cms/cms.py:3516
+msgid "Listed"
+msgstr "Na lista "
+
+#: ../wiking/cms/cms.py:3517
+msgid ""
+"Check if you want the item to appear in the listing of attachments at the "
+"bottom of the page."
+msgstr ""
+"Confirme se deseja ver este anexo na lista de anexos no final da página."
+
 #. Noun. File on disk. Computer terminology.
-#: ../wiking/cms/cms.py:3459 ../wiking/cms/cms.py:3467
+#: ../wiking/cms/cms.py:3521 ../wiking/cms/cms.py:3529
 msgid "File"
 msgstr "Ficheiro"
 
-#: ../wiking/cms/cms.py:3461
+#: ../wiking/cms/cms.py:3523
 #, fuzzy
 msgid ""
 "Upload a file from your local system.  The file name will be used to refer "
@@ -1723,94 +1806,30 @@ msgstr ""
 "pode conter nenhum simbolo. Letras, números, underscores, traços, arrobas "
 "etc. Poderá ter problemas com outros simbolos."
 
-#: ../wiking/cms/cms.py:3475
-msgid "Filename"
-msgstr "Nome do ficheiro"
-
-#: ../wiking/cms/cms.py:3478
-msgid "MIME type"
-msgstr ""
-
-#: ../wiking/cms/cms.py:3481
-msgid ""
-"The name of the attachment (e.g. the full name of the document). If empty, "
-"the file name will be used instead."
-msgstr ""
-"Nome do ficheiro (p.ex. nome completo do documento). Se não inserir, será "
-"visualizado o nome do ficheiro."
-
-#: ../wiking/cms/cms.py:3484
-msgid "Optional description used for the listing of attachments (see below)."
-msgstr "Descrição opcional usada pela lista de anexos (ver abaixo)."
-
-#: ../wiking/cms/cms.py:3487
-msgid "Last Modified"
-msgstr ""
-
-#. Thumbnail is a small image preview in computer terminology.
-#: ../wiking/cms/cms.py:3496
-#, fuzzy
-msgid "Preview size"
-msgstr "Anterior"
-
-#: ../wiking/cms/cms.py:3499
-msgid "Full size (don't resize)"
-msgstr ""
-
-#: ../wiking/cms/cms.py:3501
-msgid ""
-"Only relevant for images.  When set, the image will not be displayed in full "
-"size, but as a small clickable preview."
-msgstr ""
-
-#: ../wiking/cms/cms.py:3515
-#, fuzzy
-msgid "In Gallery"
-msgstr "Na galeria"
-
-#: ../wiking/cms/cms.py:3519
-#, fuzzy
-msgid ""
-"Check if you want the image to appear in an image Gallery below the page "
-"text."
-msgstr ""
-"Confrme se deseja visualizar este anexo na lista de anexos no fim da páginal."
-
-#: ../wiking/cms/cms.py:3521
-msgid "Listed"
-msgstr "Na lista "
-
-#: ../wiking/cms/cms.py:3522
-msgid ""
-"Check if you want the item to appear in the listing of attachments at the "
-"bottom of the page."
-msgstr ""
-"Confirme se deseja ver este anexo na lista de anexos no final da página."
-
-#: ../wiking/cms/cms.py:3528
+#: ../wiking/cms/cms.py:3543
 msgid "Archive"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3530 ../wiking/cms/cms.py:3656
+#: ../wiking/cms/cms.py:3545 ../wiking/cms/cms.py:3671
 msgid "Upload multiple attachments at once as a ZIP, TAR or TAR.GZ archive."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3532
+#: ../wiking/cms/cms.py:3547
 msgid "Overwrite existing files"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3534
+#: ../wiking/cms/cms.py:3549
 msgid ""
 "If checked, the existing attachments will be updated when the archive "
 "contains files of the same name."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3536
+#: ../wiking/cms/cms.py:3551
 #, fuzzy
 msgid "Change file types"
 msgstr "mudado"
 
-#: ../wiking/cms/cms.py:3539
+#: ../wiking/cms/cms.py:3554
 msgid ""
 "If checked, the files to overwrite will be matched by name without extension "
 "instead of full file name.  This makes it possible to change types of some "
@@ -1819,162 +1838,162 @@ msgid ""
 msgstr ""
 
 #. Size label related to "Preview size" field (pronoun).
-#: ../wiking/cms/cms.py:3627
+#: ../wiking/cms/cms.py:3642
 msgid "Small"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3628
+#: ../wiking/cms/cms.py:3643
 #, fuzzy
 msgid "Medium"
 msgstr "Média"
 
-#: ../wiking/cms/cms.py:3629
+#: ../wiking/cms/cms.py:3644
 msgid "Large"
 msgstr ""
 
 #. Button label
-#: ../wiking/cms/cms.py:3652
+#: ../wiking/cms/cms.py:3667
 msgid "Move"
 msgstr "Mover"
 
-#: ../wiking/cms/cms.py:3653
+#: ../wiking/cms/cms.py:3668
 msgid "Move the attachment to another page."
 msgstr "Mover o anexo para outra página."
 
-#: ../wiking/cms/cms.py:3654
+#: ../wiking/cms/cms.py:3669
 msgid "Upload Archive"
 msgstr ""
 
-#: ../wiking/cms/cms.py:3723
+#: ../wiking/cms/cms.py:3738
 msgid "New attachment"
 msgstr "Novo anexo"
 
-#: ../wiking/cms/cms.py:3729
+#: ../wiking/cms/cms.py:3744
 msgid "Attachment of the same file name already exists for this page."
 msgstr "Anexo com o mesmo nome do ficheiro já existe nesta página."
 
-#: ../wiking/cms/cms.py:3731
+#: ../wiking/cms/cms.py:3746
 msgid "Attachment file name exceeds the maximal length 64 characters."
 msgstr ""
 
-#: ../wiking/cms/cms.py:3898
+#: ../wiking/cms/cms.py:3913
 #, python-format
 msgid "Attachment '%s' not found!"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4018
+#: ../wiking/cms/cms.py:4033
 msgid "Multiple files match"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4065
+#: ../wiking/cms/cms.py:4081
 #, python-format
 msgid "Unknown archive file type: %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4067
+#: ../wiking/cms/cms.py:4083
 #, python-format
 msgid "Unable to read archive: %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4099
+#: ../wiking/cms/cms.py:4115
 #, fuzzy, python-format
 msgid "%d attachment successfully inserted"
 msgid_plural "%d attachments successfully inserted"
 msgstr[0] "Nova página foi criada e publicada com êxito."
 msgstr[1] "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:4102
+#: ../wiking/cms/cms.py:4118
 #, fuzzy, python-format
 msgid "%d attachment successfully updated"
 msgid_plural "%d attachments successfully updated"
 msgstr[0] "Nova página foi criada e publicada com êxito."
 msgstr[1] "Nova página foi criada e publicada com êxito."
 
-#: ../wiking/cms/cms.py:4123 ../wiking/cms/cms.py:4125
+#: ../wiking/cms/cms.py:4140 ../wiking/cms/cms.py:4145
 msgid "Message"
 msgstr "Mensagem"
 
-#: ../wiking/cms/cms.py:4124
+#: ../wiking/cms/cms.py:4141
 msgid "The item brief summary."
 msgstr "Breve resumo do conteúdo da mensagem."
 
-#: ../wiking/cms/cms.py:4132
+#: ../wiking/cms/cms.py:4149
 msgid "Date of the news item creation."
 msgstr "Data dos novos itens criados."
 
-#: ../wiking/cms/cms.py:4192
+#: ../wiking/cms/cms.py:4210
 #, fuzzy
 msgid "Recent news"
 msgstr "Item superior"
 
-#: ../wiking/cms/cms.py:4193
+#: ../wiking/cms/cms.py:4211
 #, fuzzy
 msgid "Archive of older news"
 msgstr "Pasta inactiva"
 
 #. Section title and menu item
-#: ../wiking/cms/cms.py:4199
+#: ../wiking/cms/cms.py:4217
 msgid "News"
 msgstr "Novidades"
 
 #. Help string describing more precisely the meaning of the "News" section.
-#: ../wiking/cms/cms.py:4201
+#: ../wiking/cms/cms.py:4219
 msgid "Publish site news."
 msgstr "Publica novidades no site."
 
-#: ../wiking/cms/cms.py:4207
+#: ../wiking/cms/cms.py:4225
 #, fuzzy
 msgid "Displayed days"
 msgstr "Visualizar nome"
 
-#: ../wiking/cms/cms.py:4208
+#: ../wiking/cms/cms.py:4226
 msgid "Number of days the item stays displayed in news."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4220
+#: ../wiking/cms/cms.py:4236
 msgid "Show"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4221
+#: ../wiking/cms/cms.py:4237
 #, fuzzy
 msgid "All items"
 msgstr "Todos os tipos"
 
 #. Button label for creating a new message in "News".
-#: ../wiking/cms/cms.py:4235
+#: ../wiking/cms/cms.py:4251
 msgid "New message"
 msgstr "Nova mensagem "
 
 #. Section heading and menu item
-#: ../wiking/cms/cms.py:4248
+#: ../wiking/cms/cms.py:4264
 msgid "Planner"
 msgstr "Planificação"
 
-#: ../wiking/cms/cms.py:4249
+#: ../wiking/cms/cms.py:4265
 #, fuzzy
 msgid "Announce future events by date in a calendar-like listing."
 msgstr "Anúncios de próximoss eventos segundo a data de calendário."
 
-#: ../wiking/cms/cms.py:4254
+#: ../wiking/cms/cms.py:4270
 msgid "Event"
 msgstr "Evento"
 
-#: ../wiking/cms/cms.py:4254
+#: ../wiking/cms/cms.py:4270
 msgid "The event brief summary."
 msgstr "Breve sumário do conteúdo da mensagem."
 
-#: ../wiking/cms/cms.py:4260
+#: ../wiking/cms/cms.py:4276
 #, fuzzy, python-format
 msgid ""
 "The date when the planned event begins. Enter the date including year.  "
 "Example: %(date)s"
 msgstr "A data para o ínício do evento. Insere também o ano. Exemplo: %(date)s"
 
-#: ../wiking/cms/cms.py:4263
+#: ../wiking/cms/cms.py:4277
 msgid "End date"
 msgstr "Data do final"
 
-#: ../wiking/cms/cms.py:4264
+#: ../wiking/cms/cms.py:4278
 msgid ""
 "The date when the event ends if it is not the same as the start date (for "
 "events which last several days)."
@@ -1982,145 +2001,145 @@ msgstr ""
 "A data para o final do evento, se não for igual à data do início (para "
 "eventos que duram mais dias)."
 
-#: ../wiking/cms/cms.py:4284
+#: ../wiking/cms/cms.py:4296
 msgid "Date in the past"
 msgstr "Data no passado"
 
-#: ../wiking/cms/cms.py:4286
+#: ../wiking/cms/cms.py:4298
 msgid "End date precedes start date"
 msgstr "Data de fim é anterior à data de inicio"
 
 #. Button label for creating a new event in "Planner".
-#: ../wiking/cms/cms.py:4288
+#: ../wiking/cms/cms.py:4300
 #, fuzzy
 msgid "New event"
 msgstr "Novo anexo"
 
-#: ../wiking/cms/cms.py:4309
+#: ../wiking/cms/cms.py:4321
 msgid "E-mail Newsletters"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4319
+#: ../wiking/cms/cms.py:4332
 msgid "Description of the newsletter purpose and estimated target audience."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4321 ../wiking/cms/cms.py:4825
+#: ../wiking/cms/cms.py:4334 ../wiking/cms/cms.py:4836
 msgid "Image"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4324
+#: ../wiking/cms/cms.py:4337
 #, fuzzy
 msgid "Sender"
 msgstr "A enviar"
 
 #. Post address. Registration form field.
-#: ../wiking/cms/cms.py:4325 ../wiking/cms/users.py:632
+#: ../wiking/cms/cms.py:4338 ../wiking/cms/users.py:631
 msgid "Address"
 msgstr "Morada"
 
-#: ../wiking/cms/cms.py:4328
+#: ../wiking/cms/cms.py:4341
 msgid ""
 "Select the role allowed to read the newsletter online and subscribe for e-"
 "mail distribution."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4333
+#: ../wiking/cms/cms.py:4346
 msgid "Select the role allowed create and send the newsletter editions."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4336 ../wiking/cms/cms.py:4340
-#: ../wiking/cms/cms.py:4343
+#: ../wiking/cms/cms.py:4349 ../wiking/cms/cms.py:4353
+#: ../wiking/cms/cms.py:4356
 #, fuzzy
 msgid "Links"
 msgstr "Link"
 
-#: ../wiking/cms/cms.py:4337
+#: ../wiking/cms/cms.py:4350
 #, fuzzy
 msgid "Headings"
 msgstr "A enviar"
 
-#: ../wiking/cms/cms.py:4357
+#: ../wiking/cms/cms.py:4368
 #, fuzzy
 msgid "Editions"
 msgstr "Descrição"
 
-#: ../wiking/cms/cms.py:4359
+#: ../wiking/cms/cms.py:4370
 msgid "Subscribers"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4364 ../wiking/cms/cms.py:4460
+#: ../wiking/cms/cms.py:4375 ../wiking/cms/cms.py:4472
 msgid "Subscribe"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4365 ../wiking/cms/cms.py:4463
-#: ../wiking/cms/cms.py:4708
+#: ../wiking/cms/cms.py:4376 ../wiking/cms/cms.py:4475
+#: ../wiking/cms/cms.py:4718
 msgid "Unsubscribe"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4392
+#: ../wiking/cms/cms.py:4405
 msgid "Top Bar"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4394
+#: ../wiking/cms/cms.py:4407
 msgid "Footer"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4442 ../wiking/cms/crypto.py:90
-#: ../wiking/cms/users.py:239 ../wiking/cms/users.py:615
-#: ../wiking/cms/users.py:1853
+#: ../wiking/cms/cms.py:4456 ../wiking/cms/crypto.py:91
+#: ../wiking/cms/users.py:239 ../wiking/cms/users.py:657
+#: ../wiking/cms/users.py:1904
 msgid "User"
 msgstr "Utente"
 
-#: ../wiking/cms/cms.py:4445
+#: ../wiking/cms/cms.py:4459
 msgid "Since"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4461
+#: ../wiking/cms/cms.py:4473
 #, python-format
 msgid "Subscribe to %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4464 ../wiking/cms/cms.py:4522
+#: ../wiking/cms/cms.py:4476 ../wiking/cms/cms.py:4534
 #, python-format
 msgid "Unsubscribe from %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4486
+#: ../wiking/cms/cms.py:4498
 #, fuzzy, python-format
 msgid "The e-mail address %s has been subscribed successfully."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4489
+#: ../wiking/cms/cms.py:4501
 #, fuzzy
 msgid "You have been subscribed successfully."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4507
+#: ../wiking/cms/cms.py:4519
 #, fuzzy, python-format
 msgid "The e-mail address %s has been unsubscribed successfully."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4508
+#: ../wiking/cms/cms.py:4520
 #, fuzzy, python-format
 msgid "The e-mail address %s is not subscribed."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4511
+#: ../wiking/cms/cms.py:4523
 #, fuzzy
 msgid "You have been unsubscribed successfully."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4512
+#: ../wiking/cms/cms.py:4524
 #, fuzzy
 msgid "You are not subscribed."
 msgstr "Endereço email do remetente."
 
-#: ../wiking/cms/cms.py:4517
+#: ../wiking/cms/cms.py:4529
 #, python-format
 msgid "Cannot unsubscribe: %s."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4523
+#: ../wiking/cms/cms.py:4541
 #, python-format
 msgid ""
 "Use the following link to confirm your unsubscription from %(newsletter)s at "
@@ -2130,242 +2149,242 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4532 ../wiking/cms/users.py:1046
-#: ../wiking/cms/users.py:1367 ../wiking/cms/users.py:1404
+#: ../wiking/cms/cms.py:4544 ../wiking/cms/users.py:1071
+#: ../wiking/cms/users.py:1402 ../wiking/cms/users.py:1441
 #, fuzzy
 msgid "Failed sending e-mail:"
 msgstr "Envio de email falhou:"
 
-#: ../wiking/cms/cms.py:4533 ../wiking/cms/users.py:1368
+#: ../wiking/cms/cms.py:4545 ../wiking/cms/users.py:1404
 #, fuzzy
 msgid ""
 "Please, try repeating your request later or contact the administrator if the "
 "problem persists."
 msgstr "Por favor, tente o seu pedido mais tarde, ou contacte o administrador!"
 
-#: ../wiking/cms/cms.py:4536
+#: ../wiking/cms/cms.py:4548
 #, python-format
 msgid ""
 "Unsubscription confirmation has been sent to %s. Please, check your mail and "
 "click on the link to finish unsubscription."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4541
+#: ../wiking/cms/cms.py:4553
 #, fuzzy
 msgid "Invalid unsubscription code."
 msgstr "Código de activação inválido."
 
 #. State of processing of an email message (e.g. Pending, Sending, Sent)
-#: ../wiking/cms/cms.py:4567 ../wiking/cms/cms.py:5831
+#: ../wiking/cms/cms.py:4580 ../wiking/cms/cms.py:5832
 msgid "Sent"
 msgstr "Enviado"
 
-#: ../wiking/cms/cms.py:4579
+#: ../wiking/cms/cms.py:4589
 #, python-format
 msgid "Unpublished edition from %s"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4589
+#: ../wiking/cms/cms.py:4598
 msgid "Posts"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4592
+#: ../wiking/cms/cms.py:4601
 #, fuzzy
 msgid "Preview"
 msgstr "Anterior"
 
-#: ../wiking/cms/cms.py:4593 ../wiking/cms/cms.py:4790
+#: ../wiking/cms/cms.py:4602 ../wiking/cms/cms.py:4800
 #, fuzzy
 msgid "Send"
 msgstr "A enviar"
 
-#: ../wiking/cms/cms.py:4594
+#: ../wiking/cms/cms.py:4603
 msgid "Test"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4597
+#: ../wiking/cms/cms.py:4606
 msgid "Overview of Editions"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4634
+#: ../wiking/cms/cms.py:4643
 #, python-format
 msgid "%s: Post template not found!"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4648
+#: ../wiking/cms/cms.py:4658
 #, python-format
 msgid "%s: Image template sections not found!"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4703
+#: ../wiking/cms/cms.py:4713
 msgid "Like"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4704
+#: ../wiking/cms/cms.py:4714
 msgid "Tweet"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4705
+#: ../wiking/cms/cms.py:4715
 msgid "Share"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4706
+#: ../wiking/cms/cms.py:4716
 msgid "Thank you for your attention."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4707
+#: ../wiking/cms/cms.py:4717
 msgid "Not interested in this newsletter anymore:"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4709
+#: ../wiking/cms/cms.py:4719
 msgid "Web version"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4719
+#: ../wiking/cms/cms.py:4729
 #, fuzzy, python-format
 msgid "%s: Invalid template variable: %s"
 msgstr "Email inválido : %s"
 
-#: ../wiking/cms/cms.py:4764
+#: ../wiking/cms/cms.py:4774
 #, fuzzy, python-format
 msgid "The newsletter has been sent to %d recipients."
 msgstr "O código de activação foi enviado para %s."
 
-#: ../wiking/cms/cms.py:4766
+#: ../wiking/cms/cms.py:4776
 #, python-format
 msgid ""
 "Sending to %d recipients failed. Details can be found in servers error log."
 msgstr ""
 
-#: ../wiking/cms/cms.py:4783
+#: ../wiking/cms/cms.py:4793
 #, fuzzy
 msgid "Addresses"
 msgstr "Morada"
 
-#: ../wiking/cms/cms.py:4785
+#: ../wiking/cms/cms.py:4795
 msgid ""
 "Type in e-mail addresses separated by colons, spaces or new lines. The "
 "newsletter will be sent to given addresses only, not to regular subscribers"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4801
+#: ../wiking/cms/cms.py:4811
 msgid "Test Send to Given Addresses"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4808
+#: ../wiking/cms/cms.py:4818
 msgid "Left"
 msgstr ""
 
-#: ../wiking/cms/cms.py:4809
+#: ../wiking/cms/cms.py:4819
 #, fuzzy
 msgid "Right"
 msgstr "Altura"
 
-#: ../wiking/cms/cms.py:4823
+#: ../wiking/cms/cms.py:4834
 #, fuzzy
 msgid "Number denoting the order of the post on the page."
 msgstr "Número que indica a ordem do painel na página."
 
-#: ../wiking/cms/cms.py:4826
+#: ../wiking/cms/cms.py:4837
 #, fuzzy
 msgid "Image Position"
 msgstr "Descrição"
 
 #. Name of the extension module for simple forum-like discussions.
-#: ../wiking/cms/cms.py:4906
+#: ../wiking/cms/cms.py:4915
 msgid "Discussions"
 msgstr "Conversas"
 
 #. Help string describing more precisely the meaning of the "News" section.
-#: ../wiking/cms/cms.py:4908
+#: ../wiking/cms/cms.py:4917
 msgid "Allow logged in users to post messages as in a simple forum."
 msgstr "Permite aos utentes registados enviar mensagens num simples forum."
 
 #. Field label for posting a message to the discussion.
-#: ../wiking/cms/cms.py:4925
+#: ../wiking/cms/cms.py:4934
 msgid "Your comment"
 msgstr "O teu comentário"
 
-#: ../wiking/cms/cms.py:4967
+#: ../wiking/cms/cms.py:4975
 msgid "Your comment was posted to the discussion."
 msgstr "O teu comentário foi acrescentado à conversa."
 
 #. The square brackets mark a link.  Please leave the brackets and the
 #. link target '?command=login' untouched and traslate 'log in' to fit into the
 #. sentence.  The user only sees it as 'You need to log in before ...'.
-#: ../wiking/cms/cms.py:5011
+#: ../wiking/cms/cms.py:5019
 msgid "Note: You need to [?command=login log in] before you can post messages."
 msgstr ""
 "Atenção: Se quer aderir à conversa, prima primeiro [?command=login log in]."
 
 #. Section heading and menu item. Computer terminology idiom.
-#: ../wiking/cms/cms.py:5026
+#: ../wiking/cms/cms.py:5034
 msgid "Site Map"
 msgstr "Mapa do site"
 
-#: ../wiking/cms/cms.py:5036
+#: ../wiking/cms/cms.py:5044
 #, fuzzy
 msgid "Contact Form"
 msgstr "Informação contactos"
 
-#: ../wiking/cms/cms.py:5038
+#: ../wiking/cms/cms.py:5046
 #, fuzzy
 msgid "Your Name"
 msgstr "O teu comentário"
 
-#: ../wiking/cms/cms.py:5039
+#: ../wiking/cms/cms.py:5047
 #, fuzzy
 msgid "Company or Organization"
 msgstr "Organizações"
 
-#: ../wiking/cms/cms.py:5040
+#: ../wiking/cms/cms.py:5048
 #, fuzzy
 msgid "Your e-mail address"
 msgstr "Endereço de email do administrador"
 
-#: ../wiking/cms/cms.py:5041
+#: ../wiking/cms/cms.py:5049
 msgid "Your phone number"
 msgstr ""
 
-#: ../wiking/cms/cms.py:5042
+#: ../wiking/cms/cms.py:5050
 #, fuzzy
 msgid "Your Message"
 msgstr "Mensagem"
 
-#: ../wiking/cms/cms.py:5054
+#: ../wiking/cms/cms.py:5062
 msgid "Thank you for contacting us!"
 msgstr ""
 
-#: ../wiking/cms/cms.py:5056
+#: ../wiking/cms/cms.py:5064
 msgid "We will process your enquiry at the nearest occasion."
 msgstr ""
 
 #. Button name. Computer terminology. Use an appropriate
 #. term common for submitting forms in a computer application.
-#: ../wiking/cms/cms.py:5060 ../wiking/cms/users.py:1395
-#: ../wiking/cms/users.py:1767
+#: ../wiking/cms/cms.py:5068 ../wiking/cms/users.py:1432
+#: ../wiking/cms/users.py:1818
 msgid "Submit"
 msgstr "Entrar"
 
-#: ../wiking/cms/cms.py:5068
+#: ../wiking/cms/cms.py:5076
 msgid "Company"
 msgstr ""
 
 #. Telephone number. Registration form field.
-#: ../wiking/cms/cms.py:5070 ../wiking/cms/users.py:630
+#: ../wiking/cms/cms.py:5078 ../wiking/cms/users.py:628
 msgid "Phone"
 msgstr "Telefone"
 
-#: ../wiking/cms/cms.py:5074
+#: ../wiking/cms/cms.py:5083
 #, fuzzy, python-format
 msgid "Contact Form Enquiry from %s"
 msgstr "Informação contactos"
 
-#: ../wiking/cms/cms.py:5078
+#: ../wiking/cms/cms.py:5086
 msgid "Error sending your enquiry!"
 msgstr ""
 
-#: ../wiking/cms/cms.py:5080
+#: ../wiking/cms/cms.py:5088
 #, fuzzy, python-format
 msgid ""
 "Please, try sending the form later. If the problem persists, contact %s."
@@ -2377,51 +2396,51 @@ msgstr "Por favor, tente o seu pedido mais tarde, ou contacte o administrador!"
 #. interface (the area where only administrators are allowed), pages
 #. (everything outside the management interface) or both ("Global"
 #. scope).
-#: ../wiking/cms/cms.py:5137
+#: ../wiking/cms/cms.py:5145
 msgid "Website"
 msgstr ""
 
-#: ../wiking/cms/cms.py:5138
+#: ../wiking/cms/cms.py:5146
 #, fuzzy
 msgid "Management interface"
 msgstr "Administração do site"
 
 #. Section heading and menu item. Meaning the visual appearance. Computer
 #. terminology.
-#: ../wiking/cms/cms.py:5144
+#: ../wiking/cms/cms.py:5152
 #, fuzzy
 msgid "Style sheets"
 msgstr "Estilos"
 
 #. Help string. Cascading Style Sheet (CSS) is computer terminology idiom.
-#: ../wiking/cms/cms.py:5147
+#: ../wiking/cms/cms.py:5155
 msgid "Manage available Cascading Style Sheets."
 msgstr "Gere os estilos de cascata disponível."
 
-#: ../wiking/cms/cms.py:5151
+#: ../wiking/cms/cms.py:5159
 #, fuzzy
 msgid "File Name"
 msgstr "Nome do ficheiro"
 
 #. Table column heading: Whether the user session is active (Yes/No).
-#: ../wiking/cms/cms.py:5153 ../wiking/cms/users.py:1861
+#: ../wiking/cms/cms.py:5161 ../wiking/cms/users.py:1912
 msgid "Active"
 msgstr "Activo"
 
 #. Scope of applicability of a stylesheet on different website parts.
-#: ../wiking/cms/cms.py:5155
+#: ../wiking/cms/cms.py:5163
 msgid "Scope"
 msgstr ""
 
 #. Global scope (applies to all parts of the website).
-#: ../wiking/cms/cms.py:5158
+#: ../wiking/cms/cms.py:5166
 msgid "Global"
 msgstr ""
 
 #. Description of scope options.  Make sure you
 #. use the same terms as in the options themselves, which are
 #. defined a few items above.
-#: ../wiking/cms/cms.py:5162
+#: ../wiking/cms/cms.py:5170
 msgid ""
 "Determines where this style sheet is applicable. The \"Management "
 "interface\" is the area for CMS administration, \"Website\" means the "
@@ -2430,123 +2449,123 @@ msgstr ""
 
 #. Precedence meaning position in a sequence of importance or
 #. priority.
-#: ../wiking/cms/cms.py:5169
+#: ../wiking/cms/cms.py:5177
 msgid "Number denoting the style sheet precedence."
 msgstr "O número indica a preferência do estilo da página."
 
-#: ../wiking/cms/cms.py:5276
+#: ../wiking/cms/cms.py:5287
 msgid "Purpose"
 msgstr "Objectivo"
 
-#: ../wiking/cms/cms.py:5306
+#: ../wiking/cms/cms.py:5312
 msgid ""
 "This text is no longer in use by the application. Do you want to remove it?"
 msgstr ""
 
-#: ../wiking/cms/cms.py:5411
+#: ../wiking/cms/cms.py:5417
 #, fuzzy
 msgid "Unknown text"
 msgstr "desconhecido"
 
-#: ../wiking/cms/cms.py:5413
+#: ../wiking/cms/cms.py:5419
 #, fuzzy
 msgid "Edited"
 msgstr "Editar texto"
 
-#: ../wiking/cms/cms.py:5419
+#: ../wiking/cms/cms.py:5425
 msgid "System Texts"
 msgstr "Testes do sistema "
 
-#: ../wiking/cms/cms.py:5420
+#: ../wiking/cms/cms.py:5426
 msgid "Edit miscellaneous system texts."
 msgstr "Modifica os vários testes do sistema."
 
 #. The state of the user account (e.g. Enabled vs Disabled).  Column
 #. heading and field label.
-#: ../wiking/cms/cms.py:5427 ../wiking/cms/cms.py:5824
+#: ../wiking/cms/cms.py:5433 ../wiking/cms/cms.py:5826
 #: ../wiking/cms/users.py:651
 msgid "State"
 msgstr "Estado"
 
-#: ../wiking/cms/cms.py:5501
+#: ../wiking/cms/cms.py:5508
 #, python-format
 msgid ""
 "The text '%s' exists in the database, but is not defined by the application."
 msgstr ""
 
-#: ../wiking/cms/cms.py:5504
+#: ../wiking/cms/cms.py:5509
 msgid ""
 "This may be an old text which is not used anymore. You can remove it if this "
 "is the case."
 msgstr ""
 
-#: ../wiking/cms/cms.py:5629
+#: ../wiking/cms/cms.py:5634
 msgid "E-mails"
 msgstr "E-mails"
 
-#: ../wiking/cms/cms.py:5630
+#: ../wiking/cms/cms.py:5635
 msgid "Edit e-mail texts."
 msgstr "Modifica os textos de email."
 
-#: ../wiking/cms/cms.py:5637 ../wiking/cms/cms.py:5819
+#: ../wiking/cms/cms.py:5640 ../wiking/cms/cms.py:5821
 msgid "Subject"
 msgstr "Tema"
 
-#: ../wiking/cms/cms.py:5638
+#: ../wiking/cms/cms.py:5641
 msgid "Additional recipients"
 msgstr "Outros desatinatários"
 
-#: ../wiking/cms/cms.py:5639
+#: ../wiking/cms/cms.py:5642
 msgid "Comma separated list of e-mail addresses."
 msgstr "Lista de emails, separados por vírgulas."
 
 #. Section title and menu item. Sending emails to multiple recipients.
-#: ../wiking/cms/cms.py:5807
+#: ../wiking/cms/cms.py:5808
 msgid "Bulk E-mails"
 msgstr "Email colectivo"
 
-#: ../wiking/cms/cms.py:5812
+#: ../wiking/cms/cms.py:5814
 msgid "Sender address"
 msgstr "Email do remetente"
 
-#: ../wiking/cms/cms.py:5814
+#: ../wiking/cms/cms.py:5816
 msgid "E-mail address of the sender."
 msgstr "Endereço email do remetente."
 
 #. List of recipients of an email message
-#: ../wiking/cms/cms.py:5816
+#: ../wiking/cms/cms.py:5818
 msgid "Recipients"
 msgstr "Destinatários"
 
 #. All users are intended recipients of an email message
-#: ../wiking/cms/cms.py:5818
+#: ../wiking/cms/cms.py:5820
 #, fuzzy
 msgid "All users"
 msgstr "Todos os tipos"
 
 #. State of processing of an email message (e.g. Pending, Sending, Sent)
-#: ../wiking/cms/cms.py:5834
+#: ../wiking/cms/cms.py:5835
 msgid "Sending"
 msgstr "A enviar"
 
 #. State of processing of an email message (e.g. Pending, Sending, Sent)
-#: ../wiking/cms/cms.py:5837
+#: ../wiking/cms/cms.py:5838
 #, fuzzy
 msgid "Pending"
 msgstr "A enviar"
 
-#: ../wiking/cms/cms.py:5844
+#: ../wiking/cms/cms.py:5845
 #, python-format
 msgid "%(subject)s"
 msgstr "%(subject)s"
 
 #. Button label meaning save this email text for later repeated usage
-#: ../wiking/cms/cms.py:5846
+#: ../wiking/cms/cms.py:5847
 msgid "Use as a Template"
 msgstr "Usa como modelo"
 
 #. Description of button for creating a template of an email
-#: ../wiking/cms/cms.py:5848
+#: ../wiking/cms/cms.py:5849
 msgid "Edit this mail for repeated use"
 msgstr "Insere este email para uso contínuo"
 
@@ -2612,68 +2631,68 @@ msgstr ""
 msgid "Users and Encryption Keys"
 msgstr ""
 
-#. Button label.
-#: ../wiking/cms/crypto.py:92 ../wiking/cms/users.py:890
-msgid "New user"
-msgstr "Novo utlizador"
-
-#: ../wiking/cms/crypto.py:95
+#: ../wiking/cms/crypto.py:93
 msgid "Key"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:96
+#. Button label.
+#: ../wiking/cms/crypto.py:95 ../wiking/cms/users.py:915
+msgid "New user"
+msgstr "Novo utlizador"
+
+#: ../wiking/cms/crypto.py:98
 #, fuzzy
 msgid "Action"
 msgstr "Localização"
 
-#: ../wiking/cms/crypto.py:97 ../wiking/cms/crypto.py:102
+#: ../wiking/cms/crypto.py:99 ../wiking/cms/crypto.py:106
 #, fuzzy
 msgid "Remove"
 msgstr "Altera as modificações"
 
-#: ../wiking/cms/crypto.py:98
+#: ../wiking/cms/crypto.py:101
 #, fuzzy
 msgid "Current password"
 msgstr "Nova palavra-passe"
 
-#: ../wiking/cms/crypto.py:100 ../wiking/cms/users.py:600
+#: ../wiking/cms/crypto.py:103 ../wiking/cms/users.py:675
 msgid "New password"
 msgstr "Nova palavra-passe"
 
-#: ../wiking/cms/crypto.py:113 ../wiking/cms/users.py:777
+#: ../wiking/cms/crypto.py:117 ../wiking/cms/users.py:802
 msgid "Change password"
 msgstr "Mudar palavra-passe"
 
-#: ../wiking/cms/crypto.py:113
+#: ../wiking/cms/crypto.py:117
 #, fuzzy
 msgid "Change key password"
 msgstr "Mudar palavra-passe"
 
-#: ../wiking/cms/crypto.py:114
+#: ../wiking/cms/crypto.py:118
 msgid "Copy to user"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:114
+#: ../wiking/cms/crypto.py:118
 msgid "Add another user of the key"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:118
+#: ../wiking/cms/crypto.py:122
 msgid "Create key"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:191
+#: ../wiking/cms/crypto.py:195
 msgid "New key not created. Maybe it already exists?"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:201
+#: ../wiking/cms/crypto.py:205
 msgid "Password not changed. Maybe invalid old password?"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:210
+#: ../wiking/cms/crypto.py:214
 msgid "User not added. Maybe invalid old password?"
 msgstr ""
 
-#: ../wiking/cms/crypto.py:220
+#: ../wiking/cms/crypto.py:224
 msgid "The user couldn't be deleted. Maybe he is the last key holder?"
 msgstr ""
 
@@ -2733,7 +2752,7 @@ msgstr "Posteriores conteúdos do teste serão visualizados no painel."
 msgid "Text displayed after successful user registration"
 msgstr ""
 
-#: ../wiking/cms/texts.py:68 ../wiking/cms/users.py:1217
+#: ../wiking/cms/texts.py:68 ../wiking/cms/users.py:1242
 #, fuzzy
 msgid "Your account now awaits administrator's approval."
 msgstr ""
@@ -2817,80 +2836,80 @@ msgstr "Posteriores conteúdos do teste serão visualizados no painel."
 msgid "Text displayed below the login dialog"
 msgstr "Posteriores conteúdos do teste serão visualizados no painel."
 
-#: ../wiking/cms/users.py:76 ../wiking/cms/users.py:236
+#: ../wiking/cms/users.py:78 ../wiking/cms/users.py:237
 #, fuzzy
 msgid "Group"
 msgstr "Utentes"
 
-#: ../wiking/cms/users.py:78
+#: ../wiking/cms/users.py:80
 msgid "Gets rights of"
 msgstr ""
 
-#: ../wiking/cms/users.py:84
+#: ../wiking/cms/users.py:85
 msgid "Add rights of group"
 msgstr ""
 
-#: ../wiking/cms/users.py:85
+#: ../wiking/cms/users.py:86
 msgid "Revoke"
 msgstr ""
 
-#: ../wiking/cms/users.py:86
+#: ../wiking/cms/users.py:87
 msgid "Please, confirm revoking group relationship."
 msgstr ""
 
-#: ../wiking/cms/users.py:123
+#: ../wiking/cms/users.py:125
 #, python-format
 msgid "Users of group '%s' automatically gain rights of the following groups:"
 msgstr ""
 
-#: ../wiking/cms/users.py:126
+#: ../wiking/cms/users.py:128
 #, python-format
 msgid "Users of the following groups automatically get rights of group '%s':"
 msgstr ""
 
-#: ../wiking/cms/users.py:224
+#: ../wiking/cms/users.py:225
 msgid "Add rights to another group"
 msgstr ""
 
-#: ../wiking/cms/users.py:230
+#: ../wiking/cms/users.py:231
 #, fuzzy
 msgid "User Roles"
 msgstr "Utentes"
 
-#: ../wiking/cms/users.py:248
+#: ../wiking/cms/users.py:245
 msgid "Add member"
 msgstr ""
 
-#: ../wiking/cms/users.py:249
+#: ../wiking/cms/users.py:246
 msgid "Remove from group"
 msgstr ""
 
-#: ../wiking/cms/users.py:250
+#: ../wiking/cms/users.py:247
 msgid "Please, confirm removing the user from the group."
 msgstr ""
 
-#: ../wiking/cms/users.py:324
+#: ../wiking/cms/users.py:321
 msgid "Add to group"
 msgstr ""
 
 #. Form heading.
-#: ../wiking/cms/users.py:337
+#: ../wiking/cms/users.py:334
 #, fuzzy
 msgid "User Groups"
 msgstr "Utentes"
 
 #. Form field label, adjective related to a "User group" (use the
 #. appropriate gender.
-#: ../wiking/cms/users.py:352
+#: ../wiking/cms/users.py:349
 #, fuzzy
 msgid "System"
 msgstr "Testes do sistema "
 
-#: ../wiking/cms/users.py:353
+#: ../wiking/cms/users.py:350
 msgid "Automatic"
 msgstr ""
 
-#: ../wiking/cms/users.py:378
+#: ../wiking/cms/users.py:379
 msgid ""
 "This is a special system group with no explicit members. The system decides "
 "automatically which users belong into the group. Thus you can not manage "
@@ -2898,77 +2917,77 @@ msgid ""
 "groups to it."
 msgstr ""
 
-#: ../wiking/cms/users.py:384
+#: ../wiking/cms/users.py:385
 msgid ""
 "This is a system group defined by one of the installed applications. You "
 "cannot change or delete this group, but you can manage membership of users "
 "and add rights of other groups to it."
 msgstr ""
 
-#: ../wiking/cms/users.py:389
+#: ../wiking/cms/users.py:390
 msgid ""
 "This is a user defined group. You can manage membership of users and add "
 "rights of other groups to it as well as modify or delete the group itself."
 msgstr ""
 
-#: ../wiking/cms/users.py:400
+#: ../wiking/cms/users.py:401
 msgid "Gets Rights of Groups"
 msgstr ""
 
-#: ../wiking/cms/users.py:402
+#: ../wiking/cms/users.py:403
 msgid "Passes Rights to Groups"
 msgstr ""
 
-#: ../wiking/cms/users.py:405
+#: ../wiking/cms/users.py:406
 msgid "Members"
 msgstr ""
 
-#: ../wiking/cms/users.py:543
-msgid "New account"
-msgstr "Nova Conta"
-
 #: ../wiking/cms/users.py:544
-#, fuzzy
-msgid "Unapproved account"
+msgid "New account"
 msgstr "Nova Conta"
 
 #: ../wiking/cms/users.py:545
 #, fuzzy
+msgid "Unapproved account"
+msgstr "Nova Conta"
+
+#: ../wiking/cms/users.py:546
+#, fuzzy
 msgid "Disabled account"
 msgstr "Permitir esta conta"
 
-#: ../wiking/cms/users.py:546
+#: ../wiking/cms/users.py:547
 #, fuzzy
 msgid "Active account"
 msgstr "Nova Conta"
 
-#: ../wiking/cms/users.py:547
+#: ../wiking/cms/users.py:548
 #, fuzzy
 msgid "Rejected account"
 msgstr "Nova Conta"
 
-#: ../wiking/cms/users.py:552
+#: ../wiking/cms/users.py:553
 msgid "Male"
 msgstr ""
 
-#: ../wiking/cms/users.py:553
+#: ../wiking/cms/users.py:554
 msgid "Female"
 msgstr ""
 
-#: ../wiking/cms/users.py:558
+#: ../wiking/cms/users.py:559
 msgid "User Management"
 msgstr "Administração dos utentes"
 
-#: ../wiking/cms/users.py:559
+#: ../wiking/cms/users.py:560
 msgid "Manage registered users and their privileges."
 msgstr "Gere os utentes registados e a sua autorização."
 
 #. Login name for a website. Registration form field.
-#: ../wiking/cms/users.py:583 ../wiking/cms/users.py:1909
+#: ../wiking/cms/users.py:593 ../wiking/cms/users.py:1960
 msgid "Login name"
 msgstr "Nome utente"
 
-#: ../wiking/cms/users.py:588
+#: ../wiking/cms/users.py:600
 #, fuzzy
 msgid ""
 "A valid login name can only contain letters, digits, underscores, dashes, at "
@@ -2977,52 +2996,31 @@ msgstr ""
 "Um nome de utente válido pode conter letras, números, traços, underscore, "
 "pontos  mas deve começar por uma letra."
 
-#: ../wiking/cms/users.py:591
-msgid "Password"
-msgstr "Palavra-passe"
-
-#: ../wiking/cms/users.py:593 ../wiking/cms/users.py:601
-msgid "Write the same password into both fields."
-msgstr ""
-
-#: ../wiking/cms/users.py:595
-msgid "Old password"
-msgstr "palavra-passe antiga"
-
-#: ../wiking/cms/users.py:597
-msgid "Verify your identity by entering your original (current) password."
-msgstr "Confirma a tua identidade inserindo a tua password original (actual)."
-
 #. User account information field label (contains date and time).
 #. TODO: Last password change is currently not displayed anywhere.  It should
 #. be only
 #. visible to the admin and to the user himself, so it requires a dynamic
 #. 'view'
 #. layout.
-#: ../wiking/cms/users.py:609
+#: ../wiking/cms/users.py:610
 msgid "Last password change"
 msgstr ""
 
-#. Full name of a person. Registration form field.
 #: ../wiking/cms/users.py:612
-msgid "Full Name"
-msgstr "Nome completo"
-
-#: ../wiking/cms/users.py:617
 msgid "First name"
 msgstr "Nome"
 
-#: ../wiking/cms/users.py:618
+#: ../wiking/cms/users.py:613
 msgid "Surname"
 msgstr "Apelido"
 
 #. Name of a user to display on a website if he doesn't want the
 #. default "Name Surname". Registration form field.
-#: ../wiking/cms/users.py:621
+#: ../wiking/cms/users.py:616
 msgid "Displayed name"
 msgstr "Visualizar nome"
 
-#: ../wiking/cms/users.py:622
+#: ../wiking/cms/users.py:617
 msgid ""
 "Leave blank if you want to be referred by your full name or enter an "
 "alternate name, such as nickname or monogram."
@@ -3030,13 +3028,13 @@ msgstr ""
 "Não preencha se pretende que o sistema refira o seu nome completo, ou um "
 "nickname o um monogram."
 
-#: ../wiking/cms/users.py:625
+#: ../wiking/cms/users.py:620
 #, fuzzy
 msgid "Gender"
 msgstr "A enviar"
 
 #. Do not translate (means Uniform Resource Identifier).
-#: ../wiking/cms/users.py:635
+#: ../wiking/cms/users.py:634
 msgid "URI"
 msgstr "URI"
 
@@ -3063,198 +3061,219 @@ msgstr ""
 msgid "Registered since"
 msgstr "Registado desde"
 
-#: ../wiking/cms/users.py:720
+#: ../wiking/cms/users.py:665
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: ../wiking/cms/users.py:668 ../wiking/cms/users.py:677
+msgid "Write the same password into both fields."
+msgstr ""
+
+#: ../wiking/cms/users.py:670
+msgid "Old password"
+msgstr "palavra-passe antiga"
+
+#: ../wiking/cms/users.py:672
+msgid "Verify your identity by entering your original (current) password."
+msgstr "Confirma a tua identidade inserindo a tua password original (actual)."
+
+#. Full name of a person. Registration form field.
+#: ../wiking/cms/users.py:679
+msgid "Full Name"
+msgstr "Nome completo"
+
+#: ../wiking/cms/users.py:745
 msgid "Enter your current password."
 msgstr "Insere a actual palavra-passe."
 
-#: ../wiking/cms/users.py:724
+#: ../wiking/cms/users.py:749
 msgid "Invalid password."
 msgstr "Palavra-passe inválida."
 
-#: ../wiking/cms/users.py:730
+#: ../wiking/cms/users.py:755
 msgid "Enter the new password."
 msgstr "Insere nova palavra-passe."
 
-#: ../wiking/cms/users.py:733
+#: ../wiking/cms/users.py:758
 msgid "The new password is the same as the old one."
 msgstr "A nova palavra-passe é a mesma da antiga."
 
-#: ../wiking/cms/users.py:740
+#: ../wiking/cms/users.py:765
 #, fuzzy
 msgid "User's Groups"
 msgstr "Utentes"
 
 #. Heading for an overview when and how the user has accessed the application.
-#: ../wiking/cms/users.py:742 ../wiking/cms/users.py:1846
+#: ../wiking/cms/users.py:767 ../wiking/cms/users.py:1897
 msgid "Login History"
 msgstr "Historial de acessos"
 
-#: ../wiking/cms/users.py:744
+#: ../wiking/cms/users.py:769
 msgid "Crypto Keys"
 msgstr ""
 
 #. Name of group of users who have full access to the system.
-#: ../wiking/cms/users.py:755 ../wiking/cms/users.py:1655
+#: ../wiking/cms/users.py:780 ../wiking/cms/users.py:1706
 msgid "Active users"
 msgstr "Utentes activos"
 
 #. Name for a group of users accounts, who were not yet approved by the
 #. administrator.
-#: ../wiking/cms/users.py:759
+#: ../wiking/cms/users.py:784
 msgid "Unapproved accounts (pending admin approvals)"
 msgstr "Registos não aprovados (pendentes da decisao do administrador)"
 
-#: ../wiking/cms/users.py:764
+#: ../wiking/cms/users.py:789
 #, fuzzy
 msgid "Unfinished registrations (activation code not confirmed)"
 msgstr "Registo incompleto (código de activação não confirmado)"
 
 #. Name for a group of users whose accounts were blocked.
-#: ../wiking/cms/users.py:767
+#: ../wiking/cms/users.py:792
 msgid "Disabled users"
 msgstr "Utentes bloqueados"
 
 #. Name for a group of users whose accounts were blocked.
-#: ../wiking/cms/users.py:770
+#: ../wiking/cms/users.py:795
 #, fuzzy
 msgid "Rejected registration requests"
 msgstr "Reenvia o email de registo"
 
 #. Accounts as in user accounts (computer terminology).
-#: ../wiking/cms/users.py:773
+#: ../wiking/cms/users.py:798
 msgid "All accounts"
 msgstr "Todas as contas"
 
-#: ../wiking/cms/users.py:778
+#: ../wiking/cms/users.py:803
 msgid "Change user's password"
 msgstr "Mudar palavra-passe do utente"
 
 #. Button label.  Used to approve user's account by the administrator.
-#: ../wiking/cms/users.py:780
+#: ../wiking/cms/users.py:805
 msgid "Approve"
 msgstr ""
 
-#: ../wiking/cms/users.py:781
+#: ../wiking/cms/users.py:806
 #, fuzzy
 msgid "Approve this account"
 msgstr "Permitir esta conta"
 
 #. Button label. Computer terminology. Use common word and form.
-#: ../wiking/cms/users.py:788
+#: ../wiking/cms/users.py:813
 msgid "Enable"
 msgstr "Permetir"
 
-#: ../wiking/cms/users.py:789
+#: ../wiking/cms/users.py:814
 msgid "Enable this account"
 msgstr "Permitir esta conta"
 
 #. Button label. Computer terminology. Use common word and form.
-#: ../wiking/cms/users.py:794
+#: ../wiking/cms/users.py:819
 #, fuzzy
 msgid "Disable"
 msgstr "permitido"
 
-#: ../wiking/cms/users.py:795
+#: ../wiking/cms/users.py:820
 #, fuzzy
 msgid "Disable this account"
 msgstr "Permitir esta conta"
 
-#: ../wiking/cms/users.py:800
+#: ../wiking/cms/users.py:825
 #, fuzzy
 msgid "Reject"
 msgstr "Tema"
 
-#: ../wiking/cms/users.py:801
+#: ../wiking/cms/users.py:826
 #, fuzzy
 msgid "Reject this registration request"
 msgstr "Reenvia o email de registo"
 
-#: ../wiking/cms/users.py:804
+#: ../wiking/cms/users.py:829
 msgid "Resend activation code"
 msgstr "Envia de novo o código de activação"
 
-#: ../wiking/cms/users.py:805
+#: ../wiking/cms/users.py:830
 #, fuzzy
 msgid "Resend registration mail"
 msgstr "Reenvia o email de registo"
 
-#: ../wiking/cms/users.py:807
+#: ../wiking/cms/users.py:832
 #, fuzzy
 msgid "Delete"
 msgstr "Principal"
 
-#: ../wiking/cms/users.py:808
+#: ../wiking/cms/users.py:833
 msgid "Remove the account completely"
 msgstr ""
 
 #. Button label.
-#: ../wiking/cms/users.py:892
+#: ../wiking/cms/users.py:917
 msgid "Edit profile"
 msgstr "Editar perfil "
 
 #. Button label. Modify the users data (email, address...)
-#: ../wiking/cms/users.py:894
+#: ../wiking/cms/users.py:919
 msgid "Modify user's record"
 msgstr "Modificar registro utente"
 
 #. Personal data -- first name, surname, nickname ...
-#: ../wiking/cms/users.py:931
+#: ../wiking/cms/users.py:956
 msgid "Personal data"
 msgstr "Dados pessoais"
 
 #. Contact information -- email, phone, address...
-#: ../wiking/cms/users.py:933
+#: ../wiking/cms/users.py:958
 msgid "Contact information"
 msgstr "Informação contactos"
 
-#: ../wiking/cms/users.py:939
+#: ../wiking/cms/users.py:964
 msgid "Login information"
 msgstr "Login informação"
 
-#: ../wiking/cms/users.py:944
+#: ../wiking/cms/users.py:969
 #, fuzzy
 msgid "Account state"
 msgstr "Conta desactiva"
 
 #. Confirmation of website terms&conditions. Form label.
-#: ../wiking/cms/users.py:950
+#: ../wiking/cms/users.py:975
 #, fuzzy
 msgid "Confirmation"
 msgstr "Confirma"
 
 #. Others is a label for a group of unspecified form fields
 #. (as in Personal data, Contact information, Others).
-#: ../wiking/cms/users.py:954
+#: ../wiking/cms/users.py:979
 msgid "Others"
 msgstr "Outros"
 
-#: ../wiking/cms/users.py:1032
+#: ../wiking/cms/users.py:1057
 msgid ""
 "This e-mail address is already registered. Just log in. Use the forgotten "
 "password link under the log in form if you forgot your password."
 msgstr ""
 
-#: ../wiking/cms/users.py:1037
+#: ../wiking/cms/users.py:1062
 msgid "This login name is already taken.  Please choose another."
 msgstr ""
 
 #. '%(email)s' is replaced by a real e-mail addres.
-#: ../wiking/cms/users.py:1057
+#: ../wiking/cms/users.py:1083
 #, fuzzy, python-format
 msgid "The activation code has been sent to %(email)s."
 msgstr "O código de activação foi enviado para %s."
 
-#: ../wiking/cms/users.py:1067
+#: ../wiking/cms/users.py:1092
 #, fuzzy
 msgid "Registration completed. You can log in now."
 msgstr "Registro confirmado"
 
-#: ../wiking/cms/users.py:1071
+#: ../wiking/cms/users.py:1096
 #, fuzzy
 msgid "The account has been created."
 msgstr "A conta foi permitida."
 
-#: ../wiking/cms/users.py:1075
+#: ../wiking/cms/users.py:1102
 #, fuzzy, python-format
 msgid ""
 "To finish your registration, please confirm the activation code that was "
@@ -3263,36 +3282,36 @@ msgstr ""
 "O registo expira em %(date)s. O utente não confirmou a activação do código "
 "para o email solicitado, a tempo."
 
-#: ../wiking/cms/users.py:1083
+#: ../wiking/cms/users.py:1108
 #, fuzzy
 msgid "Account created"
 msgstr "Conta desactiva"
 
 #. %(server_hostname)s is replaced by server's name,
 #. such as www.yourdomain.com.
-#: ../wiking/cms/users.py:1090
+#: ../wiking/cms/users.py:1115
 #, fuzzy, python-format
 msgid "Your account at %(server_hostname)s has been created."
 msgstr "A tua conta foi criada."
 
-#: ../wiking/cms/users.py:1093
+#: ../wiking/cms/users.py:1118
 #, fuzzy
 msgid "Follow the link below to finish your registration:"
 msgstr "Permitir registro de novos utentes"
 
-#: ../wiking/cms/users.py:1099
+#: ../wiking/cms/users.py:1124
 #, fuzzy, python-format
 msgid "Your registration at %(server_hostname)s"
 msgstr "O seu registo em %s"
 
-#: ../wiking/cms/users.py:1104
+#: ../wiking/cms/users.py:1129
 #, fuzzy, python-format
 msgid "New user account at %(server_hostname)s"
 msgstr ""
 "Novo utente %(fullname)s registado em  %(server_hostname)s. Por favor, "
 "confirme a seu registo: %(uri)s"
 
-#: ../wiking/cms/users.py:1107
+#: ../wiking/cms/users.py:1133
 #, fuzzy, python-format
 msgid ""
 "New user registered at %(server_hostname)s has just confirmed the activation "
@@ -3301,30 +3320,30 @@ msgstr ""
 "Novo utente %(fullname)s registado em  %(server_hostname)s. Por favor, "
 "confirme a seu registo: %(uri)s"
 
-#: ../wiking/cms/users.py:1111
+#: ../wiking/cms/users.py:1136
 msgid "The account has been approved automatically according to server setup."
 msgstr ""
 
-#: ../wiking/cms/users.py:1113
+#: ../wiking/cms/users.py:1138
 #, fuzzy
 msgid "Please approve the account:"
 msgstr "Permitir esta conta"
 
-#: ../wiking/cms/users.py:1122
+#: ../wiking/cms/users.py:1147
 #, python-format
 msgid "You can use %s to log in next time."
 msgstr ""
 
-#: ../wiking/cms/users.py:1124
+#: ../wiking/cms/users.py:1149
 #, fuzzy
 msgid "You can log in now with the new password."
 msgstr "Insere nova palavra-passe."
 
-#: ../wiking/cms/users.py:1130 ../wiking/cms/users.py:1288
+#: ../wiking/cms/users.py:1155 ../wiking/cms/users.py:1313
 msgid "Restore Forgotten Password"
 msgstr ""
 
-#: ../wiking/cms/users.py:1137
+#: ../wiking/cms/users.py:1162
 #, fuzzy
 msgid ""
 "The activation code has not yet been confirmed by the user. Therefore it is "
@@ -3334,9 +3353,7 @@ msgstr ""
 "O código de activação ainda nao foi confirmado. Contudo não é possível "
 "confiar que esse email pertence à pessoa que pediu para se registar."
 
-#. %(date)s is replaced by date and time of registration
-#. expiration.
-#: ../wiking/cms/users.py:1142
+#: ../wiking/cms/users.py:1169
 #, python-format
 msgid ""
 "The activation code will expire on %(date)s and the user will not be able to "
@@ -3345,7 +3362,7 @@ msgstr ""
 "O código de activação irá expirar em %(date)s e o utente não poderá "
 "completar o seu registo mais nenhuma vez."
 
-#: ../wiking/cms/users.py:1146
+#: ../wiking/cms/users.py:1171
 msgid ""
 "Use the button \"Resend activation code\" below to remind the user of his "
 "pending registration."
@@ -3353,8 +3370,7 @@ msgstr ""
 "Usa o botão  \"Resend activation code\"  para permitir lembrar ao utente o "
 "seu pendente registo."
 
-#. %(date)s is replaced by date and time of registration expiration.
-#: ../wiking/cms/users.py:1150
+#: ../wiking/cms/users.py:1177
 #, python-format
 msgid ""
 "The registration expired on %(date)s.  The user didn't confirm the "
@@ -3363,7 +3379,7 @@ msgstr ""
 "O registo expira em %(date)s. O utente não confirmou a activação do código "
 "para o email solicitado, a tempo."
 
-#: ../wiking/cms/users.py:1154
+#: ../wiking/cms/users.py:1179
 #, fuzzy
 msgid ""
 "The account should be deleted automatically if the server maintenance script "
@@ -3373,12 +3389,12 @@ msgstr ""
 "estiver corretamente instalada. De outra forma poderá apagar a conta "
 "manualmente."
 
-#: ../wiking/cms/users.py:1158
+#: ../wiking/cms/users.py:1183
 #, fuzzy
 msgid "The activation code has been successfully confirmed."
 msgstr "A activação do código foi feita com êxito."
 
-#: ../wiking/cms/users.py:1161
+#: ../wiking/cms/users.py:1186
 msgid ""
 "Therefore it was verified that given e-mail address belongs to the person "
 "who requested the registration."
@@ -3386,7 +3402,7 @@ msgstr ""
 "Contudo, compreende-se que  o endereço de email inserido pertence à pessoa "
 "que fez o registo."
 
-#: ../wiking/cms/users.py:1163
+#: ../wiking/cms/users.py:1188
 msgid ""
 "The user is now able to log in, but still has no rights (other than an "
 "anonymous user)."
@@ -3394,53 +3410,53 @@ msgstr ""
 "O utente está pronto a registar-se, mas ainda nao tem direitos (para além "
 "dos do utente anónimo)."
 
-#: ../wiking/cms/users.py:1165
+#: ../wiking/cms/users.py:1190
 #, fuzzy
 msgid "The account now awaits administrator's action to be approved."
 msgstr ""
 "A conta precisa da permissão do adminstrador para lhe dar os direitos de "
 "acesso."
 
-#: ../wiking/cms/users.py:1167
+#: ../wiking/cms/users.py:1192
 msgid ""
 "The account is blocked.  The user is able to log in, but has no access to "
 "protected services until the administrator enables the account again."
 msgstr ""
 
-#: ../wiking/cms/users.py:1171
+#: ../wiking/cms/users.py:1196
 msgid "The registration request was rejected.  The user is not able to log in."
 msgstr ""
 
-#: ../wiking/cms/users.py:1194
+#: ../wiking/cms/users.py:1219
 #, fuzzy
 msgid "Account activated"
 msgstr "Conta desactiva"
 
-#: ../wiking/cms/users.py:1213
+#: ../wiking/cms/users.py:1238
 #, fuzzy
 msgid "Activation code confirmed successfully."
 msgstr "Registro confirmado"
 
-#: ../wiking/cms/users.py:1215
+#: ../wiking/cms/users.py:1240
 #, fuzzy
 msgid "Your account is now active."
 msgstr "A tua conta foi criada."
 
-#: ../wiking/cms/users.py:1221
+#: ../wiking/cms/users.py:1246
 msgid "Invalid activation code."
 msgstr "Código de activação inválido."
 
-#: ../wiking/cms/users.py:1223
+#: ../wiking/cms/users.py:1248
 #, fuzzy
 msgid "Activate your account"
 msgstr "Nova Conta"
 
-#: ../wiking/cms/users.py:1240
+#: ../wiking/cms/users.py:1265
 #, fuzzy
 msgid "The account has been enabled."
 msgstr "A conta foi permitida."
 
-#: ../wiking/cms/users.py:1242
+#: ../wiking/cms/users.py:1269
 #, fuzzy, python-format
 msgid ""
 "Your account at %(uri)s has been enabled. Please log in with username "
@@ -3449,49 +3465,49 @@ msgstr ""
 "A tua conta em  %(uri)s foi criada. Acede com o teu nome de utente "
 "'%(login)s' e a tua password."
 
-#: ../wiking/cms/users.py:1245
+#: ../wiking/cms/users.py:1270
 msgid "Your account has been enabled."
 msgstr "A tua conta foi criada."
 
-#: ../wiking/cms/users.py:1248
+#: ../wiking/cms/users.py:1273
 msgid "Failed sending e-mail notification:"
 msgstr "Envio de email falhou:"
 
-#: ../wiking/cms/users.py:1250
+#: ../wiking/cms/users.py:1275
 msgid "E-mail notification has been sent to:"
 msgstr "O email de notificação foi enviado para:"
 
-#: ../wiking/cms/users.py:1253
+#: ../wiking/cms/users.py:1278
 #, fuzzy
 msgid "The account has been disabled."
 msgstr "A conta foi permitida."
 
-#: ../wiking/cms/users.py:1255
+#: ../wiking/cms/users.py:1280
 #, fuzzy
 msgid "The registration request has been rejected."
 msgstr "A conta foi permitida."
 
-#: ../wiking/cms/users.py:1261
+#: ../wiking/cms/users.py:1287
 #, fuzzy, python-format
 msgid "The registration expired on %(date)s."
 msgstr "Registo do utente já foi confirmado."
 
-#: ../wiking/cms/users.py:1265
+#: ../wiking/cms/users.py:1290
 #, fuzzy
 msgid "Continue"
 msgstr "Conteúdo"
 
 #. Button label to get to a previous state.
-#: ../wiking/cms/users.py:1267
+#: ../wiking/cms/users.py:1292
 msgid "Back"
 msgstr "Atrás"
 
-#: ../wiking/cms/users.py:1268
+#: ../wiking/cms/users.py:1293
 #, fuzzy
 msgid "The registration code has not been confirmed by the user!"
 msgstr "Registo do utente já foi confirmado."
 
-#: ../wiking/cms/users.py:1269
+#: ../wiking/cms/users.py:1294
 #, fuzzy
 msgid ""
 "Please enable the account only if you are sure that the e-mail address "
@@ -3500,67 +3516,7 @@ msgstr ""
 "Por favor confirme a conta, mas só se tem a certeza que esse email pertence "
 "a esse utente."
 
-#: ../wiking/cms/users.py:1296 ../wiking/cms/users.py:1324
-#, fuzzy
-msgid "Invalid password reset request."
-msgstr "Palavra-passe inválida."
-
-#: ../wiking/cms/users.py:1308
-msgid "Multiple user accounts found for given email address."
-msgstr "Para este email foram encontrados outros utentes."
-
-#: ../wiking/cms/users.py:1309
-#, fuzzy
-msgid "Please, select the account for which you want to reset the password:"
-msgstr ""
-"Por favor, selecione a conta para a qual quer usufruir das funçoes de "
-"reminder:"
-
-#: ../wiking/cms/users.py:1320
-#, fuzzy
-msgid "This password reset request has already been processed."
-msgstr "Foi enviado um pedido de palavra passe esquecida para %(server_uri)s."
-
-#: ../wiking/cms/users.py:1322
-msgid "Can not repeat the action."
-msgstr ""
-
-#: ../wiking/cms/users.py:1326
-#, python-format
-msgid ""
-"The request has expired. Please, repeat the request and finish the procedure "
-"in %d minutes."
-msgstr ""
-
-#: ../wiking/cms/users.py:1335
-msgid "Security code verified. You can change your password now."
-msgstr ""
-
-#. Credentials such as password...
-#: ../wiking/cms/users.py:1348
-#, fuzzy, python-format
-msgid "A password reset request has been made at %(server_uri)s."
-msgstr "Foi enviado um pedido de palavra passe esquecida para %(server_uri)s."
-
-#: ../wiking/cms/users.py:1351
-#, python-format
-msgid "Please, follow this link to reset the password for user %s:"
-msgstr ""
-
-#: ../wiking/cms/users.py:1357
-#, python-format
-msgid "The link expires in %d minutes. You need to act immediately."
-msgstr ""
-
-#: ../wiking/cms/users.py:1360
-#, python-format
-msgid ""
-"If you didn't request to reset your password at %(server_uri)s, it is "
-"possible that someone is trying to break into your account. Contact the "
-"administrator if in doubt."
-msgstr ""
-
-#: ../wiking/cms/users.py:1371
+#: ../wiking/cms/users.py:1317
 #, python-format
 msgid ""
 "E-mail with a security code has been sent to your e-mail address for "
@@ -3568,84 +3524,148 @@ msgid ""
 "within %d minutes to be able reset your password."
 msgstr ""
 
-#: ../wiking/cms/users.py:1378
+#: ../wiking/cms/users.py:1331 ../wiking/cms/users.py:1359
+#, fuzzy
+msgid "Invalid password reset request."
+msgstr "Palavra-passe inválida."
+
+#: ../wiking/cms/users.py:1343
+msgid "Multiple user accounts found for given email address."
+msgstr "Para este email foram encontrados outros utentes."
+
+#: ../wiking/cms/users.py:1344
+#, fuzzy
+msgid "Please, select the account for which you want to reset the password:"
+msgstr ""
+"Por favor, selecione a conta para a qual quer usufruir das funçoes de "
+"reminder:"
+
+#: ../wiking/cms/users.py:1355
+#, fuzzy
+msgid "This password reset request has already been processed."
+msgstr "Foi enviado um pedido de palavra passe esquecida para %(server_uri)s."
+
+#: ../wiking/cms/users.py:1357
+msgid "Can not repeat the action."
+msgstr ""
+
+#: ../wiking/cms/users.py:1361
+#, python-format
+msgid ""
+"The request has expired. Please, repeat the request and finish the procedure "
+"in %d minutes."
+msgstr ""
+
+#: ../wiking/cms/users.py:1370
+msgid "Security code verified. You can change your password now."
+msgstr ""
+
+#: ../wiking/cms/users.py:1384
+#, fuzzy, python-format
+msgid "A password reset request has been made at %(server_uri)s."
+msgstr "Foi enviado um pedido de palavra passe esquecida para %(server_uri)s."
+
+#: ../wiking/cms/users.py:1387
+#, python-format
+msgid "Please, follow this link to reset the password for user %s:"
+msgstr ""
+
+#: ../wiking/cms/users.py:1392
+#, python-format
+msgid "The link expires in %d minutes. You need to act immediately."
+msgstr ""
+
+#: ../wiking/cms/users.py:1398
+#, python-format
+msgid ""
+"If you didn't request to reset your password at %(server_uri)s, it is "
+"possible that someone is trying to break into your account. Contact the "
+"administrator if in doubt."
+msgstr ""
+
+#: ../wiking/cms/users.py:1410
 msgid "No user account for your query."
 msgstr "Nennhuma conta corresponde ao teu pedido."
 
-#: ../wiking/cms/users.py:1387
+#: ../wiking/cms/users.py:1413
+#, fuzzy
+msgid "Enter your login name or e-mail address."
+msgstr "Insere o teu nome de utente e o teu endereço de email "
+
+#: ../wiking/cms/users.py:1423
 msgid "Enter your login name or e-mail address"
 msgstr "Insere o teu nome de utente e o teu endereço de email "
 
-#: ../wiking/cms/users.py:1406
+#: ../wiking/cms/users.py:1443
 #, fuzzy, python-format
 msgid "The activation code was just sent to %s."
 msgstr "O código de activação foi enviado para %s."
 
-#: ../wiking/cms/users.py:1656
+#: ../wiking/cms/users.py:1707
 msgid "Listing of all active user accounts."
 msgstr "Mostrar lista de utentes activos."
 
-#: ../wiking/cms/users.py:1765
+#: ../wiking/cms/users.py:1816
 #, fuzzy
 msgid "Enter the activation code:"
 msgstr "Envia de novo o código de activação"
 
-#: ../wiking/cms/users.py:1847
+#: ../wiking/cms/users.py:1898
 #, fuzzy
 msgid "History of login sessions."
 msgstr ""
 "Historial de acessos conseguidos com êxito e tentativas de acesso falhado."
 
-#: ../wiking/cms/users.py:1852 ../wiking/cms/users.py:1910
+#: ../wiking/cms/users.py:1903 ../wiking/cms/users.py:1961
 msgid "Authentication method"
 msgstr ""
 
 #. Table column heading: Date and time of the user session beginning.
-#: ../wiking/cms/users.py:1857
+#: ../wiking/cms/users.py:1908
 msgid "Start time"
 msgstr "Hora de início"
 
 #. Table column heading: The length of user session. Contains time.
-#: ../wiking/cms/users.py:1859
+#: ../wiking/cms/users.py:1910
 msgid "Duration"
 msgstr "Duração"
 
-#: ../wiking/cms/users.py:1865
+#: ../wiking/cms/users.py:1916
 msgid "From"
 msgstr ""
 
-#: ../wiking/cms/users.py:1866
+#: ../wiking/cms/users.py:1917
 msgid "To"
 msgstr ""
 
 #. Heading for a listing of unsuccesful login attempts.
-#: ../wiking/cms/users.py:1900
+#: ../wiking/cms/users.py:1951
 #, fuzzy
 msgid "Login Failures"
 msgstr "Nome utente"
 
-#: ../wiking/cms/users.py:1901
+#: ../wiking/cms/users.py:1952
 #, fuzzy
 msgid "History of unsuccessful login attempts."
 msgstr ""
 "Historial de acessos conseguidos com êxito e tentativas de acesso falhado."
 
-#: ../wiking/cms/users.py:1907
+#: ../wiking/cms/users.py:1958
 msgid "Time"
 msgstr ""
 
-#: ../wiking/cms/users.py:1908
+#: ../wiking/cms/users.py:1959
 msgid "IP address"
 msgstr "Morada do IP"
 
 #. Internet name of the remote computer (computer terminology).
-#: ../wiking/cms/users.py:1912
+#: ../wiking/cms/users.py:1963
 msgid "Hostname"
 msgstr "Nome do computador"
 
 #. "User agent" is a generalized name for browser or more precisely the
 #. software which produced the HTTP request (was used to access the website).
-#: ../wiking/cms/users.py:1916
+#: ../wiking/cms/users.py:1967
 msgid "User agent"
 msgstr "Nome do agebnte"
 
@@ -4000,10 +4020,6 @@ msgstr "Nome do agebnte"
 #, fuzzy
 #~ msgid "Global Options (common for all language variants)"
 #~ msgstr "Opções Globais (para todas as línguas)"
-
-#, fuzzy
-#~ msgid "State of the current language variant"
-#~ msgstr "Opções Globais (para a língua actual)"
 
 #~ msgid "formatting manual"
 #~ msgstr "Manual de formatação"
