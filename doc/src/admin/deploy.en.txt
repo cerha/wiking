@@ -154,6 +154,52 @@ Enable and start the service:
 systemctl enable --now yoursite
 -----
 
+== Sending bulk e-mails ==
+
+The bulk e-mails written by the administrators of Wiking CMS (Bulk E-mails in
+the management interface) are only stored in the database.  They are sent by
+the =bulkmailer= command installed together with the =wiking[cms]= package,
+which must run periodically under the same user as the application.  Create
+=\/etc/systemd/system/yoursite-bulkmailer.service=:
+
+-----
+[Unit]
+Description=yoursite bulk e-mails
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+ExecStart=/srv/yoursite/venv/bin/bulkmailer \
+    --config /srv/yoursite/config.py yoursite
+-----
+
+and =\/etc/systemd/system/yoursite-bulkmailer.timer=:
+
+-----
+[Unit]
+Description=Send yoursite bulk e-mails every hour
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+-----
+
+Enable and start the timer:
+
+-----
+systemctl enable --now yoursite-bulkmailer.timer
+-----
+
+The last argument of =bulkmailer= is the database name, the configuration file
+given by =--config= determines how the e-mails are sent (the options
+=smtp_*=).  The sender of each bulk e-mail receives a report of the number of
+e-mails sent and the recipients whose e-mails failed.
+
 == Reverse proxy ==
 
 The reverse proxy terminates HTTP(S) and forwards the requests to Gunicorn.

@@ -37,7 +37,19 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   when the submitted query is empty or doesn't match any account, so that
   screen readers announce it together with the error message.
 
+### Wiking CMS
+- The report of a bulk e-mail sent to its sender lists the recipients whose
+  e-mail couldn't be sent, together with the error.  The failures were not
+  detected.
+
 ### Development
+- **Incompatible:** The bulk e-mails of Wiking CMS are sent by the command
+  `bulkmailer` installed together with the package
+  ([`wiking.cms.bulkmailer`](wiking/cms/bulkmailer.py)) instead of the script
+  `bin/bulkmailer`, so the cron jobs running the script must be updated.  The
+  new option `--config` gives the configuration file of the site, which
+  determines how the e-mails are sent (`smtp_*`).  See "Sending bulk
+  e-mails" in the deployment documentation.
 - Requires the next release of LCG (`lcg.landing`) and the next release of
   Pytis (`WebContent.inline()`).
 - **Incompatible:** The configuration option `modules` is renamed to

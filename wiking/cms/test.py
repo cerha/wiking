@@ -32,12 +32,14 @@ fixtures defined here).
 import os
 import pytest
 import re
+import subprocess
 import urllib.parse
 
 import psycopg2
 import webtest
 
 import wiking
+import wiking.cms.bulkmailer
 import wiking.test
 
 
@@ -647,3 +649,71 @@ class TestCryptoKeys(_SiteTest):
         response = self._get_follow(uri)
         assert 'Create key' not in response
         assert 'Remove' in response
+
+
+class TestBulkMailer(CMSTest):
+    """Test sending the bulk e-mails by the command 'bulkmailer'."""
+
+    ROLES = ('cms-mail-admin',)
+    SENDER = 'wiking-test-sender@example.com'
+
+    @pytest.fixture
+    def email(self):
+        """Store a bulk e-mail to the test user's role, return its id and remove it when done."""
+        email_id = self.query(
+            "insert into cms_email_spool (sender_address, role_id, subject, content) "
+            "values (%s, %s, 'Wiking Test', 'Hello') returning id",
+            (self.SENDER, self.ROLES[0]),
+        )[0][0]
+        yield email_id
+        self.query("delete from cms_email_spool where id = %s", (email_id,))
+
+    def _run(self, monkeypatch, failing=()):
+        # Return the e-mails sent by one run of the command.  They are
+        # captured by the test (see 'Test.mail'), the addresses in 'failing'
+        # are refused as by the SMTP server.
+        del self.mail[:]
+        captured = wiking.send_mail
+
+        def send_mail(addr, subject, text, **kwargs):
+            captured(addr, subject, text, **kwargs)
+            return 'Recipient refused' if addr in failing else None
+
+        monkeypatch.setattr(wiking, 'send_mail', send_mail)
+        wiking.cms.bulkmailer.run(self.database)
+        return [mail for mail in self.mail if mail.subject == 'Wiking Test']
+
+    def _recipients(self):
+        return {email for email, in self.query(
+            "select email from users join role_members using (uid) "
+            "where state = 'enabled' and role_id = %s", (self.ROLES[0],))}
+
+    def _reports(self):
+        return [str(mail.text) for mail in self.mail if mail.addr == self.SENDER]
+
+    def test_send(self, monkeypatch, email):
+        mails = self._run(monkeypatch)
+        assert {mail.addr for mail in mails} == self._recipients()
+        assert self.LOGIN in self._recipients()
+        assert self._reports() == ['%d e-mails sent.' % len(mails)]
+        assert self.query("select pid, finished from cms_email_spool where id = %s",
+                          (email,)) == [(None, True)]
+        # Sent only once.
+        assert not self._run(monkeypatch)
+
+    def test_failure(self, monkeypatch, email):
+        self._run(monkeypatch, failing=(self.LOGIN,))
+        report, = self._reports()
+        assert report.startswith('%d e-mails sent.' % (len(self._recipients()) - 1))
+        assert report.endswith('Failures:\n\n%s: Recipient refused\n' % self.LOGIN)
+
+    def test_abandoned(self, monkeypatch, email):
+        # The e-mail marked by a command which didn't finish is sent again.
+        process = subprocess.Popen(['true'])
+        process.wait()
+        self.query("update cms_email_spool set pid = %s where id = %s", (process.pid, email))
+        assert {mail.addr for mail in self._run(monkeypatch)} == self._recipients()
+        # The e-mail marked by a running command is left to it.
+        self.query("update cms_email_spool set pid = %s, finished = false where id = %s",
+                   (os.getppid(), email))
+        assert not self._run(monkeypatch)

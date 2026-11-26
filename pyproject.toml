@@ -52,6 +52,7 @@ dev = [
 
 [project.scripts]
 cms-migrate = "wiking.cms.migrate:main"
+bulkmailer = "wiking.cms.bulkmailer:main"
 
 [tool.pytest.ini_options]
 # The test modules are named 'test.py' inside the tested packages.
