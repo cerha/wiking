@@ -18,8 +18,8 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
 ]
 dependencies = [
-    #"pytis",
-    "lcg-framework[pdf]>=0.9.4",
+    "pytis>=1.4.0",
+    "lcg-framework[pdf]>=0.9.5",
     "pbkdf2",
     "standard-cgi; python_version >= '3.13'",
     "standard-cgitb; python_version >= '3.13'",
