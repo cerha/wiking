@@ -4,7 +4,7 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
-## Unreleased
+## 2.5.0 (2026-11-26)
 
 ### User interface
 - Fixed the background of documents displayed in an iframe (the frame
@@ -50,8 +50,7 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
   new option `--config` gives the configuration file of the site, which
   determines how the e-mails are sent (`smtp_*`).  See "Sending bulk
   e-mails" in the deployment documentation.
-- Requires the next release of LCG (`lcg.landing`) and the next release of
-  Pytis (`WebContent.inline()`).
+- Requires LCG 0.9.5 (`lcg.landing`) and Pytis 1.4.0 (`WebContent.inline()`).
 - **Incompatible:** The configuration option `modules` is renamed to
   `search_modules` (the old name still works, but it is deprecated).  The
   order of the packages no longer decides which module is used under a name.
