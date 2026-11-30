@@ -332,8 +332,15 @@ class Application(wiking.Application):
             if u and u.state() not in (Users.AccountState.NEW, Users.AccountState.REJECTED):
                 user = u
         if user:
+            storage = wiking.cms.cfg.password_storage
             stored_password = user.data()['password'].value()
-            if wiking.cms.cfg.password_storage.check_password(password, stored_password):
+            if storage.check_password(password, stored_password):
+                # The passwords stored by an outdated method are converted
+                # as long as the clear text password is known.
+                updated_password = storage.updated_password(password, stored_password)
+                if updated_password:
+                    user.data().update(password=updated_password)
+                    wiking.log(wiking.OPR, "Stored password updated for:", login)
                 return user
         wiking.module.LoginFailures.failure(req, login, auth_type)
         return None

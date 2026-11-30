@@ -4,6 +4,16 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
+## Unreleased
+
+### Wiking CMS
+- Fixed login with the passwords stored by Wiking under Python 2.  Under
+  Python 3, most of them were refused as wrong.  New passwords are stored in
+  the format of Python 2 again and the passwords stored by the previous
+  versions under Python 3 are still accepted and converted on the next login.
+- The passwords stored in the outdated formats (plain text, unsalted MD5) are
+  converted to PBKDF2 on the next successful login.
+
 ## 2.5.0 (2026-11-26)
 
 ### User interface

@@ -29,6 +29,7 @@ fixtures defined here).
 
 """
 
+import itertools
 import os
 import pytest
 import re
@@ -195,6 +196,19 @@ class _SiteTest(CMSTest):
                      (cls.PAGE_IDENTIFIER_PREFIX + '%',))
 
 
+# UNPADDED-HEX: Remove (see 'wiking.Pbkdf2PasswordStorage.updated_password()').
+def _unpadded_hex_password(password):
+    """Return 'password' stored as by Wiking under Python 3 before 2.5.1."""
+    storage = wiking.Pbkdf2PasswordStorage()
+    for i in itertools.count():
+        # Find a salt giving a hash with a byte below 0x10 (which makes a difference).
+        salt = '%032x' % i
+        output_bytes = storage._pbkdf2_bytes(password, salt, 1000, 32)
+        unpadded = wiking.util._unpadded_hex(output_bytes)[:32]
+        if unpadded != output_bytes.hex()[:32]:
+            return 'pbkdf2:1000:' + salt + ':' + unpadded
+
+
 class TestLogin(_SiteTest):
     """Test logging in and out through the login form."""
 
@@ -242,6 +256,26 @@ class TestLogin(_SiteTest):
         assert not response.html.select('#messages [role]')
         login, = _inputs(self, response, 'login')
         assert self._attribute(login, 'autofocus') is not None
+
+    @pytest.mark.parametrize('prefix', ('plain', 'md5u', 'pbkdf2/md5', 'unpadded-hex'))
+    def test_stored_password_conversion(self, prefix):
+        # The passwords stored by an outdated method are converted on login.
+        if prefix == 'unpadded-hex':  # UNPADDED-HEX: Remove (with the parameter).
+            stored = _unpadded_hex_password(self.PASSWORD)
+        else:
+            storage = wiking.UniversalPasswordStorage()._storage[prefix]
+            stored = prefix + ':' + storage.stored_password(self.PASSWORD)
+        self.query("update users set password = %s where uid = %s", (stored, self.uid))
+        query = "select password, last_password_change from users where uid = %s"
+        last_change = self.query(query, (self.uid,))[0][1]
+        assert self._logged_in(self._login(self.LOGIN, self.PASSWORD))
+        updated, updated_last_change = self.query(query, (self.uid,))[0]
+        assert updated.startswith('pbkdf2:') and updated != stored
+        storage = wiking.UniversalPasswordStorage()
+        assert storage.check_password(self.PASSWORD, updated)
+        assert storage.updated_password(self.PASSWORD, updated) is None
+        # The password itself didn't change.
+        assert updated_last_change == last_change
 
     def test_logout(self):
         self._login(self.LOGIN, self.PASSWORD)

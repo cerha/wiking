@@ -1281,6 +1281,23 @@ class PasswordStorage:
         """
         raise NotImplementedError()
 
+    def updated_password(self, password, stored_password):
+        """Return the representation of the password to replace the stored one or None.
+
+        Arguments:
+          password -- the password in clear text as a str.
+          stored_password -- its stored version as a str.
+
+        Only called after 'check_password()' succeeded for the same arguments,
+        that is when the clear text password is known.  The stored version
+        made by an outdated method can thus be replaced by the result of
+        'stored_password()', so that the stored passwords get converted to
+        the current method as their users log in.  Returns None when the
+        stored version is up to date (the default).
+
+        """
+        return None
+
     def _equals(self, string1, string2):
         """Compare two strings in length-constant time.
 
@@ -1395,13 +1412,38 @@ class Pbkdf2PasswordStorage(PasswordStorage):
             iterations = int(iterations)
         except ValueError:
             return False
-        test_hash = self._pbkdf2_hash(password, salt, iterations, len(stored_hash))
-        return self._equals(test_hash, stored_hash)
+        length = len(stored_hash)
+        output_bytes = self._pbkdf2_bytes(password, salt, iterations, length)
+        return (self._equals(output_bytes.hex()[:length], stored_hash) or
+                # UNPADDED-HEX: Remove this alternative (see 'updated_password()').
+                self._equals(_unpadded_hex(output_bytes)[:length], stored_hash))
+
+    # UNPADDED-HEX: Wiking under Python 3 before 2.5.1 stored the bytes of the
+    # hash in hex without the leading zeros.  Such hashes can't be recognized
+    # (nor fixed) without the password, so they are accepted by
+    # 'check_password()' and replaced by the correct ones on the next login.
+    # All code marked UNPADDED-HEX (in Wiking, including the tests) may be
+    # removed when the users of the affected applications logged in or
+    # changed their passwords since -- the remaining ones will need to reset
+    # their passwords.
+    def updated_password(self, password, stored_password):
+        iterations, salt, stored_hash = stored_password.split(':')
+        if self._pbkdf2_hash(password, salt, int(iterations), len(stored_hash)) != stored_hash:
+            return self.stored_password(password)
+        return None
+
+    def _pbkdf2_bytes(self, password, salt, iterations, output_characters):
+        import pbkdf2
+        return pbkdf2.PBKDF2(password, salt, iterations).read(output_characters // 2 + 2)
 
     def _pbkdf2_hash(self, password, salt, iterations, output_characters):
-        import pbkdf2
-        output_bytes = pbkdf2.PBKDF2(password, salt, iterations).read(output_characters // 2 + 2)
-        return ''.join(['%x' % byte for byte in output_bytes])[:output_characters]
+        output_bytes = self._pbkdf2_bytes(password, salt, iterations, output_characters)
+        return output_bytes.hex()[:output_characters]
+
+
+# UNPADDED-HEX: Remove (see 'Pbkdf2PasswordStorage.updated_password()').
+def _unpadded_hex(output_bytes):
+    return ''.join('%x' % byte for byte in output_bytes)
 
 
 class Pbkdf2Md5PasswordStorage(Pbkdf2PasswordStorage, UnsaltedMd5PasswordStorage):
@@ -1425,6 +1467,12 @@ class Pbkdf2Md5PasswordStorage(Pbkdf2PasswordStorage, UnsaltedMd5PasswordStorage
     def check_password(self, password, stored_password):
         return super().check_password(self._md5(password),
                                                                     stored_password)
+
+    # UNPADDED-HEX: Remove (only overrides 'Pbkdf2PasswordStorage.updated_password()'
+    # which doesn't apply here, as this format is converted to plain PBKDF2 as a
+    # whole by 'UniversalPasswordStorage').
+    def updated_password(self, password, stored_password):
+        return None
 
 
 class UniversalPasswordStorage(PasswordStorage):
@@ -1460,6 +1508,15 @@ class UniversalPasswordStorage(PasswordStorage):
             return False
         return storage.check_password(password, stored_password)
 
+    def updated_password(self, password, stored_password):
+        # The formats other than the default one (plain text, unsalted MD5 and
+        # PBKDF2 of MD5 hashes from older applications) are converted to it.
+        prefix, stored_password = stored_password.split(':', 1)
+        if prefix != self._default_prefix:
+            return self.stored_password(password)
+        updated = self._default_storage.updated_password(password, stored_password)
+        return updated and self._default_prefix + ':' + updated
+
     def stored_password(self, password):
         return self._default_prefix + ':' + self._default_storage.stored_password(password)
 
@@ -1492,6 +1549,54 @@ def test_password_storage():
                 assert not ustorage.check_password('xx', prefix + ':' + stored)
     for stored in ('*', '', None, 'xxx:abc', 'pbkdf2:abc', 'pbkdf2:1:2:3:4'):
         assert not ustorage.check_password('bla', stored)
+
+
+def test_pbkdf2_password_compatibility():
+    # Hashes stored by Wiking under Python 2 (hex with leading zeros), all but
+    # the third one contain a byte below 0x10.
+    ustorage = wiking.UniversalPasswordStorage()
+    for passwd, stored in (
+            ('bla', '1000:0123456789abcdef0123456789abcdef:ed02a34e11b0892c4238f4eef218ddf7'),
+            ('xxxxx', '1000:fedcba9876543210fedcba9876543210:adb708514dbbe1e05479e72fc5e5fb2d'),
+            ('wer2d544aSWdD5',
+             '1000:00112233445566778899aabbccddeeff:cca86c55b8b9212dc66348875261d18f'),
+            ('heslo', '1000:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6:1ad4f799014105ea7ba59f712f00a81f'),
+            # UNPADDED-HEX: Stored by Wiking under Python 3 before 2.5.1.
+            ('bla', '1000:0123456789abcdef0123456789abcdef:ed2a34e11b0892c4238f4eef218ddf7d'),
+    ):
+        assert ustorage.check_password(passwd, 'pbkdf2:' + stored)
+        assert not ustorage.check_password(passwd + 'x', 'pbkdf2:' + stored)
+    # New hashes are stored with leading zeros, as under Python 2.
+    storage = wiking.Pbkdf2PasswordStorage()
+    assert storage._pbkdf2_hash('bla', '0123456789abcdef0123456789abcdef', 1000, 32) == \
+        'ed02a34e11b0892c4238f4eef218ddf7'
+
+
+def test_updated_password():
+    ustorage = wiking.UniversalPasswordStorage()
+    for passwd, stored in (
+            # The default format is up to date (including the PBKDF2 hashes
+            # stored under Python 2, the first one contains a byte below 0x10).
+            ('bla',
+             'pbkdf2:1000:0123456789abcdef0123456789abcdef:ed02a34e11b0892c4238f4eef218ddf7'),
+            ('wer2d544aSWdD5',
+             'pbkdf2:1000:00112233445566778899aabbccddeeff:cca86c55b8b9212dc66348875261d18f'),
+            ('bla', ustorage.stored_password('bla')),
+    ):
+        assert ustorage.check_password(passwd, stored)
+        assert ustorage.updated_password(passwd, stored) is None
+    for stored in (
+            'plain:bla',
+            'md5u:' + wiking.UnsaltedMd5PasswordStorage().stored_password('bla'),
+            'pbkdf2/md5:' + wiking.Pbkdf2Md5PasswordStorage().stored_password('bla'),
+            # UNPADDED-HEX: Stored by Wiking under Python 3 before 2.5.1.
+            'pbkdf2:1000:0123456789abcdef0123456789abcdef:ed2a34e11b0892c4238f4eef218ddf7d',
+    ):
+        assert ustorage.check_password('bla', stored)
+        updated = ustorage.updated_password('bla', stored)
+        assert updated.startswith('pbkdf2:') and updated != stored
+        assert ustorage.check_password('bla', updated)
+        assert ustorage.updated_password('bla', updated) is None
 
 
 class AuthenticationProvider:
