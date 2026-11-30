@@ -2344,10 +2344,10 @@ class PytisModule(wiking.Module, wiking.ActionHandler):
                     coldata.append(';'.join(value.splitlines()).replace('\t', '\\t'))
                 data += '\t'.join(coldata) + '\n'
                 if len(data) >= buffer_size:
-                    yield data
+                    yield data.encode('utf-8')
                     data = ''
             if data:
-                yield data
+                yield data.encode('utf-8')
         return wiking.Response(generator(self._records(req)),
                                content_type='text/plain; charset=utf-8',
                                filename=self._export_filename(req))

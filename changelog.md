@@ -6,6 +6,10 @@ file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
 ## Unreleased
 
+### User interface
+- Fixed the export of table data (such as the list of users), which failed
+  under WSGI servers checking the response data (such as gunicorn).
+
 ### Wiking CMS
 - Fixed login with the passwords stored by Wiking under Python 2.  Under
   Python 3, most of them were refused as wrong.  New passwords are stored in

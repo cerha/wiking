@@ -448,6 +448,19 @@ class TestUserRoles(_SiteTest):
         assert self._search(response, r'<title>Item Not Found - ')
 
 
+class TestExport(_SiteTest):
+    """Test the export of a table (action 'export')."""
+
+    ROLES = ('cms-admin',)
+
+    def test_export_users(self):
+        # The WSGI checks of webtest fail when the exported data is not bytes.
+        assert self._logged_in(self._login(self.LOGIN, self.PASSWORD))
+        response = self._get('/_wmi/users/Users?action=export')
+        assert response.content_type == 'text/plain'
+        assert any(self.LOGIN in line.split('\t') for line in response.text.splitlines())
+
+
 class TestPasswordReset(_SiteTest):
     """Test the reset of a forgotten password."""
 
