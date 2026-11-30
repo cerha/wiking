@@ -4,7 +4,7 @@ All notable user visible changes to Wiking.  The entries are brief, see the
 documentation of the linked code for details.  The rules for maintaining this
 file are described in [doc/standards/changelog.md](doc/standards/changelog.md).
 
-## Unreleased
+## 2.5.1 (2026-11-30)
 
 ### User interface
 - Fixed the export of table data (such as the list of users), which failed
